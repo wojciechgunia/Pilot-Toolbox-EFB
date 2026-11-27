@@ -1,0 +1,43 @@
+package pl.wojciechgunia.pilottoolbox.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface AirportDao {
+
+    @Query("SELECT * FROM airports WHERE icao = :icao LIMIT 1")
+    suspend fun getAirportOnce(icao: String): AirportEntity?
+    @Query("SELECT * FROM airports WHERE icao = :icao LIMIT 1")
+    fun getAirportFlow(icao: String): Flow<AirportEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(airports: List<AirportEntity>)
+}
+
+@Dao
+interface ChartDao {
+
+    @Query("SELECT COUNT(*) FROM charts WHERE airportIcao = :icao")
+    suspend fun getChartsCountForAirport(icao: String): Int
+    @Query("SELECT * FROM charts WHERE airportIcao = :icao")
+    fun getChartsForAirport(icao: String): Flow<List<ChartEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(charts: List<ChartEntity>)
+}
+
+@Dao
+interface ChecklistDao {
+    @Query("SELECT * FROM checklists")
+    fun getAllChecklists(): Flow<List<ChecklistEntity>>
+
+    @Query("SELECT * FROM checklists WHERE aircraftCode = :code LIMIT 1")
+    fun getChecklistByCode(code: String): Flow<ChecklistEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(checklists: List<ChecklistEntity>)
+}

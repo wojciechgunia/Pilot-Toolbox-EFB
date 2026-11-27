@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+
+    <!-- Górna belka / skrzydło -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M16,28 L112,28 L104,42 L24,42 Z" />
+
+    <!-- Środkowy element / profil -->
+    <path
+        android:fillColor="#00B0FF"
+        android:pathData="M38,48 L90,48 L82,62 L46,62 Z" />
+
+    <!-- Pionowy kil / kadłub -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M58,68 L70,68 L66,104 L62,104 Z" />
+</vector>

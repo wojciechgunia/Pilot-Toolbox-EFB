@@ -1,0 +1,174 @@
+package pl.wojciechgunia.pilottoolbox.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import pl.wojciechgunia.pilottoolbox.R
+
+data class MenuItem(val title: String, val icon: ImageVector)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
+    val configuration = LocalConfiguration.current
+    val isTablet = configuration.screenWidthDp > 600
+
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    var selectedRoute by remember { mutableStateOf("Home") }
+
+    val isEditMode by viewModel.isEditMode.collectAsState()
+
+    val menuItems = listOf(
+        MenuItem("Home", Icons.Default.Home),
+        MenuItem("Airports", Icons.Default.ConnectingAirports),
+        MenuItem("Charts", Icons.Default.Map),
+        MenuItem("Checklists", Icons.Default.FactCheck),
+        MenuItem("Weather", Icons.Default.Cloud),
+        MenuItem("Calculators", Icons.Default.Calculate)
+    )
+
+    // Funkcja generująca zawartość menu (wspólna dla Burger Menu i Navigation Rail)
+    val menuContent: @Composable (ColumnScope.() -> Unit) = {
+        Spacer(Modifier.height(16.dp))
+        menuItems.forEach { item ->
+            NavigationDrawerItem(
+                icon = { Icon(item.icon, contentDescription = null) },
+                label = { Text(item.title) },
+                selected = selectedRoute == item.title,
+                onClick = {
+                    selectedRoute = item.title
+                    scope.launch { drawerState.close() }
+                },
+                modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+            )
+        }
+        Spacer(modifier = Modifier.weight(1f)) // Wypycha Settings na dół
+        Divider(Modifier.padding(horizontal = 16.dp))
+        NavigationDrawerItem(
+            icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+            label = { Text("Settings") },
+            selected = selectedRoute == "Settings",
+            onClick = {
+                selectedRoute = "Settings"
+                scope.launch { drawerState.close() }
+            },
+            modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).padding(bottom = 16.dp)
+        )
+    }
+
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        gesturesEnabled = !isTablet,
+        drawerContent = {
+            if (!isTablet) {
+                ModalDrawerSheet {
+                    Spacer(Modifier.height(16.dp))
+                    Text("PilotToolbox", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge)
+                    Divider()
+                    menuContent()
+                }
+            }
+        }
+    ) {
+        Row(Modifier.fillMaxSize()) {
+            // Na tablecie wyświetlamy stały Navigation Rail
+            if (isTablet) {
+                NavigationRail(
+                    Modifier.fillMaxHeight(),
+                    header = {Icon(
+                        painter = painterResource(id = R.drawable.ic_pilot_toolbox_logo),
+                        contentDescription = "PilotToolbox Logo",
+                        tint = Color.Unspecified,
+                        modifier = Modifier.size(52.dp).padding(2.dp),
+                    )}
+                ) {
+                    menuItems.forEach { item ->
+                        NavigationRailItem(
+                            icon = { Icon(item.icon, contentDescription = null) },
+                            label = { Text(item.title) },
+                            selected = selectedRoute == item.title,
+                            onClick = { selectedRoute = item.title }
+                        )
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                    NavigationRailItem(
+                        icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+                        label = { Text("Settings") },
+                        selected = selectedRoute == "Settings",
+                        onClick = { selectedRoute = "Settings" }
+                    )
+                }
+            }
+
+            // Prawa sekcja z TopBarem i kontentem
+            Scaffold(
+                topBar = {
+                    TopAppBar(
+                        title = {
+                            if (!isEditMode) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = "PilotToolbox",
+                                        style = MaterialTheme.typography.titleLarge,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        },
+                        navigationIcon = {
+                            if (isEditMode) {
+                                IconButton(onClick = { viewModel.cancelWidgetsEdit() }) {
+                                    Icon(Icons.Default.Close, contentDescription = "Cancel")
+                                }
+                            } else if (!isTablet) {
+                                IconButton(onClick = { scope.launch { drawerState.open() } }) {
+                                    Icon(Icons.Default.Menu, contentDescription = "Menu")
+                                }
+                            }
+                        },
+                        actions = {
+                            if (isEditMode) {
+                                TextButton(onClick = { viewModel.saveWidgets() }) {
+                                    Text("ZAPISZ")
+                                }
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        )
+                    )
+                }
+            ) { paddingValues ->
+                Box(modifier = Modifier.padding(paddingValues).fillMaxSize()) {
+                    when (selectedRoute) {
+                        "Home" -> HomeScreen(
+                            viewModel = viewModel,
+                            onNavigateToCharts = { icao, type ->
+                                viewModel.openChartsFor(icao, type)
+                                selectedRoute = "Charts"
+                            }
+                        )
+                        "Charts" -> ChartsScreen(viewModel = viewModel)
+                        else -> CenterText("Ekran: $selectedRoute")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun CenterText(text: String) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(text) }
+}
