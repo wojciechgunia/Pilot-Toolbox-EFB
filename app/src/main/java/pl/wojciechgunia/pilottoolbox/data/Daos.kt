@@ -38,6 +38,9 @@ interface ChecklistDao {
     @Query("SELECT * FROM checklists WHERE aircraftCode = :code LIMIT 1")
     fun getChecklistByCode(code: String): Flow<ChecklistEntity?>
 
+    @Query("SELECT * FROM checklists WHERE aircraftCode = :code LIMIT 1")
+    suspend fun getChecklistOnce(code: String): ChecklistEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(checklists: List<ChecklistEntity>)
 }
