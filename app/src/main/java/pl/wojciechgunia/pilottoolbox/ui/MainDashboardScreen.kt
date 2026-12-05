@@ -140,7 +140,7 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                         actions = {
                             if (isEditMode) {
                                 TextButton(onClick = { viewModel.saveWidgets() }) {
-                                    Text("ZAPISZ")
+                                    Text("SAVE")
                                 }
                             }
                         },
@@ -155,12 +155,30 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                         "Home" -> HomeScreen(
                             viewModel = viewModel,
                             onNavigateToCharts = { icao, type ->
-                                viewModel.openChartsFor(icao, type)
+                                val mode = when (icao.uppercase()) {
+                                    viewModel.activeRoute.value?.depIcao?.uppercase() -> AirportTabMode.DEP
+                                    viewModel.activeRoute.value?.desIcao?.uppercase() -> AirportTabMode.DES
+                                    else -> AirportTabMode.OTHER
+                                }
+                                viewModel.openChartsWithContext(mode, icao, type)
                                 selectedRoute = "Charts"
                             }
                         )
+                        "Airports" -> AirportsScreen(
+                            viewModel = viewModel,
+                            onNavigateToCharts = { mode, icao ->
+                                viewModel.openChartsWithContext(mode, icao)
+                                selectedRoute = "Charts"
+                            },
+                            onNavigateToWeather = { mode, icao ->
+                                viewModel.openWeatherWithContext(mode, icao)
+                                selectedRoute = "Weather"
+                            }
+                        )
                         "Charts" -> ChartsScreen(viewModel = viewModel)
-                        else -> CenterText("Ekran: $selectedRoute")
+                        "Weather" -> WeatherScreen(viewModel = viewModel)
+                        "Checklists" -> ChecklistsScreen(viewModel = viewModel)
+                        else -> CenterText("Screen: $selectedRoute")
                     }
                 }
             }

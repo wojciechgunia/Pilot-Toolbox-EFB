@@ -10,11 +10,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
+enum class AirportTabMode { DEP, DES, OTHER }
 enum class WidgetType(val title: String) {
-    WEATHER("POGODA (METAR/TAF)"),
-    AIRPORTS("INFORMACJE O LOTNISKU"),
-    CHARTS("MAPY I PODEJŚCIA (CHARTS)"),
-    CHECKLISTS("CHECKLISTY")
+    WEATHER("WEATHER"),
+    AIRPORTS("AIRPORTS INFO"),
+    CHARTS("CHARTS"),
+    CHECKLISTS("CHECKLISTS")
 }
 
 data class WidgetState(val type: WidgetType, val isVisible: Boolean = true, val order: Int)
@@ -80,23 +81,130 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _selectedChartIcao = MutableStateFlow("EPPO")
     val selectedChartIcao = _selectedChartIcao.asStateFlow()
 
+    private val _selectedAirportTabMode = MutableStateFlow(AirportTabMode.DEP)
+    val selectedAirportTabMode = _selectedAirportTabMode.asStateFlow()
+
+    private val _selectedIcao = MutableStateFlow("EPPO")
+    val selectedIcao = _selectedIcao.asStateFlow()
+
     private val _selectedChartType = MutableStateFlow("GND")
     val selectedChartType = _selectedChartType.asStateFlow()
 
+    private val _otherIcao = MutableStateFlow("")
+    val otherIcao = _otherIcao.asStateFlow()
+
+    private val _airportSearchQuery = MutableStateFlow("")
+    val airportSearchQuery = _airportSearchQuery.asStateFlow()
+
     @OptIn(ExperimentalCoroutinesApi::class)
-    val chartsForSelectedAirport = _selectedChartIcao.flatMapLatest { icao ->
+    val searchResults = _airportSearchQuery.flatMapLatest { q ->
+        val clean = q.trim()
+        if (clean.isEmpty()) airportDao.getAllAirports() else airportDao.searchAirports(clean)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    // Strumień lotniska dla aktualnie wybranego kodu ICAO w zakładkach (Airports / Charts / Weather)
+    private val effectiveTargetIcao: StateFlow<String> = combine(
+        _selectedAirportTabMode,
+        _activeRoute,
+        _otherIcao,
+        _selectedIcao
+    ) { mode, route, other, fallback ->
+        when (mode) {
+            AirportTabMode.DEP -> route?.depIcao.orEmpty()
+            AirportTabMode.DES -> route?.desIcao.orEmpty()
+            AirportTabMode.OTHER -> other.ifEmpty { fallback }
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "EPPO")
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val currentAirportDetails = effectiveTargetIcao.flatMapLatest { icao ->
+        if (icao.length == 4) airportDao.getAirportFlow(icao.uppercase()) else flowOf(null)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val chartsForSelectedAirport = effectiveTargetIcao.flatMapLatest { icao ->
         if (icao.length == 4) chartDao.getChartsForAirport(icao.uppercase()) else flowOf(emptyList())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    fun selectAirportTab(mode: AirportTabMode) {
+        _selectedAirportTabMode.value = mode
+        val route = _activeRoute.value
+        when (mode) {
+            AirportTabMode.DEP -> route?.depIcao?.takeIf { it.length == 4 }?.let { _selectedIcao.value = it }
+            AirportTabMode.DES -> route?.desIcao?.takeIf { it.length == 4 }?.let { _selectedIcao.value = it }
+            AirportTabMode.OTHER -> _otherIcao.value.takeIf { it.length == 4 }?.let { _selectedIcao.value = it }
+        }
+    }
+
+    fun onAirportSearchQueryChange(query: String) {
+        _airportSearchQuery.value = query
+    }
+
+    fun selectOtherAirportFromSearch(icao: String) {
+        val clean = icao.trim().uppercase()
+        if (clean.length == 4) {
+            _otherIcao.value = clean
+            _selectedIcao.value = clean
+            _selectedAirportTabMode.value = AirportTabMode.OTHER
+            _airportSearchQuery.value = "" // czyszczenie pola wyszukiwania po wyborze
+        }
+    }
+
+    fun updateCustomIcao(icao: String) {
+        val clean = icao.trim().take(4).uppercase()
+        if (clean.length == 4) {
+            _selectedIcao.value = clean
+        }
+    }
+
+    fun openChartsWithContext(mode: AirportTabMode, icao: String, chartType: String? = null) {
+        _selectedAirportTabMode.value = mode
+        if (icao.length == 4) _selectedIcao.value = icao.uppercase()
+        if (chartType != null) _selectedChartType.value = chartType
+    }
+
+    fun openWeatherWithContext(mode: AirportTabMode, icao: String) {
+        _selectedAirportTabMode.value = mode
+        if (icao.length == 4) _selectedIcao.value = icao.uppercase()
+    }
+
+    // Reset pojedynczej fazy checklisty (lub całej, jeśli phaseIndex == null)
+    fun resetChecklistPhase(phaseIndex: Int) {
+        val currentEntity = activeChecklistEntity.value ?: return
+        val currentData = parsedChecklist.value ?: return
+        if (phaseIndex !in currentData.phases.indices) return
+
+        val updatedPhases = currentData.phases.mapIndexed { pIdx, phase ->
+            if (pIdx != phaseIndex) {
+                phase
+            } else {
+                phase.copy(items = phase.items.map { it.copy(state = false) })
+            }
+        }
+
+        val updatedData = currentData.copy(phases = updatedPhases)
+        val updatedJson = Gson().toJson(updatedData)
+        val updatedEntity = currentEntity.copy(checklistJson = updatedJson)
+
+        viewModelScope.launch {
+            checklistDao.insertAll(listOf(updatedEntity))
+        }
+    }
     // --- AKCJE TRASY I CHECKLISTY ---
 
     fun startNewRoute(dep: String, des: String) {
-        _activeRoute.value = RouteInfo(dep.uppercase(), des.uppercase())
+        val depClean = dep.trim().uppercase()
+        val desClean = des.trim().uppercase()
+        _activeRoute.value = RouteInfo(depClean, desClean)
+        _selectedAirportTabMode.value = if (depClean.length == 4) AirportTabMode.DEP else AirportTabMode.OTHER
+        if (depClean.length == 4) _selectedIcao.value = depClean
         _showRouteDialog.value = false
     }
 
     fun continueLastRoute() {
         _activeRoute.value = lastRoute
+        _selectedAirportTabMode.value = AirportTabMode.DEP
+        if (lastRoute.depIcao.length == 4) _selectedIcao.value = lastRoute.depIcao
         _showRouteDialog.value = false
     }
 
@@ -113,11 +221,19 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val currentEntity = activeChecklistEntity.value ?: return
         val currentData = parsedChecklist.value ?: return
 
-        // Zmiana stanu w modelu
-        currentData.phases[phaseIndex].items[itemIndex].state = isChecked
+        val updatedPhases = currentData.phases.mapIndexed { pIdx, phase ->
+            if (pIdx != phaseIndex) {
+                phase
+            } else {
+                val updatedItems = phase.items.mapIndexed { iIdx, item ->
+                    if (iIdx == itemIndex) item.copy(state = isChecked) else item
+                }
+                phase.copy(items = updatedItems)
+            }
+        }
 
-        // Zapis zaktualizowanego JSON-a do bazy w tle (zapamiętuje się trwale)
-        val updatedJson = Gson().toJson(currentData)
+        val updatedData = currentData.copy(phases = updatedPhases)
+        val updatedJson = Gson().toJson(updatedData)
         val updatedEntity = currentEntity.copy(checklistJson = updatedJson)
 
         viewModelScope.launch {

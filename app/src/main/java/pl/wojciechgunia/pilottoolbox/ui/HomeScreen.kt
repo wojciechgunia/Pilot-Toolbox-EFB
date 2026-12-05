@@ -305,7 +305,15 @@ fun ChecklistsWidgetContent(
                         Text(item.action, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
                     }
                 }
-
+                Spacer(Modifier.height(6.dp))
+                OutlinedButton(
+                    onClick = { viewModel.resetChecklistPhase(currentPhaseIndex) },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Default.RestartAlt, contentDescription = null)
+                    Spacer(Modifier.width(6.dp))
+                    Text("RESET")
+                }
                 Spacer(Modifier.height(8.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     TextButton(
@@ -372,7 +380,7 @@ fun WidgetEditItem(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = widget.isVisible, onCheckedChange = onVisibilityChange)
                     Spacer(Modifier.width(8.dp))
-                    Text(if (widget.isVisible) "Widoczny" else "Ukryty")
+                    Text(if (widget.isVisible) "Visible" else "Hidden")
                 }
             }
             Column {

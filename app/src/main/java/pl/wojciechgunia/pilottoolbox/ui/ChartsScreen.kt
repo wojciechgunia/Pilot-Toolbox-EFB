@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -31,27 +31,28 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import pl.wojciechgunia.pilottoolbox.data.ChartEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import pl.wojciechgunia.pilottoolbox.data.ChartEntity
 import java.io.File
 import java.net.URL
 
 @Composable
 fun ChartsScreen(viewModel: HomeViewModel) {
     val activeRoute by viewModel.activeRoute.collectAsState()
-    val selectedIcao by viewModel.selectedChartIcao.collectAsState()
+    val selectedMode by viewModel.selectedAirportTabMode.collectAsState()
+    val otherIcao by viewModel.otherIcao.collectAsState()
+    val searchQuery by viewModel.airportSearchQuery.collectAsState()
+    val searchResults by viewModel.searchResults.collectAsState()
     val selectedType by viewModel.selectedChartType.collectAsState()
     val charts by viewModel.chartsForSelectedAirport.collectAsState()
+    val currentAirport by viewModel.currentAirportDetails.collectAsState()
 
     var selectedChart by remember { mutableStateOf<ChartEntity?>(null) }
-    var customIcaoMode by remember { mutableStateOf(false) }
-    var customIcaoInput by remember { mutableStateOf("") }
 
     val chartTypes = listOf("GND", "SID", "STAR", "APP", "GEN")
     val filteredCharts = charts.filter { it.type.equals(selectedType, ignoreCase = true) }
 
-    // Jeśli wybrano konkretny chart, pokaż pełnoekranowy podgląd PDF
     if (selectedChart != null) {
         PdfChartViewer(
             chart = selectedChart!!,
@@ -61,63 +62,24 @@ fun ChartsScreen(viewModel: HomeViewModel) {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        // 1. Wybór lotniska (DEP / DES / Inne)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (!activeRoute?.depIcao.isNullOrEmpty()) {
-                FilterChip(
-                    selected = !customIcaoMode && selectedIcao == activeRoute?.depIcao,
-                    onClick = {
-                        customIcaoMode = false
-                        viewModel.selectChartIcao(activeRoute!!.depIcao)
-                    },
-                    label = { Text("DEP: ${activeRoute!!.depIcao}") }
-                )
-            }
-            if (!activeRoute?.desIcao.isNullOrEmpty()) {
-                FilterChip(
-                    selected = !customIcaoMode && selectedIcao == activeRoute?.desIcao,
-                    onClick = {
-                        customIcaoMode = false
-                        viewModel.selectChartIcao(activeRoute!!.desIcao)
-                    },
-                    label = { Text("DES: ${activeRoute!!.desIcao}") }
-                )
-            }
-            FilterChip(
-                selected = customIcaoMode,
-                onClick = { customIcaoMode = true },
-                label = { Text("Inne") }
+        RouteAirportTabRow(
+            activeRoute = activeRoute,
+            selectedMode = selectedMode,
+            otherIcao = otherIcao,
+            onSelectMode = { viewModel.selectAirportTab(it) }
+        )
+
+        if (selectedMode == AirportTabMode.OTHER) {
+            OtherAirportSearchSection(
+                searchQuery = searchQuery,
+                searchResults = searchResults,
+                onQueryChange = { viewModel.onAirportSearchQueryChange(it) },
+                onSelectAirport = { icao -> viewModel.selectOtherAirportFromSearch(icao) }
             )
         }
 
-        // Pole na własne 4-znakowe ICAO
-        if (customIcaoMode) {
-            OutlinedTextField(
-                value = customIcaoInput,
-                onValueChange = { input ->
-                    val clean = input.take(4).uppercase()
-                    customIcaoInput = clean
-                    if (clean.length == 4) {
-                        viewModel.selectChartIcao(clean)
-                    }
-                },
-                label = { Text("Kod ICAO (np. EPPO)") },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp)
-            )
-        }
-
-        // 2. Zakładki typów chartów
-        val selectedTabIndex = chartTypes.indexOf(selectedType).coerceAtLeast(0)
-        TabRow(selectedTabIndex = selectedTabIndex) {
+        val selectedTypeIndex = chartTypes.indexOf(selectedType).coerceAtLeast(0)
+        TabRow(selectedTabIndex = selectedTypeIndex) {
             chartTypes.forEach { type ->
                 Tab(
                     selected = selectedType == type,
@@ -127,17 +89,25 @@ fun ChartsScreen(viewModel: HomeViewModel) {
             }
         }
 
-        // 3. Lista chartów dla wybranego lotniska i typu
+        val targetCode = currentAirport?.icao
+            ?: if (selectedMode == AirportTabMode.OTHER) otherIcao else ""
+
         if (filteredCharts.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = "Brak chartów $selectedType dla $selectedIcao",
+                    text = if (targetCode.length == 4) {
+                        "No $selectedType charts for $targetCode"
+                    } else {
+                        "Select an airport to view charts"
+                    },
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         } else {
             LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(16.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(filteredCharts) { chart ->
@@ -151,11 +121,18 @@ fun ChartsScreen(viewModel: HomeViewModel) {
                             modifier = Modifier.padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(Icons.Default.Description, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Icon(
+                                Icons.Default.Description,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                             Spacer(Modifier.width(12.dp))
                             Column {
                                 Text(chart.name, style = MaterialTheme.typography.titleMedium)
-                                Text("${chart.airportIcao} • ${chart.type}", style = MaterialTheme.typography.labelMedium)
+                                Text(
+                                    "${chart.airportIcao} • ${chart.type}",
+                                    style = MaterialTheme.typography.labelMedium
+                                )
                             }
                         }
                     }
@@ -173,7 +150,6 @@ fun PdfChartViewer(chart: ChartEntity, onClose: () -> Unit) {
     var isLoading by remember { mutableStateOf(true) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
-    // Macierz inwersji kolorów dla trybu ciemnego (ciemne tło, jasna treść)
     val darkModeFilter = remember {
         ColorFilter.colorMatrix(
             ColorMatrix(
@@ -193,18 +169,20 @@ fun PdfChartViewer(chart: ChartEntity, onClose: () -> Unit) {
         try {
             bitmaps = downloadAndRenderPdf(context, chart.url, "chart_${chart.id}.pdf")
         } catch (e: Exception) {
-            errorMsg = "Błąd ładowania PDF: ${e.localizedMessage}"
+            errorMsg = "Failed to load PDF: ${e.localizedMessage}"
         } finally {
             isLoading = false
         }
     }
 
-    // Stan zoomu i przesuwania
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
 
-    Column(modifier = Modifier.fillMaxSize().background(if (isDark) Color.Black else Color.White)) {
-        // Pasek powrotu
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(if (isDark) Color.Black else Color.White)
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -213,7 +191,7 @@ fun PdfChartViewer(chart: ChartEntity, onClose: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose) {
-                Icon(Icons.Default.ArrowBack, contentDescription = "Wróć")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
             Text(
                 text = "${chart.airportIcao} - ${chart.name}",
@@ -235,7 +213,11 @@ fun PdfChartViewer(chart: ChartEntity, onClose: () -> Unit) {
         ) {
             when {
                 isLoading -> CircularProgressIndicator()
-                errorMsg != null -> Text(errorMsg!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(16.dp))
+                errorMsg != null -> Text(
+                    errorMsg!!,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(16.dp)
+                )
                 else -> {
                     LazyColumn(
                         modifier = Modifier
@@ -263,33 +245,35 @@ fun PdfChartViewer(chart: ChartEntity, onClose: () -> Unit) {
     }
 }
 
-private suspend fun downloadAndRenderPdf(context: Context, urlString: String, fileName: String): List<Bitmap> =
-    withContext(Dispatchers.IO) {
-        val file = File(context.cacheDir, fileName)
-        if (!file.exists()) {
-            URL(urlString).openStream().use { input ->
-                file.outputStream().use { output ->
-                    input.copyTo(output)
-                }
+private suspend fun downloadAndRenderPdf(
+    context: Context,
+    urlString: String,
+    fileName: String
+): List<Bitmap> = withContext(Dispatchers.IO) {
+    val file = File(context.cacheDir, fileName)
+    if (!file.exists()) {
+        URL(urlString).openStream().use { input ->
+            file.outputStream().use { output ->
+                input.copyTo(output)
             }
         }
-
-        val renderedPages = mutableListOf<Bitmap>()
-        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
-            PdfRenderer(pfd).use { renderer ->
-                for (i in 0 until renderer.pageCount) {
-                    renderer.openPage(i).use { page ->
-                        // Skalujemy 2x dla ostrego tekstu na ekranach wysokiej rozdzielczości
-                        val width = page.width * 2
-                        val height = page.height * 2
-                        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-                        val canvas = Canvas(bitmap)
-                        canvas.drawColor(AndroidColor.WHITE)
-                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                        renderedPages.add(bitmap)
-                    }
-                }
-            }
-        }
-        renderedPages
     }
+
+    val renderedPages = mutableListOf<Bitmap>()
+    ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+        PdfRenderer(pfd).use { renderer ->
+            for (i in 0 until renderer.pageCount) {
+                renderer.openPage(i).use { page ->
+                    val width = page.width * 2
+                    val height = page.height * 2
+                    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                    val canvas = Canvas(bitmap)
+                    canvas.drawColor(AndroidColor.WHITE)
+                    page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    renderedPages.add(bitmap)
+                }
+            }
+        }
+    }
+    renderedPages
+}

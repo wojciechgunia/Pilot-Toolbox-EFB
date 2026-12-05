@@ -14,6 +14,18 @@ interface AirportDao {
     @Query("SELECT * FROM airports WHERE icao = :icao LIMIT 1")
     fun getAirportFlow(icao: String): Flow<AirportEntity?>
 
+    @Query("""
+    SELECT * FROM airports 
+    WHERE icao LIKE '%' || :query || '%' 
+       OR fullName LIKE '%' || :query || '%' 
+       OR city LIKE '%' || :query || '%'
+    ORDER BY icao ASC
+""")
+    fun searchAirports(query: String): Flow<List<AirportEntity>>
+
+    @Query("SELECT * FROM airports ORDER BY icao ASC")
+    fun getAllAirports(): Flow<List<AirportEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(airports: List<AirportEntity>)
 }
