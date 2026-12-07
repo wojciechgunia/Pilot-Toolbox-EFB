@@ -1,9 +1,10 @@
 package pl.wojciechgunia.pilottoolbox.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -15,6 +16,7 @@ fun WeatherScreen(viewModel: HomeViewModel) {
     val searchQuery by viewModel.airportSearchQuery.collectAsState()
     val searchResults by viewModel.searchResults.collectAsState()
     val currentAirport by viewModel.currentAirportDetails.collectAsState()
+    val currentWeather by viewModel.currentAirportWeather.collectAsState()
 
     var selectedReportTab by remember { mutableIntStateOf(0) }
     val reportTabs = listOf("METAR", "TAF")
@@ -46,35 +48,31 @@ fun WeatherScreen(viewModel: HomeViewModel) {
             }
         }
 
-        val displayIcao = currentAirport?.icao
-            ?: if (selectedMode == AirportTabMode.OTHER && otherIcao.length == 4) otherIcao else "ICAO"
+        val targetIcao = currentAirport?.icao
+            ?: if (selectedMode == AirportTabMode.OTHER && otherIcao.length == 4) otherIcao else ""
 
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
-            contentAlignment = Alignment.Center
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
         ) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "${reportTabs[selectedReportTab]} — $displayIcao",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "Weather API integration coming soon.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+            if (targetIcao.length != 4) {
+                Text(
+                    text = "Select or search a 4-letter ICAO airport",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else if (selectedReportTab == 0) {
+                MetarGraphicalPanel(
+                    cached = currentWeather,
+                    airport = currentAirport,
+                    onRefresh = { viewModel.requestWeatherForAirport(targetIcao, forceRefresh = true) }
+                )
+            } else {
+                TafHourlyTablePanel(
+                    cached = currentWeather,
+                    onRefresh = { viewModel.requestWeatherForAirport(targetIcao, forceRefresh = true) }
+                )
             }
         }
     }

@@ -14,6 +14,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import pl.wojciechgunia.pilottoolbox.R
+import androidx.activity.compose.BackHandler
 
 data class MenuItem(val title: String, val icon: ImageVector)
 
@@ -21,11 +22,13 @@ data class MenuItem(val title: String, val icon: ImageVector)
 @Composable
 fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.compose.viewModel()) {
     val configuration = LocalConfiguration.current
-    val isTablet = configuration.screenWidthDp > 600
+    // smallestScreenWidthDp rozróżnia telefon od tabletu niezależnie od obrotu ekranu
+    val isTablet = configuration.smallestScreenWidthDp >= 600
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    var selectedRoute by remember { mutableStateOf("Home") }
+    val selectedRoute by viewModel.selectedNavRoute.collectAsState()
+    val isChartViewerOpen by viewModel.isChartViewerOpen.collectAsState()
 
     val isEditMode by viewModel.isEditMode.collectAsState()
 
@@ -38,7 +41,16 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
         MenuItem("Calculators", Icons.Default.Calculate)
     )
 
-    // Funkcja generująca zawartość menu (wspólna dla Burger Menu i Navigation Rail)
+    BackHandler(
+        enabled = isEditMode || (selectedRoute == "Charts" && isChartViewerOpen) || selectedRoute != "Home"
+    ) {
+        when {
+            isEditMode -> viewModel.cancelWidgetsEdit()
+            selectedRoute == "Charts" && isChartViewerOpen -> viewModel.triggerCloseChartViewer()
+            selectedRoute != "Home" -> viewModel.selectNavRoute("Home")
+        }
+    }
+
     val menuContent: @Composable (ColumnScope.() -> Unit) = {
         Spacer(Modifier.height(16.dp))
         menuItems.forEach { item ->
@@ -47,20 +59,20 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                 label = { Text(item.title) },
                 selected = selectedRoute == item.title,
                 onClick = {
-                    selectedRoute = item.title
+                    viewModel.selectNavRoute(item.title)
                     scope.launch { drawerState.close() }
                 },
                 modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
             )
         }
-        Spacer(modifier = Modifier.weight(1f)) // Wypycha Settings na dół
-        Divider(Modifier.padding(horizontal = 16.dp))
+        Spacer(modifier = Modifier.weight(1f))
+        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
         NavigationDrawerItem(
             icon = { Icon(Icons.Default.Settings, contentDescription = null) },
             label = { Text("Settings") },
             selected = selectedRoute == "Settings",
             onClick = {
-                selectedRoute = "Settings"
+                viewModel.selectNavRoute("Settings")
                 scope.launch { drawerState.close() }
             },
             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).padding(bottom = 16.dp)
@@ -75,30 +87,31 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                 ModalDrawerSheet {
                     Spacer(Modifier.height(16.dp))
                     Text("PilotToolbox", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge)
-                    Divider()
+                    HorizontalDivider()
                     menuContent()
                 }
             }
         }
     ) {
         Row(Modifier.fillMaxSize()) {
-            // Na tablecie wyświetlamy stały Navigation Rail
             if (isTablet) {
                 NavigationRail(
                     Modifier.fillMaxHeight(),
-                    header = {Icon(
-                        painter = painterResource(id = R.drawable.ic_pilot_toolbox_logo),
-                        contentDescription = "PilotToolbox Logo",
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(52.dp).padding(2.dp),
-                    )}
+                    header = {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_pilot_toolbox_logo),
+                            contentDescription = "PilotToolbox Logo",
+                            tint = Color.Unspecified,
+                            modifier = Modifier.size(52.dp).padding(2.dp),
+                        )
+                    }
                 ) {
                     menuItems.forEach { item ->
                         NavigationRailItem(
                             icon = { Icon(item.icon, contentDescription = null) },
                             label = { Text(item.title) },
                             selected = selectedRoute == item.title,
-                            onClick = { selectedRoute = item.title }
+                            onClick = { viewModel.selectNavRoute(item.title) }
                         )
                     }
                     Spacer(modifier = Modifier.weight(1f))
@@ -106,12 +119,11 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                         icon = { Icon(Icons.Default.Settings, contentDescription = null) },
                         label = { Text("Settings") },
                         selected = selectedRoute == "Settings",
-                        onClick = { selectedRoute = "Settings" }
+                        onClick = { viewModel.selectNavRoute("Settings") }
                     )
                 }
             }
 
-            // Prawa sekcja z TopBarem i kontentem
             Scaffold(
                 topBar = {
                     TopAppBar(
@@ -161,18 +173,18 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                                     else -> AirportTabMode.OTHER
                                 }
                                 viewModel.openChartsWithContext(mode, icao, type)
-                                selectedRoute = "Charts"
+                                viewModel.selectNavRoute("Charts")
                             }
                         )
                         "Airports" -> AirportsScreen(
                             viewModel = viewModel,
                             onNavigateToCharts = { mode, icao ->
                                 viewModel.openChartsWithContext(mode, icao)
-                                selectedRoute = "Charts"
+                                viewModel.selectNavRoute("Charts")
                             },
                             onNavigateToWeather = { mode, icao ->
                                 viewModel.openWeatherWithContext(mode, icao)
-                                selectedRoute = "Weather"
+                                viewModel.selectNavRoute("Weather")
                             }
                         )
                         "Charts" -> ChartsScreen(viewModel = viewModel)

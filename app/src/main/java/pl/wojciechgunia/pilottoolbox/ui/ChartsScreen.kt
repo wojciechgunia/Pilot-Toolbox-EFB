@@ -49,6 +49,23 @@ fun ChartsScreen(viewModel: HomeViewModel) {
     val currentAirport by viewModel.currentAirportDetails.collectAsState()
 
     var selectedChart by remember { mutableStateOf<ChartEntity?>(null) }
+    val closeChartTrigger by viewModel.closeChartTrigger.collectAsState()
+
+    LaunchedEffect(closeChartTrigger) {
+        if (closeChartTrigger > 0) {
+            selectedChart = null
+        }
+    }
+
+    LaunchedEffect(selectedChart) {
+        viewModel.setChartViewerOpen(selectedChart != null)
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.setChartViewerOpen(false)
+        }
+    }
 
     val chartTypes = listOf("GND", "SID", "STAR", "APP", "GEN")
     val filteredCharts = charts.filter { it.type.equals(selectedType, ignoreCase = true) }

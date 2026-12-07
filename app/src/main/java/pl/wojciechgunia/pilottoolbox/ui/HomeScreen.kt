@@ -13,24 +13,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import pl.wojciechgunia.pilottoolbox.data.AirportEntity
+import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
 import pl.wojciechgunia.pilottoolbox.data.ChecklistData
 import pl.wojciechgunia.pilottoolbox.data.ChecklistEntity
+import java.util.Locale
+import kotlin.math.roundToInt
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel,
-               onNavigateToCharts: (String, String) -> Unit) {
+fun HomeScreen(
+    viewModel: HomeViewModel,
+    onNavigateToCharts: (String, String) -> Unit
+) {
     val showDialog by viewModel.showRouteDialog.collectAsState()
     val isEditMode by viewModel.isEditMode.collectAsState()
     val widgets by viewModel.widgets.collectAsState()
 
-    // Stany pobrane z bazy
+    // Stany pobrane z bazy i pogody
     val activeRoute by viewModel.activeRoute.collectAsState()
     val depAirport by viewModel.depAirport.collectAsState()
     val desAirport by viewModel.desAirport.collectAsState()
     val allChecklists by viewModel.allChecklists.collectAsState()
     val parsedChecklist by viewModel.parsedChecklist.collectAsState()
+    val weatherMap by viewModel.weatherCacheMap.collectAsState()
 
-    // TEN BLOK ODPOWIADA ZA POKAZANIE POPUPA:
     if (showDialog) {
         RouteSetupDialog(
             lastRoute = viewModel.lastRoute,
@@ -41,7 +46,9 @@ fun HomeScreen(viewModel: HomeViewModel,
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         if (isEditMode) {
@@ -63,7 +70,11 @@ fun HomeScreen(viewModel: HomeViewModel,
                     onEditClicked = { viewModel.toggleEditMode(true) }
                 ) {
                     when (widget.type) {
-                        WidgetType.WEATHER -> WeatherWidgetContent(activeRoute)
+                        WidgetType.WEATHER -> WeatherWidgetContent(
+                            route = activeRoute,
+                            weatherMap = weatherMap,
+                            onRequestWeather = { icao -> viewModel.requestWeatherForAirport(icao, forceRefresh = false) }
+                        )
                         WidgetType.AIRPORTS -> AirportsWidgetContent(activeRoute, depAirport, desAirport)
                         WidgetType.CHARTS -> ChartsWidgetContent(activeRoute, onNavigateToCharts)
                         WidgetType.CHECKLISTS -> ChecklistsWidgetContent(activeRoute, allChecklists, parsedChecklist, viewModel)
@@ -133,7 +144,6 @@ fun WidgetContainer(title: String, onEditClicked: () -> Unit, content: @Composab
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column {
-            // Ciemniejsza belka nagłówka widgetu
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -155,40 +165,76 @@ fun WidgetContainer(title: String, onEditClicked: () -> Unit, content: @Composab
 }
 
 @Composable
-fun WeatherWidgetContent(route: RouteInfo?) {
-    if (route == null || route.depIcao.isEmpty()) {
+fun WeatherWidgetContent(
+    route: RouteInfo?,
+    weatherMap: Map<String, CachedAirportWeather>,
+    onRequestWeather: (String) -> Unit
+) {
+    if (route == null || route.depIcao.length != 4) {
         Box(modifier = Modifier.fillMaxWidth().height(100.dp), contentAlignment = Alignment.Center) {
-            Icon(Icons.Default.WbCloudy, contentDescription = "No Route", modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(
+                Icons.Default.WbCloudy,
+                contentDescription = "Loading...",
+                modifier = Modifier.size(48.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
         return
     }
 
     var selectedTab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Dep ${route.depIcao}", "Arr ${route.desIcao}")
+    val hasDes = route.desIcao.length == 4
+    val tabs = if (hasDes) listOf("Dep ${route.depIcao}", "Arr ${route.desIcao}") else listOf("Dep ${route.depIcao}")
+    val activeIcao = if (selectedTab == 1 && hasDes) route.desIcao.uppercase() else route.depIcao.uppercase()
+
+    LaunchedEffect(activeIcao) {
+        onRequestWeather(activeIcao)
+    }
+
+    val metar = weatherMap[activeIcao]?.metar
 
     Column {
-        TabRow(selectedTabIndex = selectedTab) {
+        TabRow(selectedTabIndex = selectedTab.coerceIn(0, tabs.lastIndex)) {
             tabs.forEachIndexed { index, title ->
                 Tab(selected = selectedTab == index, onClick = { selectedTab = index }, text = { Text(title) })
             }
         }
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Default.Air, contentDescription = "Wind")
-                Text("240/15KT")
+
+        if (metar == null) {
+            Box(modifier = Modifier.fillMaxWidth().height(100.dp), contentAlignment = Alignment.Center) {
+                Icon(
+                    Icons.Default.WbCloudy,
+                    contentDescription = "Loading...",
+                    modifier = Modifier.size(48.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Default.Thermostat, contentDescription = "Temp")
-                Text("12°C")
-            }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Default.Speed, contentDescription = "QNH")
-                Text("1013 hPa")
-            }
-            // Zamiast tekstu VFR może być zielony badge
-            Badge(containerColor = Color(0xFF00E676)) {
-                Text("VFR", modifier = Modifier.padding(4.dp), color = Color.Black)
+        } else {
+            val windDirStr = metar.wdir?.let { String.format(Locale.US, "%03d", it) } ?: "VRB"
+            val windSpd = metar.wspd ?: 0
+            val windText = "$windDirStr/${windSpd}KT"
+            val tempText = metar.temp?.let { "${it.roundToInt()}°C" } ?: "—"
+            val qnhText = metar.altim?.let { "${it.roundToInt()} hPa" } ?: "—"
+            val fltCat = metar.computedFlightCategory()
+            val badgeColor = flightCategoryColor(fltCat)
+
+            Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(Icons.Default.Air, contentDescription = "Wind")
+                    Text(windText, style = MaterialTheme.typography.bodyMedium)
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(Icons.Default.Thermostat, contentDescription = "Temp")
+                    Text(tempText, style = MaterialTheme.typography.bodyMedium)
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(Icons.Default.Speed, contentDescription = "QNH")
+                    Text(qnhText, style = MaterialTheme.typography.bodyMedium)
+                }
+                Badge(containerColor = badgeColor) {
+                    Text(fltCat, modifier = Modifier.padding(4.dp), color = Color.White)
+                }
             }
         }
     }
@@ -250,7 +296,6 @@ fun ChecklistsWidgetContent(
     }
 
     if (route.selectedAircraft == null) {
-        // Wybór samolotu (wyświetla nazwy z bazy Room)
         var expanded by remember { mutableStateOf(false) }
         var tempSelection by remember { mutableStateOf(allChecklists.firstOrNull()?.aircraftCode ?: "") }
 
@@ -281,7 +326,6 @@ fun ChecklistsWidgetContent(
             }
         }
     } else if (checklistData != null) {
-        // Interaktywna checklista z bazy
         var currentPhaseIndex by remember { mutableIntStateOf(0) }
         val phase = checklistData.phases.getOrNull(currentPhaseIndex)
 
@@ -356,7 +400,6 @@ fun ChartsWidgetContent(
     }
 }
 
-// Komponent dla Trybu Edycji Listy Widgetów
 @Composable
 fun WidgetEditItem(
     widget: WidgetState,

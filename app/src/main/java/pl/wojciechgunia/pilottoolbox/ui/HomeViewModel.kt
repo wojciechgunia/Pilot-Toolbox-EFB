@@ -1,6 +1,7 @@
 package pl.wojciechgunia.pilottoolbox.ui
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import pl.wojciechgunia.pilottoolbox.data.ChecklistData
@@ -9,6 +10,8 @@ import com.google.gson.Gson
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
+import pl.wojciechgunia.pilottoolbox.data.WeatherRepository
 
 enum class AirportTabMode { DEP, DES, OTHER }
 enum class WidgetType(val title: String) {
@@ -22,6 +25,17 @@ data class WidgetState(val type: WidgetType, val isVisible: Boolean = true, val 
 data class RouteInfo(val depIcao: String = "", val desIcao: String = "", val selectedAircraft: String? = null)
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
+    private val routePrefs = application.getSharedPreferences("pilot_toolbox_route_prefs", Context.MODE_PRIVATE)
+    private val gson = Gson()
+
+    var lastRoute: RouteInfo = loadSavedLastRoute()
+        private set
+
+    private val weatherRepository = WeatherRepository(application)
+    val weatherCacheMap: StateFlow<Map<String, CachedAirportWeather>> = weatherRepository.weatherMap
+
+    private val _recentOtherIcaos = MutableStateFlow<List<String>>(emptyList())
+    val recentOtherIcaos = _recentOtherIcaos.asStateFlow()
     private val db = PilotDatabase.getDatabase(application)
     private val airportDao = db.airportDao()
     private val checklistDao = db.checklistDao()
@@ -29,10 +43,17 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _showRouteDialog = MutableStateFlow(true)
     val showRouteDialog = _showRouteDialog.asStateFlow()
 
-    val lastRoute = RouteInfo("EPWA", "EPKK", "B738") // Przykładowa poprzednia trasa
-
     private val _activeRoute = MutableStateFlow<RouteInfo?>(null)
     val activeRoute = _activeRoute.asStateFlow()
+
+    private val _selectedNavRoute = MutableStateFlow("Home")
+    val selectedNavRoute: StateFlow<String> = _selectedNavRoute.asStateFlow()
+
+    private val _isChartViewerOpen = MutableStateFlow(false)
+    val isChartViewerOpen: StateFlow<Boolean> = _isChartViewerOpen.asStateFlow()
+
+    private val _closeChartTrigger = MutableStateFlow(0)
+    val closeChartTrigger: StateFlow<Int> = _closeChartTrigger.asStateFlow()
 
     // --- STRUMIENIE Z BAZY DANYCH ---
 
@@ -116,6 +137,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "EPPO")
 
+    val currentAirportWeather: StateFlow<CachedAirportWeather?> = combine(
+        effectiveTargetIcao,
+        weatherCacheMap
+    ) { icao, map ->
+        if (icao.length == 4) map[icao.uppercase()] else null
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
     @OptIn(ExperimentalCoroutinesApi::class)
     val currentAirportDetails = effectiveTargetIcao.flatMapLatest { icao ->
         if (icao.length == 4) airportDao.getAirportFlow(icao.uppercase()) else flowOf(null)
@@ -125,6 +152,45 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val chartsForSelectedAirport = effectiveTargetIcao.flatMapLatest { icao ->
         if (icao.length == 4) chartDao.getChartsForAirport(icao.uppercase()) else flowOf(emptyList())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun requestWeatherForAirport(icao: String, forceRefresh: Boolean = false) {
+        val clean = icao.trim().uppercase()
+        if (clean.length != 4) return
+        viewModelScope.launch {
+            weatherRepository.refreshWeatherIfNeeded(clean, forceRefresh = forceRefresh)
+        }
+    }
+
+    fun selectNavRoute(route: String) {
+        _selectedNavRoute.value = route
+        if (route != "Charts") {
+            _isChartViewerOpen.value = false
+        }
+    }
+
+    fun setChartViewerOpen(isOpen: Boolean) {
+        _isChartViewerOpen.value = isOpen
+    }
+
+    fun triggerCloseChartViewer() {
+        _closeChartTrigger.value += 1
+    }
+    private fun loadSavedLastRoute(): RouteInfo {
+        val rawJson = routePrefs.getString("last_route_json", null)
+        if (!rawJson.isNullOrBlank()) {
+            return try {
+                gson.fromJson(rawJson, RouteInfo::class.java) ?: RouteInfo("EPWA", "EPKK", "B738")
+            } catch (_: Exception) {
+                RouteInfo("EPWA", "EPKK", "B738")
+            }
+        }
+        return RouteInfo("EPWA", "EPKK", "B738")
+    }
+
+    private fun saveLastRoute(route: RouteInfo) {
+        lastRoute = route
+        routePrefs.edit().putString("last_route_json", gson.toJson(route)).apply()
+    }
 
     fun selectAirportTab(mode: AirportTabMode) {
         _selectedAirportTabMode.value = mode
@@ -146,7 +212,16 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             _otherIcao.value = clean
             _selectedIcao.value = clean
             _selectedAirportTabMode.value = AirportTabMode.OTHER
-            _airportSearchQuery.value = "" // czyszczenie pola wyszukiwania po wyborze
+            _airportSearchQuery.value = ""
+
+            val updatedRecent = (listOf(clean) + _recentOtherIcaos.value.filterNot { it == clean }).take(5)
+            _recentOtherIcaos.value = updatedRecent
+            weatherRepository.pruneCache(
+                depIcao = _activeRoute.value?.depIcao,
+                desIcao = _activeRoute.value?.desIcao,
+                recentOtherIcaos = updatedRecent
+            )
+            requestWeatherForAirport(clean)
         }
     }
 
@@ -195,16 +270,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun startNewRoute(dep: String, des: String) {
         val depClean = dep.trim().uppercase()
         val desClean = des.trim().uppercase()
-        _activeRoute.value = RouteInfo(depClean, desClean)
+        val newRoute = RouteInfo(depClean, desClean, _activeRoute.value?.selectedAircraft)
+        _activeRoute.value = newRoute
+        saveLastRoute(newRoute)
         _selectedAirportTabMode.value = if (depClean.length == 4) AirportTabMode.DEP else AirportTabMode.OTHER
         if (depClean.length == 4) _selectedIcao.value = depClean
         _showRouteDialog.value = false
     }
 
     fun continueLastRoute() {
-        _activeRoute.value = lastRoute
+        val saved = loadSavedLastRoute()
+        lastRoute = saved
+        _activeRoute.value = saved
         _selectedAirportTabMode.value = AirportTabMode.DEP
-        if (lastRoute.depIcao.length == 4) _selectedIcao.value = lastRoute.depIcao
+        if (saved.depIcao.length == 4) _selectedIcao.value = saved.depIcao
         _showRouteDialog.value = false
     }
 
@@ -214,7 +293,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setAircraft(aircraft: String) {
-        _activeRoute.update { it?.copy(selectedAircraft = aircraft) }
+        _activeRoute.update { current ->
+            val updated = current?.copy(selectedAircraft = aircraft)
+            if (updated != null) saveLastRoute(updated)
+            updated
+        }
     }
 
     fun toggleChecklistItem(phaseIndex: Int, itemIndex: Int, isChecked: Boolean) {
@@ -282,5 +365,21 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun openChartsFor(icao: String, type: String) {
         _selectedChartIcao.value = icao.uppercase()
         _selectedChartType.value = type
+    }
+
+    init {
+        viewModelScope.launch {
+            while (true) {
+                val targets = buildSet {
+                    _activeRoute.value?.depIcao?.takeIf { it.length == 4 }?.let { add(it.uppercase()) }
+                    _activeRoute.value?.desIcao?.takeIf { it.length == 4 }?.let { add(it.uppercase()) }
+                    effectiveTargetIcao.value.takeIf { it.length == 4 }?.let { add(it.uppercase()) }
+                }
+                targets.forEach { icao ->
+                    weatherRepository.refreshWeatherIfNeeded(icao, forceRefresh = false)
+                }
+                kotlinx.coroutines.delay(60_000L)
+            }
+        }
     }
 }
