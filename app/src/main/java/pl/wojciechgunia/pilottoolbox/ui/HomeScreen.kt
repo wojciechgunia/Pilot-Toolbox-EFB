@@ -64,20 +64,50 @@ fun HomeScreen(
             }
         } else {
             val visibleWidgets = widgets.filter { it.isVisible }
-            itemsIndexed(visibleWidgets) { _, widget ->
-                WidgetContainer(
-                    title = widget.type.title,
-                    onEditClicked = { viewModel.toggleEditMode(true) }
-                ) {
-                    when (widget.type) {
-                        WidgetType.WEATHER -> WeatherWidgetContent(
-                            route = activeRoute,
-                            weatherMap = weatherMap,
-                            onRequestWeather = { icao -> viewModel.requestWeatherForAirport(icao, forceRefresh = false) }
-                        )
-                        WidgetType.AIRPORTS -> AirportsWidgetContent(activeRoute, depAirport, desAirport)
-                        WidgetType.CHARTS -> ChartsWidgetContent(activeRoute, onNavigateToCharts)
-                        WidgetType.CHECKLISTS -> ChecklistsWidgetContent(activeRoute, allChecklists, parsedChecklist, viewModel)
+            if (visibleWidgets.isEmpty()) {
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "All content hidden",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            IconButton(onClick = { viewModel.toggleEditMode(true) }) {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = "Home screen settings",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
+                }
+            } else {
+                itemsIndexed(visibleWidgets) { _, widget ->
+                    WidgetContainer(
+                        title = widget.type.title,
+                        onEditClicked = { viewModel.toggleEditMode(true) }
+                    ) {
+                        when (widget.type) {
+                            WidgetType.WEATHER -> WeatherWidgetContent(
+                                route = activeRoute,
+                                weatherMap = weatherMap,
+                                onRequestWeather = { icao -> viewModel.requestWeatherForAirport(icao, forceRefresh = false) }
+                            )
+                            WidgetType.AIRPORTS -> AirportsWidgetContent(activeRoute, depAirport, desAirport)
+                            WidgetType.CHARTS -> ChartsWidgetContent(activeRoute, onNavigateToCharts)
+                            WidgetType.CHECKLISTS -> ChecklistsWidgetContent(activeRoute, allChecklists, parsedChecklist, viewModel)
+                        }
                     }
                 }
             }

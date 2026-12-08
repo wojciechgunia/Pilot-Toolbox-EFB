@@ -13,52 +13,57 @@ object SeedData {
     // LOTNISKA
     // ------------------------------------------------------------------
     val airports: List<AirportEntity> = listOf(
-        // Polska
-        AirportEntity("EPPO", "Poznań-Ławica", "Poland", "Poznań", "10/28:2504m", "135.900", "119.980", "121.805", "121.805"),
-        AirportEntity("EPWA", "Warsaw Chopin", "Poland", "Warszawa", "15/33:3690m, 11/29:2800m", "128.805", "118.305", "121.905", "121.605"),
-        AirportEntity("EPKK", "Kraków-Balice", "Poland", "Kraków", "07/25:2550m", "121.080", "123.255", "121.980", "121.980"),
-        AirportEntity("EPGD", "Gdańsk Lech Wałęsa", "Poland", "Gdańsk", "11/29:2800m", "127.280", "118.105", "121.905", "121.905"),
-        AirportEntity("EPKT", "Katowice-Pyrzowice", "Poland", "Katowice", "09/27:3200m", "121.080", "129.255", "121.980", "121.980"),
-        AirportEntity("EPWR", "Wrocław-Strachowice", "Poland", "Wrocław", "11/29:2500m", "126.305", "120.255", "121.905", "121.905"),
-        AirportEntity("EPMO", "Warsaw Modlin", "Poland", "Nowy Dwór Mazowiecki", "08/26:2500m", "125.055", "123.930", "119.680", "119.680"),
-        AirportEntity("EPLL", "Łódź", "Poland", "Łódź", "07/25:2300m", "125.055", "124.230", "120.005", "120.005"),
-        AirportEntity("EPSC", "Szczecin-Goleniów", "Poland", "Szczecin", "09/27:2500m", "119.055", "121.255", "121.905", "121.905"),
-        AirportEntity("EPZG", "Zielona Góra-Babimost", "Poland", "Zielona Góra", "06/24:2600m", "128.925", "118.825", "121.905", "121.905"),
-        AirportEntity("EPLY", "Lublin", "Poland", "Lublin", "07/25:2520m", "126.305", "136.430", "121.805", "121.805"),
-        AirportEntity("EPRZ", "Rzeszów-Jasionka", "Poland", "Rzeszów", "09/27:3200m", "133.030", "126.805", "121.805", "121.805"),
-        AirportEntity("EPBY", "Bydgoszcz-Szwederowo", "Poland", "Bydgoszcz", "09/27:2650m", "125.055", "131.005", "131.005", "131.005"),
-        AirportEntity("EPBC", "Warszawa-Babice", "Poland", "Warszawa", "10/28:1000m", "125.055", "119.180", "119.180", "119.180"),
+        AirportEntity("EPPO", "Poznań-Ławica", "Poland", "Poznań", "10/28:2504m", "135.900", "119.980", "121.805", "121.805", "309 ft", "28,ILS II,110.30"),
+        AirportEntity("EPWA", "Warsaw Chopin", "Poland", "Warszawa", "15/33:3690m, 11/29:2800m", "128.805", "118.305", "121.905", "121.605", "362 ft", "33,ILS II/III,110.30;15,ILS I,108.90;29,ILS I,109.90;11,ILS I,111.55"),
+        AirportEntity("EPKK", "Kraków-Balice", "Poland", "Kraków", "07/25:2550m", "121.080", "123.255", "121.980", "121.980", "792 ft", "25,ILS II,111.75;07,ILS I,108.90"),
+        AirportEntity("EPGD", "Gdańsk Lech Wałęsa", "Poland", "Gdańsk", "11/29:2800m", "127.280", "118.105", "121.905", "121.905", "489 ft", "29,ILS II,108.30;11,ILS I,110.50"),
+        AirportEntity("EPKT", "Katowice-Pyrzowice", "Poland", "Katowice", "09/27:3200m", "121.080", "129.255", "121.980", "121.980", "995 ft", "27,ILS II,111.15;09,ILS I,109.30"),
+        AirportEntity("EPWR", "Wrocław-Strachowice", "Poland", "Wrocław", "11/29:2500m", "126.305", "120.255", "121.905", "121.905", "399 ft", "29,ILS II,110.75;11,ILS I,109.70"),
+        AirportEntity("EPMO", "Warsaw Modlin", "Poland", "Nowy Dwór Mazowiecki", "08/26:2500m", "125.055", "123.930", "119.680", "119.680", "341 ft", "26,ILS I,111.35;08,ILS I,108.50"),
+        AirportEntity("EPLL", "Łódź", "Poland", "Łódź", "07/25:2300m", "125.055", "124.230", "120.005", "120.005", "605 ft", "25,ILS I,108.70;07,ILS I,110.10"),
+        AirportEntity("EPSC", "Szczecin-Goleniów", "Poland", "Szczecin", "09/27:2500m", "119.055", "121.255", "121.905", "121.905", "154 ft", "27,ILS I,110.95;09,ILS I,109.50"),
+        AirportEntity("EPZG", "Zielona Góra-Babimost", "Poland", "Zielona Góra", "06/24:2600m", "128.925", "118.825", "121.905", "121.905", "194 ft", "24,ILS I,109.10"),
+        AirportEntity("EPLY", "Lublin", "Poland", "Lublin", "07/25:2520m", "126.305", "136.430", "121.805", "121.805", "663 ft", "25,ILS I,110.15;07,ILS I,109.15"),
+        AirportEntity("EPRZ", "Rzeszów-Jasionka", "Poland", "Rzeszów", "09/27:3200m", "133.030", "126.805", "121.805", "121.805", "797 ft", "27,ILS II,110.30;09,ILS I,111.95"),
+        AirportEntity("EPBY", "Bydgoszcz-Szwederowo", "Poland", "Bydgoszcz", "09/27:2650m", "125.055", "131.005", "131.005", "131.005", "235 ft", "26,ILS I,109.75"),
+        AirportEntity("EPBC", "Warszawa-Babice", "Poland", "Warszawa", "10/28:1000m", "125.055", "119.180", "119.180", "119.180", "350 ft", ""),
+
         // Niemcy
-        AirportEntity("EDDF", "Frankfurt am Main", "Germany", "Frankfurt", "07R/25L:4000m, 07C/25C:4000m, 18:4000m", "120.805", "118.780", "121.805", "121.905"),
-        AirportEntity("EDDB", "Berlin Brandenburg", "Germany", "Berlin", "07L/25R:3600m, 07R/25L:4000m", "119.625", "118.805", "121.705", "121.905"),
-        AirportEntity("EDDH", "Hamburg", "Germany", "Hamburg", "05/23:3250m, 15/33:3666m", "119.505", "126.855", "121.805", "121.705"),
-        AirportEntity("EDDM", "Munich", "Germany", "München", "08L/26R:4000m, 08R/26L:4000m", "120.700", "119.900", "121.975", "121.725"),
-        AirportEntity("EDDL", "Düsseldorf", "Germany", "Düsseldorf", "05L/23R:3000m, 05R/23L:2560m", "127.725", "118.800", "121.800", "121.600"),
-        AirportEntity("EDDS", "Stuttgart", "Germany", "Stuttgart", "07/25:3345m", "125.050", "118.800", "121.725", "119.200"),
+        AirportEntity("EDDF", "Frankfurt am Main", "Germany", "Frankfurt", "07R/25L:4000m, 07C/25C:4000m, 18:4000m", "120.805", "118.780", "121.805", "121.905", "364 ft", "25L,ILS III,111.55;07R,ILS III,110.90;25C,ILS III,110.70;07C,ILS III,109.50;18,ILS III,111.15"),
+        AirportEntity("EDDB", "Berlin Brandenburg", "Germany", "Berlin", "07L/25R:3600m, 07R/25L:4000m", "119.625", "118.805", "121.705", "121.905", "157 ft", "25L,ILS III,110.50;07R,ILS III,111.75;25R,ILS III,108.30;07L,ILS III,111.35"),
+        AirportEntity("EDDH", "Hamburg", "Germany", "Hamburg", "05/23:3250m, 15/33:3666m", "119.505", "126.855", "121.805", "121.705", "53 ft", "23,ILS III,111.50;05,ILS III,109.10;33,ILS III,110.75;15,ILS I,109.70"),
+        AirportEntity("EDDM", "Munich", "Germany", "München", "08L/26R:4000m, 08R/26L:4000m", "120.700", "119.900", "121.975", "121.725", "1487 ft", "26R,ILS III,108.50;08L,ILS III,110.95;26L,ILS III,108.90;08R,ILS III,111.30"),
+        AirportEntity("EDDL", "Düsseldorf", "Germany", "Düsseldorf", "05L/23R:3000m, 05R/23L:2560m", "127.725", "118.800", "121.800", "121.600", "147 ft", "23R,ILS III,111.95;05L,ILS III,109.90;23L,ILS III,110.35;05R,ILS I,108.55"),
+        AirportEntity("EDDS", "Stuttgart", "Germany", "Stuttgart", "07/25:3345m", "125.050", "118.800", "121.725", "119.200", "1276 ft", "25,ILS III,110.10;07,ILS III,109.30"),
+
         // Czechy / Słowacja / Austria
-        AirportEntity("LKPR", "Václav Havel Prague", "Czechia", "Praga", "06/24:3715m, 12/30:3250m", "127.580", "118.105", "121.905", "121.905"),
-        AirportEntity("LZTT", "Poprad-Tatry", "Slovakia", "Poprad", "09/27:2600m", "119.055", "121.355", "121.355", "121.355"),
-        AirportEntity("LZBR", "Bratislava Milan Rastislav Štefánik", "Slovakia", "Bratislava", "13/31:3190m, 04/22:2900m", "120.905", "118.305", "120.905", "120.905"),
-        AirportEntity("LOWW", "Vienna", "Austria", "Wiedeń", "16/34:3600m, 11/29:2960m", "119.150", "119.400", "121.600", "121.700"),
+        AirportEntity("LKPR", "Václav Havel Prague", "Czechia", "Praga", "06/24:3715m, 12/30:3250m", "127.580", "118.105", "121.905", "121.905", "1247 ft", "24,ILS III,110.30;06,ILS II,109.90;30,ILS I,111.15"),
+        AirportEntity("LZTT", "Poprad-Tatry", "Slovakia", "Poprad", "09/27:2600m", "119.055", "121.355", "121.355", "121.355", "2357 ft", "27,ILS I,110.90;09,ILS I,108.50"),
+        AirportEntity("LZBR", "Bratislava Milan Rastislav Štefánik", "Slovakia", "Bratislava", "13/31:3190m, 04/22:2900m", "120.905", "118.305", "120.905", "120.905", "436 ft", "31,ILS II,110.10;13,ILS I,109.70;22,ILS I,111.90"),
+        AirportEntity("LOWW", "Vienna", "Austria", "Wiedeń", "16/34:3600m, 11/29:2960m", "119.150", "119.400", "121.600", "121.700", "600 ft", "16,ILS III,110.30;34,ILS III,108.70;29,ILS III,111.50;11,ILS I,111.10"),
+
         // Wielka Brytania
-        AirportEntity("EGLL", "London Heathrow", "United Kingdom", "Londyn", "09L/27R:3902m, 09R/27L:3902m", "119.725", "118.700", "121.750", "121.600"),
-        AirportEntity("EGKK", "London Gatwick", "United Kingdom", "Londyn", "08/26:3316m", "126.825", "118.400", "121.650", "121.800"),
+        AirportEntity("EGLL", "London Heathrow", "United Kingdom", "Londyn", "09L/27R:3902m, 09R/27L:3902m", "119.725", "118.700", "121.750", "121.600", "83 ft", "27L,ILS III,110.30;09R,ILS III,110.95;27R,ILS III,109.50;09L,ILS III,111.50"),
+        AirportEntity("EGKK", "London Gatwick", "United Kingdom", "Londyn", "08/26:3316m", "126.825", "118.400", "121.650", "121.800", "203 ft", "26R,ILS III,110.90;08L,ILS III,111.15"),
+
         // Francja
-        AirportEntity("LFPG", "Paris Charles de Gaulle", "France", "Paryż", "08L/26R:4215m, 08R/26L:2960m, 09L/27R:4215m, 09R/27L:2720m", "119.250", "118.150", "121.800", "121.975"),
-        AirportEntity("LFBO", "Toulouse-Blagnac", "France", "Tuluza", "13/31:3500m", "121.950", "118.100", "121.700", "121.600"),
-        // pozostała Europa
-        AirportEntity("EHAM", "Amsterdam Schiphol", "Netherlands", "Amsterdam", "18R/36L:3800m, 18C/36C:3500m, 06/24:3500m", "119.055", "118.405", "121.700", "121.800"),
-        AirportEntity("LEMD", "Madrid-Barajas", "Spain", "Madryt", "14L/32R:4350m, 14R/32L:4100m, 18R/36L:3988m", "118.150", "118.500", "121.900", "121.800"),
-        AirportEntity("LIRF", "Rome Fiumicino", "Italy", "Rzym", "16L/34R:3900m, 16C/34C:3300m, 16R/34L:3900m", "119.450", "118.500", "121.800", "121.700"),
-        AirportEntity("LSZH", "Zürich", "Switzerland", "Zurych", "14/32:3700m, 16/34:3300m, 10/28:2500m", "127.400", "118.100", "121.600", "121.900"),
-        AirportEntity("EKCH", "Copenhagen Kastrup", "Denmark", "Kopenhaga", "04L/22R:3600m, 04R/22L:3300m, 12/30:2800m", "119.550", "118.100", "121.900", "119.800"),
-        AirportEntity("ESSA", "Stockholm Arlanda", "Sweden", "Sztokholm", "01/19:3301m, 08/26:2500m, 01L/19R:3300m", "119.550", "118.500", "121.600", "121.700"),
-        AirportEntity("EFHK", "Helsinki-Vantaa", "Finland", "Helsinki", "04L/22R:3440m, 04R/22L:3000m, 15/33:2860m", "121.500", "118.900", "121.700", "121.800"),
-        // dalekie trasy
-        AirportEntity("KJFK", "New York John F. Kennedy", "USA", "Nowy Jork", "04L/22R:3682m, 13L/31R:4423m, 04R/22L:2560m, 13R/31L:3048m", "123.900", "119.100", "121.650", "135.900"),
-        AirportEntity("KLAX", "Los Angeles", "USA", "Los Angeles", "06L/24R:3382m, 06R/24L:3685m, 07L/25R:3382m, 07R/25L:3265m", "124.550", "120.950", "121.650", "124.300"),
-        AirportEntity("OMDB", "Dubai", "UAE", "Dubaj", "12L/30R:4000m, 12R/30L:4000m", "124.900", "118.500", "121.600", "118.750"),
-        AirportEntity("WSSS", "Singapore Changi", "Singapore", "Singapur", "02L/20R:4000m, 02C/20C:4000m, 02R/20L:2750m", "125.500", "118.600", "121.700", "128.800")
+        AirportEntity("LFPG", "Paris Charles de Gaulle", "France", "Paryż", "08L/26R:4215m, 08R/26L:2960m, 09L/27R:4215m, 09R/27L:2720m", "119.250", "118.150", "121.800", "121.975", "392 ft", "26L,ILS III,111.55;08R,ILS III,109.50;27L,ILS III,108.55;09R,ILS III,110.75"),
+        AirportEntity("LFBO", "Toulouse-Blagnac", "France", "Tuluza", "13/31:3500m", "121.950", "118.100", "121.700", "121.600", "499 ft", "32L,ILS III,110.50;14R,ILS III,108.90"),
+
+        // Pozostała Europa
+        AirportEntity("EHAM", "Amsterdam Schiphol", "Netherlands", "Amsterdam", "18R/36L:3800m, 18C/36C:3500m, 06/24:3500m", "119.055", "118.405", "121.700", "121.800", "-11 ft", "18R,ILS III,110.10;36L,ILS III,108.75;18C,ILS III,111.95;06,ILS III,109.50"),
+        AirportEntity("LEMD", "Madrid-Barajas", "Spain", "Madryt", "14L/32R:4350m, 14R/32L:4100m, 18R/36L:3988m", "118.150", "118.500", "121.900", "121.800", "1998 ft", "32L,ILS III,109.50;14R,ILS III,110.30;32R,ILS III,111.75;18R,ILS III,111.10"),
+        AirportEntity("LIRF", "Rome Fiumicino", "Italy", "Rzym", "16L/34R:3900m, 16C/34C:3300m, 16R/34L:3900m", "119.450", "118.500", "121.800", "121.700", "13 ft", "16L,ILS III,110.30;34R,ILS III,109.70;16R,ILS III,108.50;25,ILS III,111.30"),
+        AirportEntity("LSZH", "Zürich", "Switzerland", "Zurych", "14/32:3700m, 16/34:3300m, 10/28:2500m", "127.400", "118.100", "121.600", "121.900", "1416 ft", "14,ILS III,110.90;28,ILS III,108.30;16,ILS I,111.75"),
+        AirportEntity("EKCH", "Copenhagen Kastrup", "Denmark", "Kopenhaga", "04L/22R:3600m, 04R/22L:3300m, 12/30:2800m", "119.550", "118.100", "121.900", "119.800", "17 ft", "22L,ILS III,110.90;04R,ILS III,109.10;22R,ILS III,111.55;12,ILS I,111.30"),
+        AirportEntity("ESSA", "Stockholm Arlanda", "Sweden", "Sztokholm", "01/19:3301m, 08/26:2500m, 01L/19R:3300m", "119.550", "118.500", "121.600", "121.700", "137 ft", "01L,ILS III,110.10;19R,ILS III,109.90;01R,ILS III,110.75;26,ILS I,111.55"),
+        AirportEntity("EFHK", "Helsinki-Vantaa", "Finland", "Helsinki", "04L/22R:3440m, 04R/22L:3000m, 15/33:2860m", "121.500", "118.900", "121.700", "121.800", "179 ft", "22L,ILS III,110.30;04R,ILS III,111.35;15,ILS III,108.90;04L,ILS I,109.50"),
+
+        // Dalekie trasy
+        AirportEntity("KJFK", "New York John F. Kennedy", "USA", "Nowy Jork", "04L/22R:3682m, 13L/31R:4423m, 04R/22L:2560m, 13R/31L:3048m", "123.900", "119.100", "121.650", "135.900", "13 ft", "04L,ILS III,110.90;22R,ILS III,111.50;04R,ILS III,109.50;31L,ILS I,108.30"),
+        AirportEntity("KLAX", "Los Angeles", "USA", "Los Angeles", "06L/24R:3382m, 06R/24L:3685m, 07L/25R:3382m, 07R/25L:3265m", "124.550", "120.950", "121.650", "124.300", "128 ft", "24R,ILS III,109.90;25L,ILS III,111.70;06L,ILS I,110.70;07R,ILS I,111.10"),
+        AirportEntity("OMDB", "Dubai", "UAE", "Dubaj", "12L/30R:4000m, 12R/30L:4000m", "124.900", "118.500", "121.600", "118.750", "62 ft", "30R,ILS III,111.75;12L,ILS III,109.30;30L,ILS III,110.30;12R,ILS III,111.35"),
+        AirportEntity("WSSS", "Singapore Changi", "Singapore", "Singapur", "02L/20R:4000m, 02C/20C:4000m, 02R/20L:2750m", "125.500", "118.600", "121.700", "128.800", "22 ft", "02L,ILS III,110.90;20R,ILS III,109.70;02C,ILS III,111.50;20C,ILS III,108.90")
     )
 
     // ------------------------------------------------------------------

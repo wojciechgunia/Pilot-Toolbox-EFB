@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import pl.wojciechgunia.pilottoolbox.data.PilotDatabase.Companion.parseIlsEntries
 
 @Composable
 fun AirportsScreen(
@@ -68,6 +69,7 @@ fun AirportsScreen(
                 }
             } else {
                 val apt = airport!!
+                val ilsEntries = remember(apt.ils) { parseIlsEntries(apt.ils) }
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -86,6 +88,9 @@ fun AirportsScreen(
                         HorizontalDivider()
                         AirportInfoRow("City", apt.city)
                         AirportInfoRow("Country", apt.country)
+                        if (apt.elevation.isNotBlank()) {
+                            AirportInfoRow("Elevation", apt.elevation)
+                        }
                     }
                 }
 
@@ -109,6 +114,31 @@ fun AirportsScreen(
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = FontWeight.Medium
                             )
+                        }
+                    }
+                }
+
+                if (ilsEntries.isNotEmpty()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = "ILS",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            HorizontalDivider()
+                            ilsEntries.forEach { ils ->
+                                AirportInfoRow(
+                                    label = "RWY ${ils.runway} — ${ils.category}",
+                                    value = "${ils.frequency} MHz"
+                                )
+                            }
                         }
                     }
                 }

@@ -21,6 +21,10 @@ enum class WidgetType(val title: String) {
     CHECKLISTS("CHECKLISTS")
 }
 
+enum class AppThemeMode {
+    SYSTEM, LIGHT, DARK
+}
+
 data class WidgetState(val type: WidgetType, val isVisible: Boolean = true, val order: Int)
 data class RouteInfo(val depIcao: String = "", val desIcao: String = "", val selectedAircraft: String? = null)
 
@@ -83,14 +87,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     // --- STAN WIDGETÓW (jak poprzednio) ---
 
-    private val _widgets = MutableStateFlow(
-        listOf(
-            WidgetState(WidgetType.WEATHER, true, 0),
-            WidgetState(WidgetType.AIRPORTS, true, 1),
-            WidgetState(WidgetType.CHARTS, true, 2),
-            WidgetState(WidgetType.CHECKLISTS, true, 3)
-        )
-    )
+    private val _widgets = MutableStateFlow(loadSavedWidgets())
     val widgets = _widgets.asStateFlow()
     private var _tempWidgets = emptyList<WidgetState>()
 
@@ -116,6 +113,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _airportSearchQuery = MutableStateFlow("")
     val airportSearchQuery = _airportSearchQuery.asStateFlow()
+
+    private val _themeMode = MutableStateFlow(loadSavedThemeMode())
+    val themeMode: StateFlow<AppThemeMode> = _themeMode.asStateFlow()
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val searchResults = _airportSearchQuery.flatMapLatest { q ->
@@ -153,6 +153,50 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         if (icao.length == 4) chartDao.getChartsForAirport(icao.uppercase()) else flowOf(emptyList())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    private fun loadSavedThemeMode(): AppThemeMode {
+        val raw = routePrefs.getString("theme_mode", AppThemeMode.SYSTEM.name) ?: AppThemeMode.SYSTEM.name
+        return try {
+            AppThemeMode.valueOf(raw)
+        } catch (_: Exception) {
+            AppThemeMode.SYSTEM
+        }
+    }
+
+    fun setThemeMode(mode: AppThemeMode) {
+        _themeMode.value = mode
+        routePrefs.edit().putString("theme_mode", mode.name).apply()
+    }
+
+    private fun defaultWidgets(): List<WidgetState> = listOf(
+        WidgetState(WidgetType.WEATHER, true, 0),
+        WidgetState(WidgetType.AIRPORTS, true, 1),
+        WidgetState(WidgetType.CHARTS, true, 2),
+        WidgetState(WidgetType.CHECKLISTS, true, 3)
+    )
+
+    private fun loadSavedWidgets(): List<WidgetState> {
+        val rawJson = routePrefs.getString("widgets_json", null)
+        if (!rawJson.isNullOrBlank()) {
+            return try {
+                val type = object : com.google.gson.reflect.TypeToken<List<WidgetState>>() {}.type
+                val loaded: List<WidgetState> = gson.fromJson(rawJson, type) ?: emptyList()
+                val validTypes = WidgetType.entries.toSet()
+                val filtered = loaded.filter { it.type in validTypes }.distinctBy { it.type }
+                val missing = WidgetType.entries.filterNot { t -> filtered.any { it.type == t } }
+                    .mapIndexed { idx, t -> WidgetState(t, true, filtered.size + idx) }
+                (filtered + missing).mapIndexed { idx, w -> w.copy(order = idx) }
+            } catch (_: Exception) {
+                defaultWidgets()
+            }
+        }
+        return defaultWidgets()
+    }
+
+    private fun saveWidgetsToPrefs(list: List<WidgetState>) {
+        val normalized = list.mapIndexed { idx, w -> w.copy(order = idx) }
+        _widgets.value = normalized
+        routePrefs.edit().putString("widgets_json", gson.toJson(normalized)).apply()
+    }
     fun requestWeatherForAirport(icao: String, forceRefresh: Boolean = false) {
         val clean = icao.trim().uppercase()
         if (clean.length != 4) return
@@ -204,6 +248,42 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun onAirportSearchQueryChange(query: String) {
         _airportSearchQuery.value = query
+    }
+
+    fun updateRouteAirports(newDep: String, newDes: String) {
+        val depClean = newDep.trim().uppercase()
+        val desClean = newDes.trim().uppercase()
+
+        val current = _activeRoute.value
+        val finalDep = if (depClean.length == 4) depClean else current?.depIcao.orEmpty()
+        val finalDes = if (desClean.length == 4) desClean else current?.desIcao.orEmpty()
+
+        val updatedRoute = RouteInfo(
+            depIcao = finalDep,
+            desIcao = finalDes,
+            selectedAircraft = current?.selectedAircraft
+        )
+        _activeRoute.value = updatedRoute
+        saveLastRoute(updatedRoute)
+
+        if (finalDep.length == 4) {
+            requestWeatherForAirport(finalDep, forceRefresh = false)
+        }
+        if (finalDes.length == 4) {
+            requestWeatherForAirport(finalDes, forceRefresh = false)
+        }
+
+        weatherRepository.pruneCache(
+            depIcao = finalDep.takeIf { it.length == 4 },
+            desIcao = finalDes.takeIf { it.length == 4 },
+            recentOtherIcaos = _recentOtherIcaos.value
+        )
+
+        if (_selectedAirportTabMode.value == AirportTabMode.DEP && finalDep.length == 4) {
+            _selectedIcao.value = finalDep
+        } else if (_selectedAirportTabMode.value == AirportTabMode.DES && finalDes.length == 4) {
+            _selectedIcao.value = finalDes
+        }
     }
 
     fun selectOtherAirportFromSearch(icao: String) {
@@ -329,7 +409,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         if (enter) _tempWidgets = _widgets.value
         _isEditMode.value = enter
     }
-    fun saveWidgets() { toggleEditMode(false) }
+    fun saveWidgets() {
+        saveWidgetsToPrefs(_widgets.value)
+        _isEditMode.value = false
+    }
     fun cancelWidgetsEdit() {
         _widgets.value = _tempWidgets
         toggleEditMode(false)

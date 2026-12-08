@@ -40,7 +40,6 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
         MenuItem("Weather", Icons.Default.Cloud),
         MenuItem("Calculators", Icons.Default.Calculate)
     )
-
     BackHandler(
         enabled = isEditMode || (selectedRoute == "Charts" && isChartViewerOpen) || selectedRoute != "Home"
     ) {
@@ -190,6 +189,11 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                         "Charts" -> ChartsScreen(viewModel = viewModel)
                         "Weather" -> WeatherScreen(viewModel = viewModel)
                         "Checklists" -> ChecklistsScreen(viewModel = viewModel)
+                        "Settings" -> SettingsScreen(
+                            viewModel = viewModel,
+                            onNavigateToHomeEdit = { viewModel.selectNavRoute("Home") }
+                        )
+                        "Calculators" -> CalculatorsScreen(viewModel = viewModel)
                         else -> CenterText("Screen: $selectedRoute")
                     }
                 }

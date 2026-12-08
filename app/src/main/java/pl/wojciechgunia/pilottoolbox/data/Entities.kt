@@ -15,7 +15,9 @@ data class AirportEntity(
     val freqApp: String,
     val freqTwr: String,
     val freqGnd: String,
-    val freqDel: String
+    val freqDel: String,
+    val elevation: String = "",
+    val ils: String = ""
 )
 
 @Entity(

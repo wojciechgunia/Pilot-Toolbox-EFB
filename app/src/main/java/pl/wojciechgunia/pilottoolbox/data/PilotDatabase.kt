@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 @Database(
     entities = [AirportEntity::class, ChartEntity::class, ChecklistEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class PilotDatabase : RoomDatabase() {
@@ -39,6 +39,29 @@ abstract class PilotDatabase : RoomDatabase() {
                 INSTANCE = instance
                 instance
             }
+        }
+
+        data class IlsEntry(
+            val runway: String,
+            val category: String,
+            val frequency: String
+        )
+
+        fun parseIlsEntries(rawIls: String?): List<IlsEntry> {
+            if (rawIls.isNullOrBlank()) return emptyList()
+            return rawIls.split(";")
+                .mapNotNull { chunk ->
+                    val parts = chunk.split(",").map { it.trim() }
+                    if (parts.size >= 3 && parts[0].isNotEmpty()) {
+                        IlsEntry(
+                            runway = parts[0],
+                            category = parts[1],
+                            frequency = parts[2]
+                        )
+                    } else {
+                        null
+                    }
+                }
         }
     }
 
