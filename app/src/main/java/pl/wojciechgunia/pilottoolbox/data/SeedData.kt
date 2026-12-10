@@ -69,18 +69,8 @@ object SeedData {
     // ------------------------------------------------------------------
     // CHARTY (linki do dokumentów PANSA — zależne od cyklu AIRAC)
     // ------------------------------------------------------------------
-    val charts: List<ChartEntity> = listOf(
-        ChartEntity(1, "EPPO", "AERODROME CHART", "GND", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/02/AD_2_EPPO_2-1.pdf"),
-        ChartEntity(2, "EPPO", "RNAV RWY 10", "SID", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/08/AD_2_EPPO_08-1.pdf"),
-        ChartEntity(3, "EPPO", "RNAV RWY 28", "SID", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/08/AD_2_EPPO_08-5.pdf"),
-        ChartEntity(4, "EPPO", "RNAV RWY 10", "STAR", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/10/AD_2_EPPO_10-3.pdf"),
-        ChartEntity(5, "EPPO", "RNAV RWY 28", "STAR", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/10/AD_2_EPPO_10-7.pdf"),
-        ChartEntity(6, "EPPO", "(RNP) RWY 10 (CAT A,B,C,D)", "APP", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-9.pdf"),
-        ChartEntity(7, "EPPO", "(VOR) RWY 10 (CAT A,B,C,D)", "APP", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-5.pdf"),
-        ChartEntity(8, "EPPO", "(ILS y CAT II or LOC y) RWY 28 (CAT A,B,C,D)", "APP", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-3.pdf"),
-        ChartEntity(9, "EPPO", "(RNP) RWY 28 (CAT A,B,C,D)", "APP", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-13.pdf"),
-        ChartEntity(10, "EPPO", "(VOR) RWY 28 (CAT A,B,C,D)", "APP", "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-7.pdf")
-    )
+    // Pełna lista chartów (wszystkie lotniska PL, eAIP PANSA) jest w SeedCharts.kt
+    val charts: List<ChartEntity> = SeedCharts.charts
 
     // ------------------------------------------------------------------
     // CHECKLISTY

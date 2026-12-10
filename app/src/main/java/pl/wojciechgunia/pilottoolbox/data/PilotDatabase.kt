@@ -89,10 +89,13 @@ abstract class PilotDatabase : RoomDatabase() {
             // więc seed można bezpiecznie odświeżać przy każdym otwarciu bazy.
             airportDao.insertAll(SeedData.airports)
 
-            // 2. DRUGIE Charty (gdy lotnisko EPPO już istnieje w bazie)
-            if (chartDao.getChartsCountForAirport("EPPO") == 0) {
+            // 2. DRUGIE Charty — per lotnisko: dopisujemy tylko gdy dane ICAO nie ma jeszcze chartów
+            SeedData.charts.groupBy { it.airportIcao }.forEach { (icao, airportCharts) ->
 
-                chartDao.insertAll(SeedData.charts)
+                if (chartDao.getChartsCountForAirport(icao) == 0) {
+
+                    chartDao.insertAll(airportCharts)
+                }
             }
 
             // 3. TRZECIE Checklisty — dopisujemy tylko brakujące kody samolotów,
