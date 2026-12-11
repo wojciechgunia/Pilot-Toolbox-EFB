@@ -1,195 +1,110 @@
 {
   "aircraftCode": "B77W",
-  "aircraftFullName": "Boeing 777-300ER",
+  "aircraftFullName": "Boeing 777",
   "phases": [
     {
-      "name": "PRE-FLIGHT",
+      "name": "PREFLIGHT",
       "items": [
-        {
-          "task": "EFB",
-          "action": "ON BOARD & UPDATED",
-          "state": false
-        },
-        {
-          "task": "Oxygen",
-          "action": "TESTED",
-          "state": false
-        },
-        {
-          "task": "Flight Instruments",
-          "action": "HDG & ALTIMETER SET",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "EICAS Messages",
-          "action": "REVIEWED",
-          "state": false
-        }
+        { "task": "Oxygen", "action": "Tested, 100%", "state": false },
+        { "task": "Flight instruments", "action": "HDG / Altimeter", "state": false },
+        { "task": "Parking brake", "action": "Set", "state": false },
+        { "task": "Fuel control switches", "action": "CUTOFF", "state": false },
+        { "task": "Fuel", "action": "Required / Onboard", "state": false },
+        { "task": "Doors mode", "action": "DISARMED", "state": false },
+        { "task": "Flight deck door", "action": "Closed and locked", "state": false },
+        { "task": "Passenger signs", "action": "ON", "state": false },
+        { "task": "Supernumerary signs", "action": "ON", "state": false },
+        { "task": "MCP", "action": "V2, HDG/TRK, ALTITUDE", "state": false },
+        { "task": "Takeoff speeds", "action": "V1, VR, V2", "state": false },
+        { "task": "CDU preflight", "action": "Completed", "state": false },
+        { "task": "Trim", "action": "Units, 0, 0", "state": false },
+        { "task": "Taxi and takeoff briefing", "action": "Completed", "state": false }
       ]
     },
     {
       "name": "BEFORE START",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Passenger Signs",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "CDU Preflight",
-          "action": "COMPLETED",
-          "state": false
-        },
-        {
-          "task": "Takeoff Speeds",
-          "action": "V1, VR, V2 SET",
-          "state": false
-        },
-        {
-          "task": "Taxi & Takeoff Briefing",
-          "action": "COMPLETED",
-          "state": false
-        },
-        {
-          "task": "Anti-Collision Light",
-          "action": "ON",
-          "state": false
-        }
+        { "task": "Beacon", "action": "ON", "state": false },
+        { "task": "Anti-ice", "action": "ON", "state": false },
+        { "task": "Recall", "action": "Checked", "state": false },
+        { "task": "Autobrake", "action": "RTO", "state": false },
+        { "task": "Flight controls", "action": "Checked", "state": false },
+        { "task": "Doors", "action": "Auto", "state": false },
+        { "task": "Ground equipment", "action": "Clear", "state": false }
       ]
     },
     {
       "name": "BEFORE TAXI",
       "items": [
-        {
-          "task": "Generators",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Pitot Heat",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Anti-Ice",
-          "action": "AS REQ",
-          "state": false
-        },
-        {
-          "task": "Autobrake",
-          "action": "RTO",
-          "state": false
-        },
-        {
-          "task": "Flight Controls",
-          "action": "CHECKED",
-          "state": false
-        },
-        {
-          "task": "Ground Equipment",
-          "action": "CLEARED",
-          "state": false
-        }
+        { "task": "Speedbrake", "action": "DOWN", "state": false },
+        { "task": "APU selector", "action": "START, then ON", "state": false },
+        { "task": "Landing lights", "action": "OFF", "state": false },
+        { "task": "Strobe lights", "action": "OFF", "state": false },
+        { "task": "Weather radar", "action": "OFF", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKEOFF",
       "items": [
-        {
-          "task": "Flaps",
-          "action": "SET, SLAT/FLAP SYNC",
-          "state": false
-        },
-        {
-          "task": "Stabilizer Trim",
-          "action": "SET FOR TAKEOFF",
-          "state": false
-        }
+        { "task": "Flaps", "action": "UP", "state": false },
+        { "task": "Cabin Ready", "action": "Received", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER TAKEOFF",
+      "items": [
+        { "task": "Landing gear", "action": "UP", "state": false },
+        { "task": "Flaps", "action": "UP", "state": false }
       ]
     },
     {
       "name": "DESCENT",
       "items": [
-        {
-          "task": "Pressurization",
-          "action": "LANDING ALT SET",
-          "state": false
-        },
-        {
-          "task": "Autobrake",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Landing Data",
-          "action": "VREF, MINIMA SET",
-          "state": false
-        },
-        {
-          "task": "Approach Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "Recall", "action": "Checked", "state": false },
+        { "task": "Notes", "action": "Checked", "state": false },
+        { "task": "Autobrake", "action": "SET", "state": false },
+        { "task": "Landing data", "action": "VREF / Minimums", "state": false },
+        { "task": "Approach briefing", "action": "Completed", "state": false }
+      ]
+    },
+    {
+      "name": "APPROACH",
+      "items": [
+        { "task": "Altimeters", "action": "SET", "state": false },
+        { "task": "Passenger signs", "action": "ON", "state": false },
+        { "task": "Supernumerary signs", "action": "ON", "state": false }
       ]
     },
     {
       "name": "LANDING",
       "items": [
-        {
-          "task": "Speedbrake",
-          "action": "ARMED",
-          "state": false
-        },
-        {
-          "task": "Landing Gear",
-          "action": "DOWN, 3 GREEN",
-          "state": false
-        },
-        {
-          "task": "Flaps",
-          "action": "SET",
-          "state": false
-        }
+        { "task": "Speedbrake", "action": "ARMED", "state": false },
+        { "task": "Landing gear", "action": "DOWN", "state": false },
+        { "task": "Flaps", "action": "SET", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER LANDING",
+      "items": [
+        { "task": "Flaps", "action": "UP", "state": false }
       ]
     },
     {
       "name": "SHUTDOWN",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "OFF",
-          "state": false
-        },
-        {
-          "task": "Flaps",
-          "action": "UP",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Engines",
-          "action": "CUTOFF",
-          "state": false
-        },
-        {
-          "task": "EICAS Messages",
-          "action": "REVIEWED",
-          "state": false
-        }
+        { "task": "Hydraulic panel", "action": "Set", "state": false },
+        { "task": "Fuel pumps", "action": "OFF", "state": false },
+        { "task": "Parking brake", "action": "SET", "state": false },
+        { "task": "Fuel control switches", "action": "CUTOFF", "state": false }
+      ]
+    },
+    {
+      "name": "SECURE",
+      "items": [
+        { "task": "ADIRU", "action": "OFF", "state": false },
+        { "task": "Emergency lights", "action": "OFF", "state": false },
+        { "task": "Packs", "action": "OFF", "state": false },
+        { "task": "Battery switch", "action": "OFF", "state": false }
       ]
     }
   ]

@@ -1,175 +1,270 @@
 {
   "aircraftCode": "SR22",
-  "aircraftFullName": "Cirrus SR22",
+  "aircraftFullName": "Cirrus SR22T G6",
   "phases": [
     {
-      "name": "PRE-FLIGHT",
+      "name": "PREFLIGHT INSPECTION",
       "items": [
-        {
-          "task": "CAPS Pin",
-          "action": "REMOVED / SAFETY CHECKED",
-          "state": false
-        },
-        {
-          "task": "Documents",
-          "action": "ON BOARD",
-          "state": false
-        },
-        {
-          "task": "Fuel Quantity",
-          "action": "CHECKED & SUMPED",
-          "state": false
-        },
-        {
-          "task": "Exterior Walkaround",
-          "action": "COMPLETED",
-          "state": false
-        },
-        {
-          "task": "Seats & Belts",
-          "action": "SECURED",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "SET",
-          "state": false
-        }
+        { "task": "Cockpit Covers", "action": "REMOVE", "state": false },
+        { "task": "Parking Brake", "action": "SET", "state": false },
+        { "task": "Avionics Power Switch", "action": "OFF", "state": false },
+        { "task": "Battery 2", "action": "ON", "state": false },
+        { "task": "Essential Bus", "action": "CHECK 23-25 V", "state": false },
+        { "task": "Battery 1", "action": "ON", "state": false },
+        { "task": "Avionics Cooling Fans", "action": "AUDIBLE", "state": false },
+        { "task": "Oxygen System", "action": "ON, CHECK, THEN OFF", "state": false },
+        { "task": "Fuel Quantity", "action": "CHECK", "state": false },
+        { "task": "Fuel Selector", "action": "FULLEST TANK", "state": false },
+        { "task": "Flaps", "action": "100%", "state": false },
+        { "task": "Battery 1 & 2", "action": "OFF", "state": false },
+        { "task": "Circuit Breakers", "action": "CHECK", "state": false },
+        { "task": "Alt Static Source", "action": "NORMAL", "state": false }
       ]
     },
     {
-      "name": "BEFORE START",
+      "name": "EXTERIOR INSPECTION / WALKAROUND",
       "items": [
-        {
-          "task": "Avionics Master",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Fuel Pump",
-          "action": "BOOST",
-          "state": false
-        },
-        {
-          "task": "Mixture",
-          "action": "FULL FORWARD",
-          "state": false
-        },
-        {
-          "task": "Throttle",
-          "action": "CRACKED OPEN",
-          "state": false
-        },
-        {
-          "task": "Engine",
-          "action": "STARTED",
-          "state": false
-        }
+        { "task": "Engine Covers, Pitot Covers", "action": "REMOVE", "state": false },
+        { "task": "Tie Downs, Chocks", "action": "REMOVE", "state": false },
+        { "task": "Aircraft Prepositioning", "action": "AS REQ", "state": false }
       ]
     },
     {
-      "name": "RUN-UP",
+      "name": "BEFORE STARTING ENGINE",
       "items": [
-        {
-          "task": "Magnetos",
-          "action": "CHECKED",
-          "state": false
-        },
-        {
-          "task": "Avionics / Radios",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Engine Instruments",
-          "action": "IN GREEN",
-          "state": false
-        }
+        { "task": "MSFS EFB - Payload & Fuel", "action": "SET", "state": false },
+        { "task": "MSFS EFB - Flight Planning", "action": "COMPLETE", "state": false },
+        { "task": "Preflight Inspection", "action": "COMPLETE", "state": false },
+        { "task": "Cabin Doors", "action": "CLOSED", "state": false }
+      ]
+    },
+    {
+      "name": "ENGINE START",
+      "items": [
+        { "task": "Parking Brake", "action": "SET", "state": false },
+        { "task": "Batteries 1 & 2", "action": "ON", "state": false },
+        { "task": "Internal Lighting / Display Brightness", "action": "AS REQ", "state": false },
+        { "task": "Nav Lights", "action": "ON", "state": false },
+        { "task": "Strobe Lights", "action": "ON", "state": false },
+        { "task": "Power Lever", "action": "FULL FORWARD", "state": false },
+        { "task": "Mixture Lever", "action": "FULL RICH", "state": false },
+        { "task": "Propeller Area", "action": "CLEAR", "state": false },
+        { "task": "Power Lever", "action": "FULL FORWARD", "state": false },
+        { "task": "Fuel Pump", "action": "BOOST (or PRIME)", "state": false },
+        { "task": "Power Lever", "action": "OPEN 1/4 INCH", "state": false },
+        { "task": "Ignition", "action": "START -> RELEASE", "state": false },
+        { "task": "Engine Indications", "action": "MONITOR", "state": false },
+        { "task": "Mixture", "action": "LEAN FOR MAX. RPM", "state": false },
+        { "task": "Power Lever", "action": "1.000 RPM", "state": false },
+        { "task": "Alternator Master 1 & 2", "action": "ON", "state": false },
+        { "task": "Avionics Master", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER START",
+      "items": [
+        { "task": "Engine Synoptic Page (Electrical)", "action": "CHECK ELECTRICAL SYSTEM", "state": false },
+        { "task": "Engine Synoptic Page (Engine)", "action": "CHECK ENGINE PARAMETERS", "state": false },
+        { "task": "Engine Synoptic Page (Fuel)", "action": "CHECK / SET FUEL-W&B", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "Cabin Heat/Defrost", "action": "AS DES", "state": false },
+        { "task": "Flaps", "action": "UP", "state": false },
+        { "task": "Fuel Selector", "action": "SWITCH", "state": false },
+        { "task": "ATIS", "action": "AS REQ", "state": false },
+        { "task": "ATC (Delivery/Clearance - IFR)", "action": "AS REQ", "state": false },
+        { "task": "Altimeters", "action": "SET LOCAL QNH", "state": false },
+        { "task": "Transponder", "action": "SQUAWK SET & STBY", "state": false },
+        { "task": "GPS & Nav Radios", "action": "AS DES", "state": false },
+        { "task": "Autopilot", "action": "ON, CHECK, DISCONNECT", "state": false },
+        { "task": "Autopilot", "action": "PRESELECT AS DES", "state": false },
+        { "task": "PFD", "action": "CHECK & SET AS DES", "state": false },
+        { "task": "MFD", "action": "CHECK & SET AS DES", "state": false },
+        { "task": "Flight Controls", "action": "FULL & FREE MOVEMENT", "state": false },
+        { "task": "Elevator Trim", "action": "SET FOR T.O.", "state": false }
+      ]
+    },
+    {
+      "name": "TAXI OUT",
+      "items": [
+        { "task": "ATC (Taxi Clearance)", "action": "AS REQ", "state": false },
+        { "task": "Nav Lights", "action": "ON", "state": false },
+        { "task": "Landing Lights", "action": "AS REQ", "state": false },
+        { "task": "Parking Brake", "action": "RELEASE", "state": false },
+        { "task": "Max. taxi speed (5 kts during turns)", "action": "20-30 KTS", "state": false },
+        { "task": "When crossing a runway Strobes", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "ENGINE RUNUP",
+      "items": [
+        { "task": "Parking Brake", "action": "SET", "state": false },
+        { "task": "Mixture Lever", "action": "FULL RICH", "state": false },
+        { "task": "Power Lever", "action": "1.700 RPM", "state": false },
+        { "task": "Alternator Check (Engine Page / CAS / Voltage / Lights)", "action": "PERFORM", "state": false },
+        { "task": "Magneto Check (Drop <= 150 RPM, Diff <= 75 RPM)", "action": "PERFORM", "state": false },
+        { "task": "Engine Parameter & CAS", "action": "CHECK", "state": false },
+        { "task": "Power Lever", "action": "IDLE", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKEOFF",
       "items": [
-        {
-          "task": "Flaps",
-          "action": "50%",
-          "state": false
-        },
-        {
-          "task": "Trim",
-          "action": "SET FOR TAKEOFF",
-          "state": false
-        },
-        {
-          "task": "CAPS",
-          "action": "ARMED AS REQ",
-          "state": false
-        },
-        {
-          "task": "Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "Parking Brake", "action": "SET", "state": false },
+        { "task": "Fuel Quantity", "action": "CHECK", "state": false },
+        { "task": "Altimeters", "action": "SET LOCAL QNH", "state": false },
+        { "task": "GPS & Nav Radios", "action": "AS DES", "state": false },
+        { "task": "Transponder", "action": "ON + ALT", "state": false },
+        { "task": "Autopilot", "action": "PRESELECT AS DES", "state": false },
+        { "task": "Pitot Heat", "action": "AS REQ", "state": false },
+        { "task": "Flaps", "action": "50%", "state": false },
+        { "task": "Mixture Lever", "action": "FULL RICH", "state": false },
+        { "task": "Fuel Pump", "action": "BOOST", "state": false },
+        { "task": "Elevator Trim", "action": "SET FOR T.O.", "state": false },
+        { "task": "Fuel Selector", "action": "FULLEST TANK", "state": false },
+        { "task": "ATC (Departure Clearance)", "action": "AS REQ", "state": false },
+        { "task": "Replay Tool", "action": "AS DES", "state": false },
+        { "task": "Before Entering Runway Nav Lights", "action": "ON", "state": false },
+        { "task": "Before Entering Runway Strobes", "action": "ON", "state": false },
+        { "task": "Before Entering Runway Landing Lights", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "TAKEOFF",
+      "items": [
+        { "task": "Brake and ATC Clearance", "action": "CHECK", "state": false },
+        { "task": "Power Levers", "action": "FULL FORWARD", "state": false },
+        { "task": "Engine Indications", "action": "CHECK", "state": false },
+        { "task": "Brakes (Normal TO release / Short Field hold)", "action": "RELEASE / HOLD", "state": false },
+        { "task": "@ VR", "action": "ROTATE", "state": false },
+        { "task": "Maintain until clear of obstacles", "action": "85 KIAS", "state": false },
+        { "task": "Accelerate", "action": "TO 120 KIAS", "state": false },
+        { "task": "Above 90 KIAS Flaps", "action": "UP", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER TAKEOFF / CLIMB",
+      "items": [
+        { "task": "Climb Power, Mixture & Speed", "action": "SET", "state": false },
+        { "task": "Flaps", "action": "CHECK UP", "state": false },
+        { "task": "Fuel Pump", "action": "BOOST", "state": false },
+        { "task": "Landing Lights", "action": "AS DES", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "@ TRANSITION ALTITUDE Altimeters / Baro Ref", "action": "SET STD (29.92 / 1013)", "state": false },
+        { "task": "ABOVE 10.000 ft Oxygen", "action": "ON", "state": false },
+        { "task": "ABOVE 18.000 ft Fuel Pump", "action": "PRIME (High Boost)", "state": false },
+        { "task": "ABOVE 18.000 ft Power Lever", "action": "MIN. 15 inHG", "state": false }
+      ]
+    },
+    {
+      "name": "CRUISE",
+      "items": [
+        { "task": "Cruise Power, Mixture & Speed", "action": "SET", "state": false },
+        { "task": "Fuel Pumps", "action": "AS REQ", "state": false },
+        { "task": "Fuel Selector", "action": "SWITCH AS REQ", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "Oxygen", "action": "AS REQ", "state": false }
       ]
     },
     {
       "name": "DESCENT",
       "items": [
-        {
-          "task": "Fuel Pump",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Landing Data",
-          "action": "VREF, AIRFIELD SET",
-          "state": false
-        },
-        {
-          "task": "Approach Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "ATC (Descent Clearance)", "action": "AS REQ", "state": false },
+        { "task": "Descent Power, Mixture & Speed", "action": "SET", "state": false },
+        { "task": "CHT", "action": "MINIMUM 240 °F", "state": false },
+        { "task": "Fuel Pumps", "action": "AS REQ", "state": false },
+        { "task": "Fuel Selector", "action": "SWITCH AS REQ", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "Oxygen", "action": "AS REQ", "state": false },
+        { "task": "@ TRANSITION FLIGHT LEVEL (above FL 100) Altimeters", "action": "SET LOCAL QNH", "state": false },
+        { "task": "ABOVE 18.000 ft Fuel Pump", "action": "PRIME (High Boost)", "state": false },
+        { "task": "ABOVE 18.000 ft Power Lever", "action": "MIN. 15 inHG", "state": false },
+        { "task": "ABOVE 10.000 ft Oxygen", "action": "ON", "state": false }
       ]
     },
     {
-      "name": "LANDING",
+      "name": "INITIAL INSTRUMENT APPROACH",
       "items": [
-        {
-          "task": "Flaps",
-          "action": "100%",
-          "state": false
-        },
-        {
-          "task": "Landing Gear",
-          "action": "FIXED (VISUAL CHECK)",
-          "state": false
-        }
+        { "task": "@ 10.000 ft (~30-40 NM) ILS Frequency & Course", "action": "CHECK SET", "state": false },
+        { "task": "@ 10.000 ft (~30-40 NM) Landing Lights", "action": "ON", "state": false },
+        { "task": "@ TRANSITION FLIGHT LEVEL (below FL 100) Altimeters", "action": "SET LOCAL QNH", "state": false }
       ]
     },
     {
-      "name": "SHUTDOWN",
+      "name": "VISUAL PATTERN APPROACH",
       "items": [
-        {
-          "task": "Mixture",
-          "action": "IDLE CUT-OFF",
-          "state": false
-        },
-        {
-          "task": "Avionics Master",
-          "action": "OFF",
-          "state": false
-        },
-        {
-          "task": "Fuel Pump",
-          "action": "OFF",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "SET",
-          "state": false
-        }
+        { "task": "@ 10 NM OUT (~3.000 ft AGL) Fuel Pumps", "action": "BOOST", "state": false },
+        { "task": "@ 10 NM OUT (~3.000 ft AGL) Fuel Selector", "action": "FULLEST", "state": false },
+        { "task": "@ 10 NM OUT (~3.000 ft AGL) Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "@ 10 NM OUT (~3.000 ft AGL) Landing Lights", "action": "ON", "state": false },
+        { "task": "@ 10 NM OUT (~3.000 ft AGL) Pattern Entry Speed", "action": "~130 KIAS", "state": false },
+        { "task": "Downwind Leg @ 1.000 ft AGL", "action": "~130 KIAS -> FLAPS 50% -> ~100 KIAS", "state": false },
+        { "task": "Base Turn (500-700 fpm, not < 500 ft AGL)", "action": "FLAPS FULL, ~90-100 KIAS", "state": false },
+        { "task": "Landing Check Landing Lights", "action": "ON", "state": false },
+        { "task": "Landing Check Flaps", "action": "FULL", "state": false },
+        { "task": "Final (@ 50 ft / 30 ft)", "action": "VREF -> POWER IDLE -> FLARE", "state": false }
+      ]
+    },
+    {
+      "name": "INSTRUMENT APPROACH & ILS",
+      "items": [
+        { "task": "@ 15 NM OUT Speed & ILS check", "action": "~150 KIAS, VERIFY ILS", "state": false },
+        { "task": "@ 15 NM OUT Autopilot APR mode", "action": "ARM LOC AND GS", "state": false },
+        { "task": "Glide Slope Intercept", "action": "LOC/GS ACTIVE, ~130 KIAS", "state": false },
+        { "task": "On Glide Slope (latest @ 1.500 ft AGL)", "action": "FLAPS 50% -> ~100 KIAS -> FLAPS FULL", "state": false },
+        { "task": "Landing Check Landing Lights", "action": "ON", "state": false },
+        { "task": "Landing Check Flaps", "action": "FULL", "state": false },
+        { "task": "@ 1.000 ft (IMC) / 500 ft (VMC) Stabilized", "action": "~100 KIAS OR GO-AROUND", "state": false },
+        { "task": "@ 500 ft / 200 ft / 50 ft / 30 ft Landing", "action": "VREF -> AP OFF <= 200 ft -> IDLE -> FLARE", "state": false }
+      ]
+    },
+    {
+      "name": "GO-AROUND",
+      "items": [
+        { "task": "Power Levers", "action": "FULL FORWARD", "state": false },
+        { "task": "Flaps", "action": "50%", "state": false },
+        { "task": "Maintain until clear of obstacles", "action": "80 KIAS", "state": false },
+        { "task": "Accelerate", "action": "TO 120 KIAS", "state": false },
+        { "task": "Above 90 KIAS Flaps", "action": "UP", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER LANDING",
+      "items": [
+        { "task": "Flaps", "action": "UP", "state": false },
+        { "task": "Landing Lights", "action": "AS REQ", "state": false },
+        { "task": "Strobe Lights", "action": "AS REQ", "state": false },
+        { "task": "Pitot Heat", "action": "OFF", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "Transponder", "action": "STBY", "state": false },
+        { "task": "Mixture Lever", "action": "LEAN FOR MAX. RPM", "state": false },
+        { "task": "Fuel Pump", "action": "AS REQ", "state": false }
+      ]
+    },
+    {
+      "name": "TAXI IN",
+      "items": [
+        { "task": "ATC (Taxi Clearance)", "action": "AS REQ", "state": false },
+        { "task": "Max. taxi speed (5 kts during turns)", "action": "20 KTS", "state": false },
+        { "task": "When crossing a runway Strobes", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "PARKING / SHUTDOWN",
+      "items": [
+        { "task": "Parking Brake", "action": "SET", "state": false },
+        { "task": "Landing Lights", "action": "OFF", "state": false },
+        { "task": "Anti-Ice", "action": "OFF", "state": false },
+        { "task": "Fuel Pump", "action": "OFF", "state": false },
+        { "task": "Oxygen", "action": "OFF", "state": false },
+        { "task": "Power Lever", "action": "IDLE", "state": false },
+        { "task": "Mixture Lever", "action": "CUT-OFF", "state": false },
+        { "task": "Transponder", "action": "OFF", "state": false },
+        { "task": "External Lights", "action": "ALL OFF", "state": false },
+        { "task": "Avionics Master", "action": "OFF", "state": false },
+        { "task": "Alternator Switches", "action": "OFF", "state": false },
+        { "task": "Ignition", "action": "OFF", "state": false },
+        { "task": "Battery Switches", "action": "OFF", "state": false },
+        { "task": "Chocks, Tie-Downs, Covers", "action": "AS DES", "state": false }
       ]
     }
   ]

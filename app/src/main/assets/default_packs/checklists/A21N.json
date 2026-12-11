@@ -5,146 +5,144 @@
     {
       "name": "PRE-FLIGHT",
       "items": [
-        {
-          "task": "Exterior Walkaround",
-          "action": "COMPLETED",
-          "state": false
-        },
-        {
-          "task": "ADIRS",
-          "action": "NAV",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "ON",
-          "state": false
-        }
+        { "task": "COCKPIT PREPARATION", "action": "COMPLETED", "state": false },
+        { "task": "FUEL MESSAGE", "action": "SENT", "state": false },
+        { "task": "GEAR, PINS & COVERS", "action": "REMOVED", "state": false },
+        { "task": "SIGNS", "action": "ON / AUTO", "state": false },
+        { "task": "ADIRS", "action": "NAV", "state": false },
+        { "task": "EMERGENCY LIGHTS", "action": "ARMED", "state": false }
       ]
     },
     {
       "name": "BEFORE START",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Beacon",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "MCDU Takeoff Data",
-          "action": "V1, VR, V2 SET",
-          "state": false
-        },
-        {
-          "task": "ECAM Status",
-          "action": "CHECKED",
-          "state": false
-        },
-        {
-          "task": "Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "FUEL QUANTITY", "action": "LBS", "state": false },
+        { "task": "TAKEOFF DATA", "action": "SET", "state": false },
+        { "task": "ALTIMETER", "action": "SET", "state": false },
+        { "task": "WINDOWS & DOORS", "action": "CLOSED", "state": false },
+        { "task": "BEACON LIGHT", "action": "ON", "state": false },
+        { "task": "THRUST LEVERS", "action": "IDLE", "state": false },
+        { "task": "PARKING BRAKE", "action": "OFF", "state": false },
+        { "task": "TRANSPONDER", "action": "ON/STDBY", "state": false },
+        { "task": "CHOCKS", "action": "REMOVED", "state": false },
+        { "task": "MOBILES", "action": "OFF", "state": false },
+        { "task": "ONE ENG TAXI", "action": "RDY/NOT APPLICABLE", "state": false }
       ]
     },
     {
       "name": "BEFORE TAXI",
       "items": [
-        {
-          "task": "APU Bleed",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "TCAS",
-          "action": "AUTO",
-          "state": false
-        },
-        {
-          "task": "Autobrake",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Flight Controls",
-          "action": "CHECKED",
-          "state": false
-        }
+        { "task": "ANTI ICE", "action": "ON/OFF", "state": false },
+        { "task": "ECAM", "action": "CHECKED", "state": false },
+        { "task": "PITCH TRIM", "action": "SET", "state": false },
+        { "task": "RUDDER TRIM", "action": "ZERO", "state": false },
+        { "task": "APU", "action": "ON/OFF", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKEOFF",
       "items": [
-        {
-          "task": "Flaps",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Spoilers",
-          "action": "ARMED",
-          "state": false
-        },
-        {
-          "task": "Trim",
-          "action": "SET FOR TAKEOFF",
-          "state": false
-        }
+        { "task": "FLIGHT CONTROLS", "action": "CHECKED", "state": false },
+        { "task": "FLIGHT INSTRUMENTS", "action": "CHECKED", "state": false },
+        { "task": "DEPARTURE BRIEFING", "action": "CONFIRMED", "state": false },
+        { "task": "V1/VR/V2/FLEX TEMP", "action": "SET", "state": false },
+        { "task": "DEPARTURE FREQUENCY", "action": "SET", "state": false },
+        { "task": "ECAM", "action": "TAKEOFF NO BLUE", "state": false },
+        { "task": "TAKEOFF RUNWAY", "action": "RWY SET", "state": false },
+        { "task": "CABIN CREW", "action": "ADVISED", "state": false },
+        { "task": "TCAS", "action": "TA/TA RA", "state": false },
+        { "task": "ENG MODE SEL", "action": "IGN/NORM", "state": false },
+        { "task": "PACKS", "action": "ON/OFF", "state": false }
       ]
     },
     {
-      "name": "DESCENT",
+      "name": "AFTER TAKEOFF",
       "items": [
-        {
-          "task": "Landing Data",
-          "action": "VAPP, MINIMA SET",
-          "state": false
-        },
-        {
-          "task": "Approach Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "LANDING GEAR", "action": "UP", "state": false },
+        { "task": "FLAPS", "action": "RETRACTED", "state": false },
+        { "task": "SPOILERS", "action": "DISARMED", "state": false },
+        { "task": "PACKS", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "APPROACH",
+      "items": [
+        { "task": "APPROACH/LANDING BRIEFING", "action": "COMPLETED", "state": false },
+        { "task": "ECAM STATUS", "action": "CHECKED", "state": false },
+        { "task": "LANDING DISTANCE", "action": "CONFIRMED", "state": false },
+        { "task": "SEATBELTS", "action": "ON/OFF", "state": false },
+        { "task": "ALTIMETERS", "action": "SET", "state": false },
+        { "task": "MINIMUM", "action": "SET", "state": false },
+        { "task": "ENG MODE SEL", "action": "IGN/NORM", "state": false }
       ]
     },
     {
       "name": "LANDING",
       "items": [
-        {
-          "task": "Landing Gear",
-          "action": "DOWN, 3 GREEN",
-          "state": false
-        },
-        {
-          "task": "Flaps",
-          "action": "FULL",
-          "state": false
-        }
+        { "task": "CABIN CREW", "action": "ADVISED", "state": false },
+        { "task": "AUTO BRAKE", "action": "AS RQRD", "state": false },
+        { "task": "ECAM MEMO", "action": "LND NO BLUE", "state": false }
       ]
     },
     {
-      "name": "SHUTDOWN",
+      "name": "AFTER LANDING",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "OFF",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Engines",
-          "action": "OFF",
-          "state": false
-        }
+        { "task": "FLAPS", "action": "RETRACTED", "state": false },
+        { "task": "SPOILERS", "action": "DISARMED", "state": false },
+        { "task": "APU", "action": "ON/OFF", "state": false },
+        { "task": "WX RADAR", "action": "OFF/STDBY", "state": false },
+        { "task": "PRED WINDSHEAR SYSTEM", "action": "OFF", "state": false }
+      ]
+    },
+    {
+      "name": "PARKING",
+      "items": [
+        { "task": "Y ELEC PUMP", "action": "OFF", "state": false },
+        { "task": "APU BLEED", "action": "AS RQRD", "state": false },
+        { "task": "ENGINES", "action": "OFF", "state": false },
+        { "task": "BEACON LIGHTS", "action": "OFF", "state": false },
+        { "task": "SEATBELT SIGNS", "action": "OFF", "state": false },
+        { "task": "FUEL PUMPS", "action": "OFF", "state": false },
+        { "task": "PARKING BRAKES", "action": "AS RQRD", "state": false },
+        { "task": "CHOCKS", "action": "AS RQRD", "state": false }
+      ]
+    },
+    {
+      "name": "SECURING THE AIRCRAFT",
+      "items": [
+        { "task": "BRAKES TEMP", "action": "CHECKED", "state": false },
+        { "task": "ADIRS", "action": "OFF", "state": false },
+        { "task": "OXYGEN", "action": "OFF", "state": false },
+        { "task": "APU BLEED", "action": "OFF", "state": false },
+        { "task": "EMERGENCY LIGHTS", "action": "OFF", "state": false },
+        { "task": "SEATBELT/NO SMOKING SIGNS", "action": "OFF", "state": false },
+        { "task": "APU/GRND POWER/BATTERIES", "action": "OFF", "state": false }
+      ]
+    },
+    {
+      "name": "ONE ENGINE TAXI DEPARTURE",
+      "items": [
+        { "task": "BRAKE ACCU PRESS (CM2)", "action": "CHECK", "state": false },
+        { "task": "ENGINE 1 (CM2)", "action": "START", "state": false },
+        { "task": "APU BLEED (CM2)", "action": "OFF", "state": false },
+        { "task": "X BLEED (CM2)", "action": "OPEN", "state": false },
+        { "task": "APU (CM2)", "action": "KEEP ON", "state": false },
+        { "task": "Y ELEC PUMP (CM2)", "action": "ON", "state": false },
+        { "task": "Y ELEC PUMP before ENG 2 (CM2)", "action": "OFF", "state": false },
+        { "task": "APU BLEED before ENG 2 (CM2)", "action": "ON", "state": false },
+        { "task": "ENG MODE SEL (CM2)", "action": "IGN", "state": false },
+        { "task": "ENGINE 2 (CM2)", "action": "START", "state": false },
+        { "task": "ENG MODE SEL (CM2)", "action": "NORMAL", "state": false },
+        { "task": "APU (CM2)", "action": "AS RQRD", "state": false },
+        { "task": "X BLEED (CM2)", "action": "AUTO", "state": false }
+      ]
+    },
+    {
+      "name": "ONE ENGINE TAXI ARRIVAL",
+      "items": [
+        { "task": "APU (CM2)", "action": "START", "state": false },
+        { "task": "ENGINE 2 after 3 min straight taxi (CM2)", "action": "SHUT DOWN", "state": false },
+        { "task": "Y ELEC PUMP (CM2)", "action": "ON", "state": false }
       ]
     }
   ]

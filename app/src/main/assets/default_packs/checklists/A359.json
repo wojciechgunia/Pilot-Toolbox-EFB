@@ -1,180 +1,197 @@
 {
   "aircraftCode": "A359",
-  "aircraftFullName": "Airbus A350-900",
+  "aircraftFullName": "Airbus A350-900/1000",
   "phases": [
     {
-      "name": "PRE-FLIGHT",
+      "name": "PREPARATION",
       "items": [
-        {
-          "task": "EFB",
-          "action": "ON BOARD & UPDATED",
-          "state": false
-        },
-        {
-          "task": "Exterior Walkaround",
-          "action": "COMPLETED",
-          "state": false
-        },
-        {
-          "task": "Oxygen",
-          "action": "TESTED",
-          "state": false
-        },
-        {
-          "task": "ADIRS",
-          "action": "NAV",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "ON",
-          "state": false
-        }
+        { "task": "ATIS / SIMBRIEF", "action": "CHECK/GENERATE", "state": false },
+        { "task": "ENG / PITOTS COVERS", "action": "REMOVE", "state": false },
+        { "task": "GPU/JETWAY OR STAIRS (GSX)", "action": "REQUEST", "state": false },
+        { "task": "FUEL KG / CATERING (GSX)", "action": "REQUEST", "state": false },
+        { "task": "EXTERNAL POWER / BATTERY", "action": "ON", "state": false },
+        { "task": "DOME LIGHT", "action": "STORM", "state": false },
+        { "task": "PARKING BRAKE", "action": "ON", "state": false },
+        { "task": "ADIRS", "action": "NAV", "state": false },
+        { "task": "GND CTL/CREW SUPPLY", "action": "ON", "state": false },
+        { "task": "FIRE TEST", "action": "CHECK", "state": false },
+        { "task": "NAV LIGHT", "action": "1 OR 2", "state": false },
+        { "task": "LOGO LIGHT", "action": "ON", "state": false },
+        { "task": "COMPASS LIGHT", "action": "ON", "state": false },
+        { "task": "ANN LIGHT", "action": "TEST -> BRT", "state": false },
+        { "task": "SEAT BELTS", "action": "ON", "state": false },
+        { "task": "NO SMOKING / NO MOBILE", "action": "AUTO", "state": false },
+        { "task": "EMER EXIT LIGHT", "action": "ARM", "state": false },
+        { "task": "FUEL QTY & BALANCE", "action": "CHECK", "state": false },
+        { "task": "OIS: GSX CONTROL OFF", "action": "SET", "state": false },
+        { "task": "FMS (DATA/INIT/IRS/F-PLN/NAV AID/WIND)", "action": "SET & CHECK", "state": false }
       ]
     },
     {
       "name": "BEFORE START",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Beacon",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "FMS Takeoff Data",
-          "action": "V1, VR, V2 SET",
-          "state": false
-        },
-        {
-          "task": "ECAM Status",
-          "action": "CHECKED",
-          "state": false
-        },
-        {
-          "task": "Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "FUEL PUMPS", "action": "ON", "state": false },
+        { "task": "APU BLEED", "action": "ON", "state": false },
+        { "task": "PROBE / WINDOW HEAT", "action": "AUTO", "state": false },
+        { "task": "ALTIMETER / STANDBY INSTRUMENT", "action": "SET", "state": false },
+        { "task": "ARC/CSTR/VOR/ID/FD", "action": "ON", "state": false },
+        { "task": "RWY HDG/INTL CLMB ALT", "action": "SET", "state": false },
+        { "task": "PFD RANGE", "action": "20", "state": false },
+        { "task": "TERMAL CHART: BRIEF TAXI TO RWY", "action": "OIS", "state": false },
+        { "task": "TCAS", "action": "SET/STBY", "state": false },
+        { "task": "COP FMS: CHECKLIST", "action": "COMPLETE", "state": false },
+        { "task": "T.O PERF", "action": "OIS", "state": false },
+        { "task": "PREPARE DEPARTURE (GSX)", "action": "REQUEST", "state": false },
+        { "task": "DOORS / EXITS", "action": "CLOSE / ARM", "state": false },
+        { "task": "CHOCKS/GPU", "action": "OFF", "state": false },
+        { "task": "BEACON LIGHT", "action": "ON", "state": false },
+        { "task": "WING LIGHT", "action": "ON", "state": false },
+        { "task": "PARKING BRAKE", "action": "OFF", "state": false },
+        { "task": "ENGINES", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER START",
+      "items": [
+        { "task": "FLPS/THS", "action": "SET", "state": false },
+        { "task": "RUDDER TRIM", "action": "ZERO", "state": false },
+        { "task": "ENG START", "action": "NORM", "state": false },
+        { "task": "APU BLEED / APU", "action": "OFF", "state": false },
+        { "task": "FLIGHT CONTROLS", "action": "CHECK", "state": false },
+        { "task": "ECAM MEMO", "action": "NO BLUE", "state": false },
+        { "task": "TERMAL CHART: DISPLAY TAXI TO RWY", "action": "OIS", "state": false },
+        { "task": "EQUIPMENT", "action": "CLEAR", "state": false }
       ]
     },
     {
       "name": "BEFORE TAXI",
       "items": [
-        {
-          "task": "APU Bleed",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Anti-Ice",
-          "action": "AS REQ",
-          "state": false
-        },
-        {
-          "task": "TCAS",
-          "action": "AUTO",
-          "state": false
-        },
-        {
-          "task": "Autobrake",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Flight Controls",
-          "action": "CHECKED",
-          "state": false
-        }
+        { "task": "WING / ENG ANTI-ICE", "action": "AS REQ", "state": false },
+        { "task": "WX / TERR", "action": "AS REQ", "state": false },
+        { "task": "COP FMS: CHECKLIST", "action": "COMPLETE", "state": false },
+        { "task": "DOME LIGHT", "action": "15%", "state": false },
+        { "task": "WING LIGHT", "action": "OFF", "state": false },
+        { "task": "NOSE LIGHT", "action": "TAXI", "state": false },
+        { "task": "STEERING / BRAKES", "action": "CHECK", "state": false }
       ]
     },
     {
-      "name": "BEFORE TAKEOFF",
+      "name": "BEFORE TAKE OFF",
       "items": [
-        {
-          "task": "Flaps",
-          "action": "SET, CONFIG CHECK",
-          "state": false
-        },
-        {
-          "task": "Spoilers",
-          "action": "ARMED",
-          "state": false
-        },
-        {
-          "task": "Trim",
-          "action": "SET FOR TAKEOFF",
-          "state": false
-        }
+        { "task": "TRAFFIC", "action": "CLEAR", "state": false },
+        { "task": "CABIN CREW", "action": "ADVISE", "state": false },
+        { "task": "HUD/BRIT", "action": "DEPLOY/5%", "state": false },
+        { "task": "LAND LIGHT", "action": "ON", "state": false },
+        { "task": "NOSE LIGHT", "action": "TO", "state": false },
+        { "task": "STROBE LIGHT / CHRONO / TA-RA", "action": "ON", "state": false }
       ]
     },
     {
-      "name": "DESCENT",
+      "name": "AFTER TAKE OFF",
       "items": [
-        {
-          "task": "Pressurization",
-          "action": "LANDING ALT SET",
-          "state": false
-        },
-        {
-          "task": "Landing Data",
-          "action": "VAPP, MINIMA SET",
-          "state": false
-        },
-        {
-          "task": "Approach Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "LANDING GEAR", "action": "UP", "state": false },
+        { "task": "NOSE LIGHT", "action": "OFF", "state": false },
+        { "task": "GND SPLRS", "action": "DISARM", "state": false },
+        { "task": "HUD", "action": "STOW", "state": false },
+        { "task": "PFD RANGE", "action": "40", "state": false }
       ]
     },
     {
-      "name": "LANDING",
+      "name": "CLIMB",
       "items": [
-        {
-          "task": "Landing Gear",
-          "action": "DOWN, 3 GREEN",
-          "state": false
-        },
-        {
-          "task": "Spoilers",
-          "action": "ARMED",
-          "state": false
-        },
-        {
-          "task": "Flaps",
-          "action": "FULL",
-          "state": false
-        }
+        { "task": "Passing 10,000 ft LAND LIGHT", "action": "OFF", "state": false },
+        { "task": "ALTIMETER / STANDBY INSTRUMENT", "action": "STD", "state": false }
       ]
     },
     {
-      "name": "SHUTDOWN",
+      "name": "CRUISE",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "OFF",
-          "state": false
-        },
-        {
-          "task": "Flaps",
-          "action": "RETRACTED",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Engines",
-          "action": "OFF",
-          "state": false
-        }
+        { "task": "WING/ENG ANTI-ICE / SEAT BELTS", "action": "AS REQ", "state": false },
+        { "task": "ATIS / METAR", "action": "CHECK", "state": false },
+        { "task": "F-PLN: ARR INFORMATION & NO DISCONNECT", "action": "CHECK", "state": false },
+        { "task": "NAV AID / FIX INFO / APPR PAGE", "action": "SET & CHECK", "state": false },
+        { "task": "BARO [DA] OR RADIO [RA]", "action": "SET", "state": false },
+        { "task": "WX / TERR", "action": "AS REQ", "state": false },
+        { "task": "RWY HDG/LANDING ALT", "action": "SET", "state": false },
+        { "task": "HOLD PATTERN & GO AROUND PROCEDURE", "action": "BRIEF", "state": false },
+        { "task": "TERMAL CHART: BRIEF TAXI TO GATE", "action": "OIS", "state": false },
+        { "task": "AUTO BRK", "action": "SET", "state": false }
+      ]
+    },
+    {
+      "name": "DESCEND",
+      "items": [
+        { "task": "WING/ENG ANTI-ICE", "action": "AS REQ", "state": false },
+        { "task": "COP FMS: CHECKLIST", "action": "COMPLETE", "state": false },
+        { "task": "TERMAL CHART: DISPLAY TAXI TO GATE", "action": "OIS", "state": false },
+        { "task": "SEAT BELTS", "action": "ON", "state": false },
+        { "task": "ALTIMETER/STANDBY INSTRUMENT", "action": "SET", "state": false }
+      ]
+    },
+    {
+      "name": "APPROACH",
+      "items": [
+        { "task": "Below 10,000 ft LAND LIGHT", "action": "ON", "state": false },
+        { "task": "PFD RANGE", "action": "20", "state": false },
+        { "task": "LS / APPR", "action": "ON", "state": false },
+        { "task": "TRAFFIC", "action": "CLEAR", "state": false },
+        { "task": "CABIN CREW", "action": "ADVISE", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE LANDING",
+      "items": [
+        { "task": "LANDING GEAR (2500 ft)", "action": "DOWN", "state": false },
+        { "task": "NOSE LIGHT", "action": "TO", "state": false },
+        { "task": "ECAM MEMO", "action": "NO BLUE", "state": false },
+        { "task": "HUD / BRIT", "action": "DEPLOY / 5%", "state": false },
+        { "task": "GO AROUND HDG / GO AROUND ALT", "action": "SET", "state": false },
+        { "task": "FLIGHT CONTROL REPLAY", "action": "CHECK", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER LANDING",
+      "items": [
+        { "task": "AUTO BRK/REV (below 70 kt)", "action": "CHECK", "state": false },
+        { "task": "HUD", "action": "OFF / STOW", "state": false },
+        { "task": "FLPS", "action": "ZERO", "state": false },
+        { "task": "GND SPLRS", "action": "RET", "state": false },
+        { "task": "APU", "action": "ON", "state": false },
+        { "task": "LAND LIGHT", "action": "OFF", "state": false },
+        { "task": "TAXI LIGHT", "action": "ON", "state": false },
+        { "task": "STROBE LIGHT / CHRONO", "action": "OFF", "state": false },
+        { "task": "TCAS", "action": "STBY", "state": false },
+        { "task": "WX / TERR", "action": "OFF", "state": false },
+        { "task": "APU BLEED", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "PARKING - SHUTDOWN",
+      "items": [
+        { "task": "NOSE LIGHT (before entering gate)", "action": "OFF", "state": false },
+        { "task": "PARKING BRAKE", "action": "ON", "state": false },
+        { "task": "ENGINES", "action": "OFF", "state": false },
+        { "task": "BEACON LIGHT", "action": "OFF", "state": false },
+        { "task": "DOME LIGHT", "action": "STORM", "state": false },
+        { "task": "GND CTL", "action": "ON", "state": false },
+        { "task": "CHOCKS / GPU / EXTERNAL POWER", "action": "ON", "state": false },
+        { "task": "SEAT BELTS", "action": "OFF", "state": false },
+        { "task": "DE-BOARDING / CGO UNLOADING (GSX)", "action": "REQUEST", "state": false }
+      ]
+    },
+    {
+      "name": "SECURE AIRCRAFT",
+      "items": [
+        { "task": "APU BLEED / APU", "action": "OFF", "state": false },
+        { "task": "ADIRS", "action": "OFF", "state": false },
+        { "task": "GND CTL", "action": "OFF", "state": false },
+        { "task": "CREW SUPPLY", "action": "OFF", "state": false },
+        { "task": "FUEL PUMPS", "action": "OFF", "state": false },
+        { "task": "WING / ENG ANTI-ICE", "action": "OFF", "state": false },
+        { "task": "NAV/LOGO LIGHT", "action": "OFF", "state": false },
+        { "task": "EMER EXIT LIGHT", "action": "OFF", "state": false },
+        { "task": "DOME LIGHT", "action": "OFF", "state": false },
+        { "task": "BATTERY / EXTERNAL POWER", "action": "OFF", "state": false }
       ]
     }
   ]

@@ -1,0 +1,141 @@
+{
+  "aircraftCode": "B789",
+  "aircraftFullName": "Boeing 787 Dreamliner",
+  "phases": [
+    {
+      "name": "ELECTRICAL POWERUP",
+      "items": [
+        { "task": "BATTERY SWITCH", "action": "ON", "state": false },
+        { "task": "C1 & C2 ELEC PUMP SELECTORS", "action": "OFF", "state": false },
+        { "task": "L & R DEMAND PUMP SELECTORS", "action": "OFF", "state": false },
+        { "task": "WIPER SELECTORS", "action": "OFF", "state": false },
+        { "task": "LANDING GEAR LEVER", "action": "DN", "state": false },
+        { "task": "ALTN FLAPS SELECTOR", "action": "OFF", "state": false },
+        { "task": "EXT PWR / APU SELECTOR", "action": "ESTABLISH / START, THEN ON", "state": false },
+        { "task": "APU GENERATOR SWITCHES", "action": "ON", "state": false },
+        { "task": "SERVICE INTERPHONE", "action": "OFF", "state": false },
+        { "task": "BACKUP / PRIMARY WINDOW HEAT SWITCHES", "action": "ON", "state": false },
+        { "task": "ENGINE PRIMARY PUMP L & R", "action": "ON", "state": false },
+        { "task": "SEAT BELT SIGNS / LIGHTING PANEL", "action": "ON / AS NEEDED", "state": false },
+        { "task": "GROUND TEST / APU FIRE / CARGO FIRE ARM", "action": "NORM / SET / OFF", "state": false },
+        { "task": "ENGINE EEC MODE / ENGINE START SELECTORS", "action": "NORM", "state": false },
+        { "task": "FUEL JETTISON / CROSSFEED / PUMP / BALANCE", "action": "OFF / IN / AUTO", "state": false },
+        { "task": "WING ANTI-ICE / ENGINE ANTI-ICE SELECTORS", "action": "AUTO", "state": false },
+        { "task": "ELT / HUMIDIFICATION / CARGO TEMP / EQUIP COOLING", "action": "GUARD CLOSED / ON / AUTO", "state": false },
+        { "task": "RECIRCULATION FANS / FD & CABIN TEMP / PACKS / TRIM AIR / VENT / OUTFLOW", "action": "ON / MID / AUTO / NORM", "state": false },
+        { "task": "LANDING ALTITUDE / R WIPER / R HUD BRIGHTNESS", "action": "IN / OFF / AS NEEDED", "state": false },
+        { "task": "FLIGHT DIRECTORS / AUTOTHROTTLE", "action": "ON / ARM", "state": false },
+        { "task": "DISPLAY SELECT / EFIS CONTROL / OXYGEN / RADIO & NAV TUNING", "action": "SET / TEST AND SET", "state": false },
+        { "task": "AUTOBRAKE SELECTOR", "action": "RTO", "state": false },
+        { "task": "SPEEDBRAKE / REVERSE & FORWARD THRUST LEVERS / FLAPS", "action": "DOWN / UP", "state": false },
+        { "task": "STAB CUTOUT SWITCHES / FUEL CONTROL SWITCHES / ALTERNATE FLAPS", "action": "GUARDS CLOSED / CUTOFF / ALL OFF", "state": false }
+      ]
+    },
+    {
+      "name": "PREFLIGHT PROCEDURE",
+      "items": [
+        { "task": "IRS SELECTORS", "action": "OFF 30 SECS, THEN ON", "state": false },
+        { "task": "STATUS DISPLAY / OXYGEN / HYDRAULIC / ENGINE OIL", "action": "CHECK", "state": false },
+        { "task": "PARKING BRAKE / CDU / MSFS WEIGHT AND BALANCE", "action": "SET / SETUP", "state": false },
+        { "task": "EXTERIOR INSPECTION", "action": "PERFORM", "state": false },
+        { "task": "FLIGHT CONTROL SURFACES PANEL (TAIL / WINGS / HDG REF / PFC DISCONNECT)", "action": "NORM / GUARD CLOSED", "state": false },
+        { "task": "IFE/PASS SEATS / CABIN/UTILITY / APU GEN / GEN CONTROL / DRIVE DISC", "action": "ON", "state": false },
+        { "task": "APU SELECTOR / L HUD / L WIPER / TOWING POWER / FD DOOR / CCR / EMER LIGHTS", "action": "SET / GUARD CLOSED", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        { "task": "FLIGHT DECK DOOR / EXTERIOR DOORS", "action": "CLOSED & LOCKED / VERIFY CLOSED", "state": false },
+        { "task": "APU / CDU DISPLAY / MCP / BRIEFINGS", "action": "RUNNING / SET / COMPLETE", "state": false },
+        { "task": "NOSE GEAR STEERING (if pushback)", "action": "VERIFY LOCKED OUT", "state": false },
+        { "task": "RIGHT & LEFT ELEC DEMAND PUMPS / C2 & C1 ELEC PUMPS", "action": "AUTO", "state": false },
+        { "task": "LEFT & RIGHT FUEL PUMP SWITCHES (+ CENTER IF FUEL)", "action": "ON", "state": false },
+        { "task": "BEACON LIGHT SWITCH / CANCEL-RECALL / TRIM", "action": "ON / CHECK / SET", "state": false },
+        { "task": "PUSHBACK AND/OR START", "action": "PERFORM", "state": false }
+      ]
+    },
+    {
+      "name": "ENGINE START",
+      "items": [
+        { "task": "ENGINE START SELECTOR", "action": "START", "state": false },
+        { "task": "FUEL CONTROL SWITCH", "action": "RUN", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        { "task": "APU SELECTOR", "action": "OFF", "state": false },
+        { "task": "ENGINE ANTI-ICE SELECTORS", "action": "AS NEEDED", "state": false },
+        { "task": "FLAPS LEVER / AUTOBRAKE", "action": "SET TAKEOFF / RTO", "state": false },
+        { "task": "FLIGHT CONTROLS / TRANSPONDER / SEC ENG IND / RECALL / GROUND EQUIP", "action": "CHECK / AS NEEDED / OFF / CLEAR", "state": false }
+      ]
+    },
+    {
+      "name": "TAXI",
+      "items": [
+        { "task": "TAXI CLEARANCE", "action": "RECEIVE", "state": false },
+        { "task": "RWY TURNOFF LIGHTS / TAXI LIGHTS", "action": "AS NEEDED / ON", "state": false },
+        { "task": "PARKING BRAKE", "action": "RELEASE", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        { "task": "TRANSPONDER", "action": "TA/RA", "state": false },
+        { "task": "TAKEOFF FLAPS", "action": "CHECK/SET", "state": false },
+        { "task": "LANDING LIGHTS / STROBE LIGHTS", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "TAKEOFF",
+      "items": [
+        { "task": "BRAKES", "action": "RELEASED", "state": false },
+        { "task": "ADVANCE THRUST (GE 40% N1 / RR 20 TPR)", "action": "SET", "state": false },
+        { "task": "TO/GA SWITCH", "action": "PUSH", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER TAKEOFF & CLIMB",
+      "items": [
+        { "task": "LANDING GEAR / FLAPS / AUTOPILOT", "action": "UP / RAISE ON SCHEDULE / AS REQUIRED", "state": false },
+        { "task": "RWY TURNOFF AND TAXI LIGHTS / ANTI-ICE", "action": "OFF / AS REQUIRED", "state": false },
+        { "task": "PASSING TRANSITION ALTITUDE ALTIMETER", "action": "PUSH TO SET STD", "state": false },
+        { "task": "BELOW 10000 FT SPEED", "action": "MAX 250 KIAS", "state": false },
+        { "task": "PASSING 10000 FT LANDING LIGHTS / SEAT BELT / ANTI-ICE", "action": "OFF / AUTO / AS REQUIRED", "state": false }
+      ]
+    },
+    {
+      "name": "CRUISE & DESCENT PREP",
+      "items": [
+        { "task": "ENGINE AND INSTRUMENTS / FUEL QUANTITY / C FUEL PUMPS", "action": "MONITOR / CHECK / OFF WHEN EMPTY", "state": false },
+        { "task": "ANTI-ICE / EXTERIOR LIGHTS / WEATHER RADAR / TRANSPONDER MODE", "action": "AS NEEDED / OFF", "state": false },
+        { "task": "40NM BEFORE T.O.D. ATIS, ALTIMETER, RADIOS, MCP ALT, FMC APPR SPEED, VNAV DESCENT", "action": "CHECK & SET", "state": false },
+        { "task": "RECALL / AUTOBRAKE / LANDING DATA (VREF) / RADIO ALT-BARO MIN / BRIEFING", "action": "REVIEW, SET & COMPLETE", "state": false }
+      ]
+    },
+    {
+      "name": "DESCENT, APPROACH & LANDING",
+      "items": [
+        { "task": "PASSING TRANSITION ALTITUDE ALTIMETER", "action": "RESET TO LOCAL", "state": false },
+        { "task": "BELOW 10000 FT SPEED / LANDING LIGHTS / SEAT BELT SIGNS", "action": "250 KIAS / ON", "state": false },
+        { "task": "CABIN CREW / FLAPS / APP MODE / LANDING GEAR / SPEEDBRAKE / LANDING FLAPS", "action": "ADVISED / EXTEND / ARM / DOWN / ARMED / SET", "state": false }
+      ]
+    },
+    {
+      "name": "GO-AROUND & MISSED APP",
+      "items": [
+        { "task": "TO/GA SWITCH / FLAPS 20", "action": "PUSH / SET", "state": false },
+        { "task": "POSITIVE RATE GEAR UP / FLAPS RAISE ON SCHEDULE", "action": "GEAR UP / RAISE", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER LANDING, SHUTDOWN & POWER DOWN",
+      "items": [
+        { "task": "SPEEDBRAKE / APU SELECTOR / ANTI-ICE / EXTERIOR LIGHTS / WEATHER RADAR / AUTOBRAKE / FLAPS / TRANSPONDER", "action": "DOWN / START-ON / AS NEEDED / OFF / STBY", "state": false },
+        { "task": "PARKING BRAKE / APU / FUEL CONTROL SWITCHES / SEAT BELT / PUMPS / BEACON / FD / A/T / TRANSPONDER / EXT PWR", "action": "SET / RUNNING / CUTOFF / OFF / DISARM / STBY / PUSH", "state": false },
+        { "task": "IRS SELECTORS / FD DOOR POWER / EMERGENCY LIGHTS / PACKS / APU / EXT PWR / BATTERY SWITCH", "action": "OFF", "state": false }
+      ]
+    }
+  ]
+}

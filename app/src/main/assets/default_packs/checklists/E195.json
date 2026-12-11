@@ -1,140 +1,63 @@
 {
   "aircraftCode": "E195",
-  "aircraftFullName": "Embraer E-Jet 195",
+  "aircraftFullName": "Embraer E195-100",
   "phases": [
     {
-      "name": "PRE-FLIGHT",
+      "name": "POWER UP",
       "items": [
-        {
-          "task": "Exterior Walkaround",
-          "action": "COMPLETED",
-          "state": false
-        },
-        {
-          "task": "Hydraulic Pumps",
-          "action": "AUTO",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Documents",
-          "action": "ON BOARD",
-          "state": false
-        }
+        { "task": "Internal Safety Inspections", "action": "PERFORMED", "state": false },
+        { "task": "BATT 1 Knob / BATT 2 Knob", "action": "ON / AUTO", "state": false },
+        { "task": "Displays 2 and 3 only / Battery Voltage / EICAS Messages", "action": "CHECK", "state": false },
+        { "task": "GPU Button / Fire Extinguisher / APU / DVDR Panel", "action": "PUSH IN / CHECK / AS REQUIRED", "state": false },
+        { "task": "Annunciators Test / EMER LT / NAV Switch", "action": "PRESS / ON THEN ARMED / ON", "state": false },
+        { "task": "Hydraulic / EFB / Electronic Checklist / CBs / Cockpit Door / Photoluminescent Strips", "action": "CHECK / ON", "state": false }
       ]
     },
     {
       "name": "BEFORE START",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Beacon",
-          "action": "ON",
-          "state": false
-        },
-        {
-          "task": "Takeoff Data",
-          "action": "SET (V1, VR, V2)",
-          "state": false
-        },
-        {
-          "task": "Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "Seat Belts Sign / Pressurization Panel / Oxygen Masks / Flight Instruments", "action": "ON / SET / CHECKED / X-CHECKED", "state": false },
+        { "task": "Thrust Levers / Fuel Quantity / MCDU / TRIM Panel", "action": "IDLE / CHECKED / SET / SET/ZERO/ZERO", "state": false },
+        { "task": "Doors and Windows / Red BCN / Transponder / Parking Brake", "action": "CLOSED / ON / TA/RA / AS REQUIRED", "state": false },
+        { "task": "Clear Signal / Slat/Flap / Flight Controls / Autobrake", "action": "RECIEVED / SET / CHECKED / RTO/OFF", "state": false }
       ]
     },
     {
-      "name": "BEFORE TAXI",
+      "name": "AFTER START & DEPARTURE CHANGE",
       "items": [
-        {
-          "task": "Flight Controls",
-          "action": "CHECKED",
-          "state": false
-        },
-        {
-          "task": "Anti-Ice",
-          "action": "AS REQ",
-          "state": false
-        },
-        {
-          "task": "Autobrake",
-          "action": "SET",
-          "state": false
-        }
+        { "task": "RWY & SID / T.O Speeds & N1 / Slat/Flap", "action": "CONF / SET", "state": false },
+        { "task": "Brakes Temperature / EICAS / Autothrottle / Takeoff Configuration / Cabin Ready", "action": "CHECKED / ARMED/OFF / RECIEVED", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKEOFF",
       "items": [
-        {
-          "task": "Flaps",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Trim",
-          "action": "SET FOR TAKEOFF",
-          "state": false
-        }
+        { "task": "Takeoff items", "action": "SET / CHECKED", "state": false }
       ]
     },
     {
-      "name": "DESCENT",
+      "name": "AFTER TAKEOFF",
       "items": [
-        {
-          "task": "Landing Data",
-          "action": "VREF, MINIMA SET",
-          "state": false
-        },
-        {
-          "task": "Approach Briefing",
-          "action": "COMPLETED",
-          "state": false
-        }
+        { "task": "Landing Gear / Slat/Flap / Seat Belts Sign", "action": "UP / 0 / ON", "state": false }
       ]
     },
     {
-      "name": "LANDING",
+      "name": "APPROACH",
       "items": [
-        {
-          "task": "Landing Gear",
-          "action": "DOWN, 3 GREEN",
-          "state": false
-        },
-        {
-          "task": "Spoilers",
-          "action": "ARMED",
-          "state": false
-        }
+        { "task": "Altimeters / Minimums / Autobrake", "action": "SET/X-CHECKED / RA or BARO / LO/MED/HI/OFF", "state": false }
       ]
     },
     {
-      "name": "SHUTDOWN",
+      "name": "BEFORE LANDING",
       "items": [
-        {
-          "task": "Fuel Pumps",
-          "action": "OFF",
-          "state": false
-        },
-        {
-          "task": "Parking Brake",
-          "action": "SET",
-          "state": false
-        },
-        {
-          "task": "Engines",
-          "action": "OFF",
-          "state": false
-        }
+        { "task": "Landing Gear / Slat/Flap / Cabin Ready", "action": "DOWN / SET / RECIEVED", "state": false }
+      ]
+    },
+    {
+      "name": "SHUT DOWN & LEAVING THE AIRPLANE",
+      "items": [
+        { "task": "Parking Brake / Engine 1 and 2 START/STOP Selectors / Hydraulic Panel", "action": "AS REQUIRED / STOP / SET", "state": false },
+        { "task": "Passenger signs / EFB / APU / GPU Button / BATT 1 and BATT 2", "action": "OFF / PUSH OFF", "state": false }
       ]
     }
   ]
