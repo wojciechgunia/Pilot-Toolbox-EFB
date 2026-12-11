@@ -203,10 +203,7 @@ class ContentPackManager(
                     country = obj.optString("country", ""),
                     city = obj.optString("city", ""),
                     runways = obj.optString("runways", ""),
-                    freqApp = obj.optString("freqApp", ""),
-                    freqTwr = obj.optString("freqTwr", ""),
-                    freqGnd = obj.optString("freqGnd", ""),
-                    freqDel = obj.optString("freqDel", ""),
+                    frequencies = obj.optString("frequencies", ""),
                     elevation = obj.optString("elevation", ""),
                     ils = obj.optString("ils", "")
                 )
