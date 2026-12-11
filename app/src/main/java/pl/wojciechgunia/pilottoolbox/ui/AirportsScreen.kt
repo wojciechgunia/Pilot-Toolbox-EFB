@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import pl.wojciechgunia.pilottoolbox.data.PilotDatabase.Companion.parseFrequencyEntries
 import pl.wojciechgunia.pilottoolbox.data.PilotDatabase.Companion.parseIlsEntries
 
 @Composable
@@ -70,6 +71,7 @@ fun AirportsScreen(
             } else {
                 val apt = airport!!
                 val ilsEntries = remember(apt.ils) { parseIlsEntries(apt.ils) }
+                val frequencyEntries = remember(apt.frequencies) { parseFrequencyEntries(apt.frequencies) }
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -143,24 +145,28 @@ fun AirportsScreen(
                     }
                 }
 
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                if (frequencyEntries.isNotEmpty()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                     ) {
-                        Text(
-                            text = "FREQUENCIES",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        HorizontalDivider()
-                        AirportInfoRow("DEL", apt.freqDel)
-                        AirportInfoRow("GND", apt.freqGnd)
-                        AirportInfoRow("TWR", apt.freqTwr)
-                        AirportInfoRow("APP", apt.freqApp)
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = "FREQUENCIES",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            HorizontalDivider()
+                            frequencyEntries.forEach { freq ->
+                                AirportInfoRow(
+                                    label = freq.station,
+                                    value = "${freq.frequency} MHz"
+                                )
+                            }
+                        }
                     }
                 }
 

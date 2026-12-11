@@ -63,6 +63,35 @@ abstract class PilotDatabase : RoomDatabase() {
                     }
                 }
         }
+
+        data class FrequencyEntry(
+            val station: String,
+            val frequency: String
+        )
+
+        fun parseFrequencyEntries(raw: String?): List<FrequencyEntry> {
+            if (raw.isNullOrBlank()) return emptyList()
+            return raw.split(";")
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .mapNotNull { entry ->
+                    val idx = entry.indexOf(':')
+                    if (idx <= 0) return@mapNotNull null
+
+                    val station = entry.substring(0, idx).trim().uppercase()
+                    val rawFreq = entry.substring(idx + 1).trim()
+                    if (station.isEmpty() || rawFreq.isEmpty()) return@mapNotNull null
+
+                    // "121:075" -> "121.075", "121.075" -> "121.075"
+                    val formattedFreq = if (rawFreq.contains(":") && !rawFreq.contains(".")) {
+                        rawFreq.split(":").joinToString(".") { it.trim() }
+                    } else {
+                        rawFreq
+                    }
+
+                    FrequencyEntry(station = station, frequency = formattedFreq)
+                }
+        }
     }
 
     private class DatabaseCallback(

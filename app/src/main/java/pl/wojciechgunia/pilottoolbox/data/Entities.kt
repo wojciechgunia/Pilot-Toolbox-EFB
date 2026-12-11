@@ -12,10 +12,7 @@ data class AirportEntity(
     val country: String,
     val city: String,
     val runways: String, // np. "10/28:2504m, 11/29:2500m"
-    val freqApp: String,
-    val freqTwr: String,
-    val freqGnd: String,
-    val freqDel: String,
+    val frequencies: String = "",
     val elevation: String = "",
     val ils: String = ""
 )
