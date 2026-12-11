@@ -21,6 +21,7 @@ import pl.wojciechgunia.pilottoolbox.ui.AppThemeMode
 import pl.wojciechgunia.pilottoolbox.ui.HomeViewModel
 import pl.wojciechgunia.pilottoolbox.ui.MainDashboardScreen
 import pl.wojciechgunia.pilottoolbox.ui.theme.PilotToolboxTheme
+import kotlin.time.Duration.Companion.milliseconds
 
 val LocalIsDarkTheme = compositionLocalOf { false }
 
@@ -31,7 +32,7 @@ class MainViewModel : ViewModel() {
     init {
         viewModelScope.launch {
             // Blokada ekranu powitalnego na co najmniej 3 sekundy
-            delay(3000)
+            delay(3000.milliseconds)
             _isLoading.value = false
         }
     }

@@ -83,9 +83,9 @@ class WeatherRepository(context: Context) {
 
     private fun currentDispatchWindowKey(utcNow: LocalDateTime): String? {
         val minute = utcNow.minute
-        val slotMinute = when {
-            minute in 5..10 -> "05"
-            minute in 35..40 -> "35"
+        val slotMinute = when (minute) {
+            in 5..10 -> "05"
+            in 35..40 -> "35"
             else -> return null
         }
         val hourStr = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH").format(utcNow)
@@ -93,7 +93,7 @@ class WeatherRepository(context: Context) {
     }
 
     private fun shouldFetch(existing: CachedAirportWeather?, nowMs: Long): Boolean {
-        if (existing == null || existing.metar == null || existing.taf == null) {
+        if (existing?.metar == null || existing.taf == null) {
             return true
         }
         val elapsedMs = nowMs - existing.lastFetchedEpochMs
@@ -102,10 +102,7 @@ class WeatherRepository(context: Context) {
         }
         val utcNow = LocalDateTime.now(ZoneOffset.UTC)
         val windowKey = currentDispatchWindowKey(utcNow)
-        if (windowKey != null && existing.lastFetchedSlotKey != windowKey) {
-            return true
-        }
-        return false
+        return windowKey != null && existing.lastFetchedSlotKey != windowKey
     }
 
     suspend fun refreshWeatherIfNeeded(

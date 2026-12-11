@@ -10,7 +10,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -37,6 +36,7 @@ import pl.wojciechgunia.pilottoolbox.LocalIsDarkTheme
 import pl.wojciechgunia.pilottoolbox.data.ChartEntity
 import java.io.File
 import java.net.URL
+import androidx.core.graphics.createBitmap
 
 @Composable
 fun ChartsScreen(viewModel: HomeViewModel) {
@@ -47,7 +47,6 @@ fun ChartsScreen(viewModel: HomeViewModel) {
     val searchResults by viewModel.searchResults.collectAsState()
     val selectedType by viewModel.selectedChartType.collectAsState()
     val charts by viewModel.chartsForSelectedAirport.collectAsState()
-    val currentAirport by viewModel.currentAirportDetails.collectAsState()
 
     var selectedChart by remember { mutableStateOf<ChartEntity?>(null) }
     val closeChartTrigger by viewModel.closeChartTrigger.collectAsState()
@@ -287,7 +286,7 @@ private suspend fun downloadAndRenderPdf(
                 renderer.openPage(i).use { page ->
                     val width = page.width * 2
                     val height = page.height * 2
-                    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                    val bitmap = createBitmap(width, height)
                     val canvas = Canvas(bitmap)
                     canvas.drawColor(AndroidColor.WHITE)
                     page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)

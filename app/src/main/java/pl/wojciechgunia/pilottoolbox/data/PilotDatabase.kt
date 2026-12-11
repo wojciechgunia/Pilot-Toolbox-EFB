@@ -96,7 +96,7 @@ abstract class PilotDatabase : RoomDatabase() {
 
     private class DatabaseCallback(
         private val appContext: Context
-    ) : RoomDatabase.Callback() {
+    ) : Callback() {
 
         override fun onOpen(db: SupportSQLiteDatabase) {
             super.onOpen(db)

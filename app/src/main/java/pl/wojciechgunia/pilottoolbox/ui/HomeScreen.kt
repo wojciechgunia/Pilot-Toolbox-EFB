@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.FactCheck
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,6 +17,7 @@ import pl.wojciechgunia.pilottoolbox.data.AirportEntity
 import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
 import pl.wojciechgunia.pilottoolbox.data.ChecklistData
 import pl.wojciechgunia.pilottoolbox.data.ChecklistEntity
+import pl.wojciechgunia.pilottoolbox.data.PilotDatabase.Companion.parseFrequencyEntries
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -292,12 +294,26 @@ fun AirportsWidgetContent(route: RouteInfo?, depApt: AirportEntity?, desApt: Air
         Spacer(Modifier.height(16.dp))
 
         if (currentApt != null) {
+            val freqEntries = remember(currentApt.frequencies) {
+                parseFrequencyEntries(currentApt.frequencies)
+            }
+            val twrFreq = freqEntries.firstOrNull { it.station.equals("TWR", ignoreCase = true) }?.frequency
+            val firstAppFreq = freqEntries.firstOrNull { it.station.equals("APP", ignoreCase = true) }?.frequency
+            val gndFreq = freqEntries.firstOrNull { it.station.equals("GND", ignoreCase = true) }?.frequency
+            val delFreq = freqEntries.firstOrNull { it.station.equals("DEL", ignoreCase = true) }?.frequency
+
+            val visibleFrequencies = buildList {
+                if (!twrFreq.isNullOrBlank()) add("TWR" to twrFreq)
+                if (!firstAppFreq.isNullOrBlank()) add("APP" to firstAppFreq)
+                if (!gndFreq.isNullOrBlank()) add("GND" to gndFreq)
+                if (!delFreq.isNullOrBlank()) add("DEL" to delFreq)
+            }
+
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Column {
-                    Text("TWR: ${currentApt.freqTwr}", style = MaterialTheme.typography.bodyMedium)
-                    Text("APP: ${currentApt.freqApp}", style = MaterialTheme.typography.bodyMedium)
-                    Text("GND: ${currentApt.freqGnd}", style = MaterialTheme.typography.bodyMedium)
-                    Text("DEL: ${currentApt.freqDel}", style = MaterialTheme.typography.bodyMedium)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    visibleFrequencies.forEach { (station, freq) ->
+                        Text("$station: $freq", style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     currentApt.runways.split(",").forEach { runway ->
@@ -320,7 +336,7 @@ fun ChecklistsWidgetContent(
 ) {
     if (route == null) {
         Box(modifier = Modifier.fillMaxWidth().height(100.dp), contentAlignment = Alignment.Center) {
-            Icon(Icons.Default.FactCheck, contentDescription = "No Route", modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(Icons.AutoMirrored.Filled.FactCheck, contentDescription = "No Route", modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         return
     }
@@ -332,7 +348,7 @@ fun ChecklistsWidgetContent(
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
             Box {
                 OutlinedButton(onClick = { expanded = true }) {
-                    Text(if (tempSelection.isNotEmpty()) tempSelection else "Wybierz samolot")
+                    Text(tempSelection.ifEmpty { "Wybierz samolot" })
                     Icon(Icons.Default.ArrowDropDown, contentDescription = null)
                 }
                 DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {

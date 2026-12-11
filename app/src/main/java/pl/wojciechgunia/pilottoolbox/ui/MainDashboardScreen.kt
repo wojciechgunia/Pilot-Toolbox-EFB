@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import pl.wojciechgunia.pilottoolbox.R
 import androidx.activity.compose.BackHandler
+import androidx.compose.material.icons.automirrored.filled.FactCheck
 
 data class MenuItem(val title: String, val icon: ImageVector)
 
@@ -36,7 +37,7 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
         MenuItem("Home", Icons.Default.Home),
         MenuItem("Airports", Icons.Default.ConnectingAirports),
         MenuItem("Charts", Icons.Default.Map),
-        MenuItem("Checklists", Icons.Default.FactCheck),
+        MenuItem("Checklists", Icons.AutoMirrored.Filled.FactCheck),
         MenuItem("Weather", Icons.Default.Cloud),
         MenuItem("Calculators", Icons.Default.Calculate)
     )

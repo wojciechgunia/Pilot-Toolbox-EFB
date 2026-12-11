@@ -14,6 +14,8 @@ import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
 import pl.wojciechgunia.pilottoolbox.data.ChecklistPhase
 import pl.wojciechgunia.pilottoolbox.data.ContentPackManager
 import pl.wojciechgunia.pilottoolbox.data.WeatherRepository
+import androidx.core.content.edit
+import kotlin.time.Duration.Companion.milliseconds
 
 enum class AirportTabMode { DEP, DES, OTHER }
 enum class WidgetType(val title: String) {
@@ -41,7 +43,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val weatherCacheMap: StateFlow<Map<String, CachedAirportWeather>> = weatherRepository.weatherMap
 
     private val _recentOtherIcaos = MutableStateFlow<List<String>>(emptyList())
-    val recentOtherIcaos = _recentOtherIcaos.asStateFlow()
     private val db = PilotDatabase.getDatabase(application)
     private val airportDao = db.airportDao()
     private val checklistDao = db.checklistDao()
@@ -72,12 +73,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val depAirport = _activeRoute.flatMapLatest { route ->
-        if (route?.depIcao.isNullOrEmpty()) flowOf(null) else airportDao.getAirportFlow(route!!.depIcao)
+        if (route?.depIcao.isNullOrEmpty()) flowOf(null) else airportDao.getAirportFlow(route.depIcao)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val desAirport = _activeRoute.flatMapLatest { route ->
-        if (route?.desIcao.isNullOrEmpty()) flowOf(null) else airportDao.getAirportFlow(route!!.desIcao)
+        if (route?.desIcao.isNullOrEmpty()) flowOf(null) else airportDao.getAirportFlow(route.desIcao)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     val allChecklists = checklistDao.getAllChecklists()
@@ -85,7 +86,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val activeChecklistEntity = _activeRoute.flatMapLatest { route ->
-        if (route?.selectedAircraft.isNullOrEmpty()) flowOf(null) else checklistDao.getChecklistByCode(route!!.selectedAircraft)
+        if (route?.selectedAircraft.isNullOrEmpty()) flowOf(null) else checklistDao.getChecklistByCode(route.selectedAircraft)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     // Automatyczne parsowanie JSONa do obiektów dla UI
@@ -118,14 +119,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private val chartDao = db.chartDao()
 
-    private val _selectedChartIcao = MutableStateFlow("EPPO")
-    val selectedChartIcao = _selectedChartIcao.asStateFlow()
-
     private val _selectedAirportTabMode = MutableStateFlow(AirportTabMode.DEP)
     val selectedAirportTabMode = _selectedAirportTabMode.asStateFlow()
 
     private val _selectedIcao = MutableStateFlow("EPPO")
-    val selectedIcao = _selectedIcao.asStateFlow()
 
     private val _selectedChartType = MutableStateFlow("GND")
     val selectedChartType = _selectedChartType.asStateFlow()
@@ -185,7 +182,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setThemeMode(mode: AppThemeMode) {
         _themeMode.value = mode
-        routePrefs.edit().putString("theme_mode", mode.name).apply()
+        routePrefs.edit { putString("theme_mode", mode.name) }
     }
 
     private fun defaultWidgets(): List<WidgetState> = listOf(
@@ -216,7 +213,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private fun saveWidgetsToPrefs(list: List<WidgetState>) {
         val normalized = list.mapIndexed { idx, w -> w.copy(order = idx) }
         _widgets.value = normalized
-        routePrefs.edit().putString("widgets_json", gson.toJson(normalized)).apply()
+        routePrefs.edit { putString("widgets_json", gson.toJson(normalized)) }
     }
     fun requestWeatherForAirport(icao: String, forceRefresh: Boolean = false) {
         val clean = icao.trim().uppercase()
@@ -254,7 +251,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun saveLastRoute(route: RouteInfo) {
         lastRoute = route
-        routePrefs.edit().putString("last_route_json", gson.toJson(route)).apply()
+        routePrefs.edit { putString("last_route_json", gson.toJson(route)) }
     }
 
     fun selectAirportTab(mode: AirportTabMode) {
@@ -323,13 +320,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 recentOtherIcaos = updatedRecent
             )
             requestWeatherForAirport(clean)
-        }
-    }
-
-    fun updateCustomIcao(icao: String) {
-        val clean = icao.trim().take(4).uppercase()
-        if (clean.length == 4) {
-            _selectedIcao.value = clean
         }
     }
 
@@ -483,16 +473,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _widgets.value = list
     }
 
-    fun selectChartIcao(icao: String) {
-        _selectedChartIcao.value = icao.uppercase()
-    }
-
     fun selectChartType(type: String) {
-        _selectedChartType.value = type
-    }
-
-    fun openChartsFor(icao: String, type: String) {
-        _selectedChartIcao.value = icao.uppercase()
         _selectedChartType.value = type
     }
 
@@ -507,7 +488,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 targets.forEach { icao ->
                     weatherRepository.refreshWeatherIfNeeded(icao, forceRefresh = false)
                 }
-                kotlinx.coroutines.delay(60_000L)
+                kotlinx.coroutines.delay(60_000L.milliseconds)
             }
         }
     }

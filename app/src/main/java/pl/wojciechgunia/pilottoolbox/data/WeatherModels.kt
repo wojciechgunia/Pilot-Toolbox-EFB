@@ -4,7 +4,6 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlin.math.roundToInt
 
 data class MetarCloud(
     val cover: String? = null,
@@ -86,16 +85,6 @@ data class TafForecastPeriod(
             .minOfOrNull { it.base!! }
     }
 
-    fun computedFlightCategory(): String {
-        val visKm = visibilityKm() ?: 99.0
-        val ceil = ceilingFt() ?: 99999
-        return when {
-            ceil < 500 || visKm < 1.6 -> "LIFR"
-            ceil < 1000 || visKm < 4.8 -> "IFR"
-            ceil <= 3000 || visKm <= 8.0 -> "MVFR"
-            else -> "VFR"
-        }
-    }
 }
 
 data class TafResponseItem(
@@ -141,7 +130,7 @@ fun buildHourlyTafSlots(taf: TafResponseItem?, zoneId: ZoneId = ZoneId.systemDef
         val activePeriods = periods.filter { p ->
             val from = p.timeFrom ?: Long.MIN_VALUE
             val to = p.timeTo ?: Long.MAX_VALUE
-            slotEpoch >= from && slotEpoch < to
+            slotEpoch in from..<to
         }
 
         // Bazowy okres (bez TEMPO/PROB) + ewentualne nałożenie TEMPO/PROB30/PROB40
@@ -158,7 +147,7 @@ fun buildHourlyTafSlots(taf: TafResponseItem?, zoneId: ZoneId = ZoneId.systemDef
         val visText = visKm?.let { String.format(Locale.US, "%.1f km", it) } ?: "—"
 
         val ceilFt = overlayPeriod?.ceilingFt() ?: basePeriod?.ceilingFt()
-        val ceilText = ceilFt?.let { "${it} ft" } ?: "CAVOK/CLR"
+        val ceilText = ceilFt?.let { "$it ft" } ?: "CAVOK/CLR"
 
         val wdir = overlayPeriod?.wdir ?: basePeriod?.wdir
         val wspd = overlayPeriod?.wspd ?: basePeriod?.wspd
@@ -190,10 +179,3 @@ fun buildHourlyTafSlots(taf: TafResponseItem?, zoneId: ZoneId = ZoneId.systemDef
     }
 }
 
-fun formatAgeMinutes(lastFetchedEpochMs: Long): String {
-    if (lastFetchedEpochMs <= 0L) return "offline / cached"
-    val mins = ((System.currentTimeMillis() - lastFetchedEpochMs) / 60_000L).coerceAtLeast(0L)
-    return "${mins}m ago"
-}
-
-fun Double.roundToIntSafe(): Int = this.roundToInt()

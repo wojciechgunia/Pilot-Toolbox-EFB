@@ -1,10 +1,9 @@
 package pl.wojciechgunia.pilottoolbox.ui
 
-import androidx.compose.foundation.ExperimentalFoundationApi
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -176,15 +175,11 @@ private val CALC_AIRCRAFT_SPECS = listOf(
 private fun calcPanelBg(isDark: Boolean): Color =
     if (isDark) Color(0xFF0E131A) else MaterialTheme.colorScheme.surfaceVariant
 
-@Composable
-private fun calcCardBg(isDark: Boolean): Color =
-    if (isDark) Color(0xFF141B24) else MaterialTheme.colorScheme.surface
-
+@SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun CalculatorsScreen(viewModel: HomeViewModel) {
     val isDark = LocalIsDarkTheme.current
     val panelBg = calcPanelBg(isDark)
-    val cardBg = calcCardBg(isDark)
     val configuration = LocalConfiguration.current
     val isWide = configuration.screenWidthDp >= 600
 
@@ -289,14 +284,12 @@ fun CalculatorsScreen(viewModel: HomeViewModel) {
                 airports = searchResults,
                 onRequestWeather = { icao -> viewModel.requestWeatherForAirport(icao, forceRefresh = true) },
                 panelBg = panelBg,
-                cardBg = cardBg,
                 isWide = isWide
             )
 
             CalculatorType.TOD -> TodCalculatorSection(
                 spec = selectedSpec,
                 panelBg = panelBg,
-                cardBg = cardBg,
                 isWide = isWide
             )
 
@@ -306,26 +299,24 @@ fun CalculatorsScreen(viewModel: HomeViewModel) {
                 airports = searchResults,
                 onRequestWeather = { icao -> viewModel.requestWeatherForAirport(icao, forceRefresh = true) },
                 panelBg = panelBg,
-                cardBg = cardBg,
                 isWide = isWide
             )
         }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CalcInputField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,
+    modifier: Modifier = Modifier,
     placeholder: String = "",
     keyboardType: KeyboardType = KeyboardType.Decimal,
     maxLength: Int = 8,
     allowMinus: Boolean = false,
     allowDecimal: Boolean = true,
-    uppercase: Boolean = false,
-    modifier: Modifier = Modifier
+    uppercase: Boolean = false
 ) {
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val coroutineScope = rememberCoroutineScope()
@@ -371,8 +362,9 @@ private fun CalcSelectField(
     onValueChange: (String) -> Unit,
     options: List<String>,
     label: String,
-    placeholder: String = "Select...",
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    placeholder: String = "Select..."
+
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -663,7 +655,6 @@ private fun TakeoffCalculatorSection(
     airports: List<AirportEntity>,
     onRequestWeather: (String) -> Unit,
     panelBg: Color,
-    cardBg: Color,
     isWide: Boolean
 ) {
     var airportIcao by remember(spec.code) { mutableStateOf("") }
@@ -1084,7 +1075,6 @@ private data class TodComputedResult(
 private fun TodCalculatorSection(
     spec: AircraftCalcSpec,
     panelBg: Color,
-    cardBg: Color,
     isWide: Boolean
 ) {
     var cruiseAltInput by remember(spec.code) { mutableStateOf("") }
@@ -1300,7 +1290,6 @@ private fun LandingCalculatorSection(
     airports: List<AirportEntity>,
     onRequestWeather: (String) -> Unit,
     panelBg: Color,
-    cardBg: Color,
     isWide: Boolean
 ) {
     var airportIcao by remember(spec.code) { mutableStateOf("") }

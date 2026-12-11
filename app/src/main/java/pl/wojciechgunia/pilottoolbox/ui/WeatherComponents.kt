@@ -1,11 +1,11 @@
 package pl.wojciechgunia.pilottoolbox.ui
 
+import android.annotation.SuppressLint
 import android.graphics.Paint as AndroidPaint
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -140,6 +140,7 @@ private fun subTileSurfaceColor(isDark: Boolean): Color {
     return if (isDark) Color(0xFF14181F) else MaterialTheme.colorScheme.surfaceVariant
 }
 
+@SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun MetarGraphicalPanel(
     cached: CachedAirportWeather?,

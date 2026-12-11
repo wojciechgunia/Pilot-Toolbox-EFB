@@ -5,7 +5,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,12 +18,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import pl.wojciechgunia.pilottoolbox.LocalIsDarkTheme
 import pl.wojciechgunia.pilottoolbox.data.ContentPackManager
 import pl.wojciechgunia.pilottoolbox.data.ImportedPackFile
 import pl.wojciechgunia.pilottoolbox.data.PackCategory
@@ -37,9 +34,6 @@ fun ContentManagerScreen(
     packManager: ContentPackManager,
     onBackToSettings: () -> Unit
 ) {
-    val isDark = LocalIsDarkTheme.current
-    val tableHeaderBg = if (isDark) Color(0xFF1A222E) else MaterialTheme.colorScheme.surfaceVariant
-    val rowBg = if (isDark) Color(0xFF131922) else MaterialTheme.colorScheme.surface
 
     var selectedTab by remember { mutableStateOf(PackCategory.AIRPORTS) }
     var packs by remember { mutableStateOf<List<ImportedPackFile>>(emptyList()) }

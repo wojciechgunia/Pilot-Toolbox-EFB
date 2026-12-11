@@ -33,9 +33,9 @@ fun RouteAirportTabRow(
         }
     }
 
-    val effectiveMode = when {
-        selectedMode == AirportTabMode.DEP && !hasDep -> if (hasDes) AirportTabMode.DES else AirportTabMode.OTHER
-        selectedMode == AirportTabMode.DES && !hasDes -> if (hasDep) AirportTabMode.DEP else AirportTabMode.OTHER
+    val effectiveMode = when (selectedMode) {
+        AirportTabMode.DEP if !hasDep -> if (hasDes) AirportTabMode.DES else AirportTabMode.OTHER
+        AirportTabMode.DES if !hasDes -> if (hasDep) AirportTabMode.DEP else AirportTabMode.OTHER
         else -> selectedMode
     }
 
