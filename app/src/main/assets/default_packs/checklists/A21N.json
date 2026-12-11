@@ -1,0 +1,151 @@
+{
+  "aircraftCode": "A21N",
+  "aircraftFullName": "Airbus A321neo",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "Exterior Walkaround",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "ADIRS",
+          "action": "NAV",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "ON",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Beacon",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "MCDU Takeoff Data",
+          "action": "V1, VR, V2 SET",
+          "state": false
+        },
+        {
+          "task": "ECAM Status",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        {
+          "task": "APU Bleed",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "TCAS",
+          "action": "AUTO",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Flight Controls",
+          "action": "CHECKED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Spoilers",
+          "action": "ARMED",
+          "state": false
+        },
+        {
+          "task": "Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Landing Data",
+          "action": "VAPP, MINIMA SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Landing Gear",
+          "action": "DOWN, 3 GREEN",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "FULL",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Engines",
+          "action": "OFF",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

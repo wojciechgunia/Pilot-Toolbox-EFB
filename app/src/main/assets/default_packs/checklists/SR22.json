@@ -1,0 +1,176 @@
+{
+  "aircraftCode": "SR22",
+  "aircraftFullName": "Cirrus SR22",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "CAPS Pin",
+          "action": "REMOVED / SAFETY CHECKED",
+          "state": false
+        },
+        {
+          "task": "Documents",
+          "action": "ON BOARD",
+          "state": false
+        },
+        {
+          "task": "Fuel Quantity",
+          "action": "CHECKED & SUMPED",
+          "state": false
+        },
+        {
+          "task": "Exterior Walkaround",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Seats & Belts",
+          "action": "SECURED",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Avionics Master",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Fuel Pump",
+          "action": "BOOST",
+          "state": false
+        },
+        {
+          "task": "Mixture",
+          "action": "FULL FORWARD",
+          "state": false
+        },
+        {
+          "task": "Throttle",
+          "action": "CRACKED OPEN",
+          "state": false
+        },
+        {
+          "task": "Engine",
+          "action": "STARTED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "RUN-UP",
+      "items": [
+        {
+          "task": "Magnetos",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Avionics / Radios",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Engine Instruments",
+          "action": "IN GREEN",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "50%",
+          "state": false
+        },
+        {
+          "task": "Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        },
+        {
+          "task": "CAPS",
+          "action": "ARMED AS REQ",
+          "state": false
+        },
+        {
+          "task": "Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Fuel Pump",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Landing Data",
+          "action": "VREF, AIRFIELD SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "100%",
+          "state": false
+        },
+        {
+          "task": "Landing Gear",
+          "action": "FIXED (VISUAL CHECK)",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Mixture",
+          "action": "IDLE CUT-OFF",
+          "state": false
+        },
+        {
+          "task": "Avionics Master",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Fuel Pump",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

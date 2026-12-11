@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import pl.wojciechgunia.pilottoolbox.LocalIsDarkTheme
 import pl.wojciechgunia.pilottoolbox.data.ChartEntity
 import java.io.File
 import java.net.URL
@@ -106,8 +107,11 @@ fun ChartsScreen(viewModel: HomeViewModel) {
             }
         }
 
-        val targetCode = currentAirport?.icao
-            ?: if (selectedMode == AirportTabMode.OTHER) otherIcao else ""
+        val targetCode = when (selectedMode) {
+            AirportTabMode.DEP -> activeRoute?.depIcao.orEmpty().trim().uppercase()
+            AirportTabMode.DES -> activeRoute?.desIcao.orEmpty().trim().uppercase()
+            AirportTabMode.OTHER -> otherIcao.trim().uppercase()
+        }
 
         if (filteredCharts.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -162,7 +166,7 @@ fun ChartsScreen(viewModel: HomeViewModel) {
 @Composable
 fun PdfChartViewer(chart: ChartEntity, onClose: () -> Unit) {
     val context = LocalContext.current
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
     var bitmaps by remember { mutableStateOf<List<Bitmap>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
     var errorMsg by remember { mutableStateOf<String?>(null) }

@@ -8,6 +8,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.io.File
 
 @Database(
     entities = [AirportEntity::class, ChartEntity::class, ChecklistEntity::class],
@@ -26,15 +27,14 @@ abstract class PilotDatabase : RoomDatabase() {
         private var INSTANCE: PilotDatabase? = null
 
         fun getDatabase(context: Context): PilotDatabase {
-
+            val appContext = context.applicationContext
             return INSTANCE ?: synchronized(this) {
-
                 val instance = Room.databaseBuilder(
-                    context.applicationContext,
+                    appContext,
                     PilotDatabase::class.java,
                     "pilot_toolbox_database"
                 )
-                    .addCallback(DatabaseCallback())
+                    .addCallback(DatabaseCallback(appContext))
                     .build()
                 INSTANCE = instance
                 instance
@@ -65,44 +65,51 @@ abstract class PilotDatabase : RoomDatabase() {
         }
     }
 
-    private class DatabaseCallback : RoomDatabase.Callback() {
+    private class DatabaseCallback(
+        private val appContext: Context
+    ) : RoomDatabase.Callback() {
 
         override fun onOpen(db: SupportSQLiteDatabase) {
-
             super.onOpen(db)
             INSTANCE?.let { database ->
                 CoroutineScope(Dispatchers.IO).launch {
-
-                    populateDatabase(database)
+                    seedDefaultPacksIfEmpty(appContext, database)
                 }
             }
         }
 
-        suspend fun populateDatabase(database: PilotDatabase) {
+        private suspend fun seedDefaultPacksIfEmpty(
+            context: Context,
+            database: PilotDatabase
+        ) {
+            val packManager = ContentPackManager(context, database)
+            val airportsDir = packManager.getFolder(PackCategory.AIRPORTS)
+            val checklistsDir = packManager.getFolder(PackCategory.CHECKLISTS)
 
-            val airportDao = database.airportDao()
-            val checklistDao = database.checklistDao()
-            val chartDao = database.chartDao()
+            val hasAirportPacks = airportsDir.listFiles()?.any { it.extension.equals("json", true) } == true
+            val hasChecklistPacks = checklistsDir.listFiles()?.any { it.extension.equals("json", true) } == true
 
-            // 1. NAJPIERW Lotniska (wymagane przed chartami przez ForeignKey!)
-            // Upsert (REPLACE) — lotniska nie są edytowalne w aplikacji,
-            // więc seed można bezpiecznie odświeżać przy każdym otwarciu bazy.
-            airportDao.insertAll(SeedData.airports)
-
-            // 2. DRUGIE Charty (gdy lotnisko EPPO już istnieje w bazie)
-            if (chartDao.getChartsCountForAirport("EPPO") == 0) {
-
-                chartDao.insertAll(SeedData.charts)
+            if (!hasAirportPacks) {
+                copyAssetFolder(context, "default_packs/airports", airportsDir)
+            }
+            if (!hasChecklistPacks) {
+                copyAssetFolder(context, "default_packs/checklists", checklistsDir)
             }
 
-            // 3. TRZECIE Checklisty — dopisujemy tylko brakujące kody samolotów,
-            //    żeby nie nadpisywać postępu użytkownika (zaznaczonych pozycji).
-            val missingChecklists = SeedData.checklists.filter {
-                checklistDao.getChecklistOnce(it.aircraftCode) == null
+            if (!hasAirportPacks || !hasChecklistPacks) {
+                packManager.rebuildDatabaseFromFiles()
             }
-            if (missingChecklists.isNotEmpty()) {
+        }
 
-                checklistDao.insertAll(missingChecklists)
+        private fun copyAssetFolder(context: Context, assetPath: String, targetDir: File) {
+            val files = context.assets.list(assetPath).orEmpty()
+            for (fileName in files) {
+                if (!fileName.endsWith(".json", ignoreCase = true)) continue
+                context.assets.open("$assetPath/$fileName").use { input ->
+                    File(targetDir, fileName).outputStream().use { output ->
+                        input.copyTo(output)
+                    }
+                }
             }
         }
     }

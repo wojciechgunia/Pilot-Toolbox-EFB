@@ -48,8 +48,11 @@ fun WeatherScreen(viewModel: HomeViewModel) {
             }
         }
 
-        val targetIcao = currentAirport?.icao
-            ?: if (selectedMode == AirportTabMode.OTHER && otherIcao.length == 4) otherIcao else ""
+        val targetIcao = when (selectedMode) {
+            AirportTabMode.DEP -> activeRoute?.depIcao.orEmpty().trim().uppercase()
+            AirportTabMode.DES -> activeRoute?.desIcao.orEmpty().trim().uppercase()
+            AirportTabMode.OTHER -> otherIcao.trim().uppercase()
+        }
 
         Column(
             modifier = Modifier

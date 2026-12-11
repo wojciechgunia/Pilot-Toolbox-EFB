@@ -6,7 +6,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModel
@@ -19,6 +21,8 @@ import pl.wojciechgunia.pilottoolbox.ui.AppThemeMode
 import pl.wojciechgunia.pilottoolbox.ui.HomeViewModel
 import pl.wojciechgunia.pilottoolbox.ui.MainDashboardScreen
 import pl.wojciechgunia.pilottoolbox.ui.theme.PilotToolboxTheme
+
+val LocalIsDarkTheme = compositionLocalOf { false }
 
 class MainViewModel : ViewModel() {
     private val _isLoading = MutableStateFlow(true)
@@ -56,7 +60,9 @@ class MainActivity : ComponentActivity() {
             }
 
             PilotToolboxTheme(darkTheme = isDarkTheme) {
-                MainDashboardScreen(viewModel = homeViewModel)
+                CompositionLocalProvider(LocalIsDarkTheme provides isDarkTheme) {
+                    MainDashboardScreen(viewModel = homeViewModel)
+                }
             }
         }
     }

@@ -191,7 +191,12 @@ fun MainDashboardScreen(viewModel: HomeViewModel = androidx.lifecycle.viewmodel.
                         "Checklists" -> ChecklistsScreen(viewModel = viewModel)
                         "Settings" -> SettingsScreen(
                             viewModel = viewModel,
-                            onNavigateToHomeEdit = { viewModel.selectNavRoute("Home") }
+                            onNavigateToHomeEdit = { viewModel.selectNavRoute("Home")},
+                            onOpenContentManager = { viewModel.selectNavRoute("Content Manager") }
+                        )
+                        "Content Manager" -> ContentManagerScreen(
+                            packManager = viewModel.contentPackManager,
+                            onBackToSettings = { viewModel.selectNavRoute("Settings") }
                         )
                         "Calculators" -> CalculatorsScreen(viewModel = viewModel)
                         else -> CenterText("Screen: $selectedRoute")

@@ -1,0 +1,1243 @@
+{
+  "airports": [
+    {
+      "icao": "EPPO",
+      "fullName": "Poznań-Ławica",
+      "country": "Poland",
+      "city": "Poznań",
+      "runways": "10/28:2504m",
+      "freqApp": "135.900",
+      "freqTwr": "119.980",
+      "freqGnd": "121.805",
+      "freqDel": "121.805",
+      "elevation": "309 ft",
+      "ils": "28,ILS II,110.30"
+    },
+    {
+      "icao": "EPWA",
+      "fullName": "Warsaw Chopin",
+      "country": "Poland",
+      "city": "Warszawa",
+      "runways": "15/33:3690m, 11/29:2800m",
+      "freqApp": "128.805",
+      "freqTwr": "118.305",
+      "freqGnd": "121.905",
+      "freqDel": "121.605",
+      "elevation": "362 ft",
+      "ils": "33,ILS II/III,110.30;15,ILS I,108.90;29,ILS I,109.90;11,ILS I,111.55"
+    },
+    {
+      "icao": "EPKK",
+      "fullName": "Kraków-Balice",
+      "country": "Poland",
+      "city": "Kraków",
+      "runways": "07/25:2550m",
+      "freqApp": "121.080",
+      "freqTwr": "123.255",
+      "freqGnd": "121.980",
+      "freqDel": "121.980",
+      "elevation": "792 ft",
+      "ils": "25,ILS II,111.75;07,ILS I,108.90"
+    },
+    {
+      "icao": "EPGD",
+      "fullName": "Gdańsk Lech Wałęsa",
+      "country": "Poland",
+      "city": "Gdańsk",
+      "runways": "11/29:2800m",
+      "freqApp": "127.280",
+      "freqTwr": "118.105",
+      "freqGnd": "121.905",
+      "freqDel": "121.905",
+      "elevation": "489 ft",
+      "ils": "29,ILS II,108.30;11,ILS I,110.50"
+    },
+    {
+      "icao": "EPKT",
+      "fullName": "Katowice-Pyrzowice",
+      "country": "Poland",
+      "city": "Katowice",
+      "runways": "09/27:3200m",
+      "freqApp": "121.080",
+      "freqTwr": "129.255",
+      "freqGnd": "121.980",
+      "freqDel": "121.980",
+      "elevation": "995 ft",
+      "ils": "27,ILS II,111.15;09,ILS I,109.30"
+    },
+    {
+      "icao": "EPWR",
+      "fullName": "Wrocław-Strachowice",
+      "country": "Poland",
+      "city": "Wrocław",
+      "runways": "11/29:2500m",
+      "freqApp": "126.305",
+      "freqTwr": "120.255",
+      "freqGnd": "121.905",
+      "freqDel": "121.905",
+      "elevation": "399 ft",
+      "ils": "29,ILS II,110.75;11,ILS I,109.70"
+    },
+    {
+      "icao": "EPMO",
+      "fullName": "Warsaw Modlin",
+      "country": "Poland",
+      "city": "Nowy Dwór Mazowiecki",
+      "runways": "08/26:2500m",
+      "freqApp": "125.055",
+      "freqTwr": "123.930",
+      "freqGnd": "119.680",
+      "freqDel": "119.680",
+      "elevation": "341 ft",
+      "ils": "26,ILS I,111.35;08,ILS I,108.50"
+    },
+    {
+      "icao": "EPLL",
+      "fullName": "Łódź",
+      "country": "Poland",
+      "city": "Łódź",
+      "runways": "07/25:2300m",
+      "freqApp": "125.055",
+      "freqTwr": "124.230",
+      "freqGnd": "120.005",
+      "freqDel": "120.005",
+      "elevation": "605 ft",
+      "ils": "25,ILS I,108.70;07,ILS I,110.10"
+    },
+    {
+      "icao": "EPSC",
+      "fullName": "Szczecin-Goleniów",
+      "country": "Poland",
+      "city": "Szczecin",
+      "runways": "09/27:2500m",
+      "freqApp": "119.055",
+      "freqTwr": "121.255",
+      "freqGnd": "121.905",
+      "freqDel": "121.905",
+      "elevation": "154 ft",
+      "ils": "27,ILS I,110.95;09,ILS I,109.50"
+    },
+    {
+      "icao": "EPZG",
+      "fullName": "Zielona Góra-Babimost",
+      "country": "Poland",
+      "city": "Zielona Góra",
+      "runways": "06/24:2600m",
+      "freqApp": "128.925",
+      "freqTwr": "118.825",
+      "freqGnd": "121.905",
+      "freqDel": "121.905",
+      "elevation": "194 ft",
+      "ils": "24,ILS I,109.10"
+    },
+    {
+      "icao": "EPLY",
+      "fullName": "Lublin",
+      "country": "Poland",
+      "city": "Lublin",
+      "runways": "07/25:2520m",
+      "freqApp": "126.305",
+      "freqTwr": "136.430",
+      "freqGnd": "121.805",
+      "freqDel": "121.805",
+      "elevation": "663 ft",
+      "ils": "25,ILS I,110.15;07,ILS I,109.15"
+    },
+    {
+      "icao": "EPRZ",
+      "fullName": "Rzeszów-Jasionka",
+      "country": "Poland",
+      "city": "Rzeszów",
+      "runways": "09/27:3200m",
+      "freqApp": "133.030",
+      "freqTwr": "126.805",
+      "freqGnd": "121.805",
+      "freqDel": "121.805",
+      "elevation": "797 ft",
+      "ils": "27,ILS II,110.30;09,ILS I,111.95"
+    },
+    {
+      "icao": "EPBY",
+      "fullName": "Bydgoszcz-Szwederowo",
+      "country": "Poland",
+      "city": "Bydgoszcz",
+      "runways": "09/27:2650m",
+      "freqApp": "125.055",
+      "freqTwr": "131.005",
+      "freqGnd": "131.005",
+      "freqDel": "131.005",
+      "elevation": "235 ft",
+      "ils": "26,ILS I,109.75"
+    }
+  ],
+  "charts": [
+    {
+      "airportIcao": "EPPO",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/02/AD_2_EPPO_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "PARKING APN 1, DE-ICING PAD",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/04/AD_2_EPPO_4-1.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "PARKING APN 2, 3",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/04/AD_2_EPPO_4-3.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 10, RWY 28)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/06/AD_2_EPPO_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "RWY 28",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/07/AD_2_EPPO_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "RNAV RWY 10",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/08/AD_2_EPPO_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "RNAV RWY 28",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/08/AD_2_EPPO_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "RWY 28",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/10/AD_2_EPPO_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "RNAV RWY 10",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/10/AD_2_EPPO_10-3.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "RNAV RWY 28",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/10/AD_2_EPPO_10-7.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "(ILS z CAT II) RWY 28 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "(ILS y CAT II or LOC y) RWY 28 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "(VOR) RWY 10 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "(VOR) RWY 28 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "(RNP) RWY 10 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-9.pdf"
+    },
+    {
+      "airportIcao": "EPPO",
+      "name": "(RNP) RWY 28 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPPO/12/AD_2_EPPO_12-13.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/02/AD_2_EPWA_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "AERODROME CHART AREAS OF RESPONSIBILITY",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/03/AD_2_EPWA_3-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "PARKING APN 1,7A,7B,9",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/04/AD_2_EPWA_4-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "PARKING APN 3,5A,5B,5C",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/04/AD_2_EPWA_4-3.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "PARKING APN 12,13,CARGO",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/04/AD_2_EPWA_4-5.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "PARKING APN 10",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/04/AD_2_EPWA_4-7.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "PARKING APN 9, MIL APN",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/04/AD_2_EPWA_4-9.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "PARKING APN 2",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/04/AD_2_EPWA_4-11.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "AERODROME GROUND MOVEMENT CHART (TWYs FOR A380-800, AN-124-100, B747-8, C-5B GALAXY)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/05/AD_2_EPWA_5-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "AERODROME GROUND MOVEMENT CHART (ICE SHEDDING POSITIONS)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/05/AD_2_EPWA_5-3.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 11, RWY 29)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/06/AD_2_EPWA_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 15, RWY 33)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/06/AD_2_EPWA_6-3.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RWY 11",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/07/AD_2_EPWA_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RWY 33",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/07/AD_2_EPWA_7-3.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 11",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/08/AD_2_EPWA_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 15",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/08/AD_2_EPWA_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 29",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/08/AD_2_EPWA_08-9.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 33",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/08/AD_2_EPWA_08-13.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 11",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/10/AD_2_EPWA_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 15",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/10/AD_2_EPWA_10-5.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 29",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/10/AD_2_EPWA_10-9.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "RNAV RWY 33",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/10/AD_2_EPWA_10-13.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(ILS z CAT II or LOC z) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(ILS y CAT II) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(ILS z CAT II & III or LOC z) RWY 33 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(ILS y CAT II & III) RWY 33 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(ILS x CAT II & III or LOC x) RWY 33 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-9.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(VOR) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-11.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(VOR) RWY 15 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-13.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(VOR) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-15.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(VOR) RWY 33 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-17.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(RNP) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-19.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(RNP) RWY 15 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-23.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(RNP) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-27.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "(RNP) RWY 33 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/12/AD_2_EPWA_12-31.pdf"
+    },
+    {
+      "airportIcao": "EPWA",
+      "name": "BIRD CONCENTRATIONS",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWA/14/AD_2_EPWA_14-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/02/AD_2_EPKK_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "AIRCRAFT PARKING CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/04/AD_2_EPKK_4-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "HOT SPOT",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/04/AD_2_EPKK_4-3.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 07, RWY 25)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/06/AD_2_EPKK_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "RWY 25",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/07/AD_2_EPKK_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "RNAV RWY 07",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/08/AD_2_EPKK_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "RNAV RWY 25",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/08/AD_2_EPKK_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "RNAV RWY 07",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/10/AD_2_EPKK_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "RNAV RWY 25",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/10/AD_2_EPKK_10-7.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "(ILS or LOC) RWY 25 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/12/AD_2_EPKK_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "(VOR) RWY 07 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/12/AD_2_EPKK_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "(VOR) RWY 25 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/12/AD_2_EPKK_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "(RNP) RWY 07 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/12/AD_2_EPKK_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPKK",
+      "name": "(RNP) RWY 25 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKK/12/AD_2_EPKK_12-11.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/02/AD_2_EPGD_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "AERODROME CHART AREAS OF RESPONSIBILITY",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/03/AD_2_EPGD_3-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "PARKING APN 1,2,3",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/04/AD_2_EPGD_4-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "PARKING APN 5",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/04/AD_2_EPGD_4-3.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "PARKING APN 6,7,8",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/04/AD_2_EPGD_4-5.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 11, RWY 29)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/06/AD_2_EPGD_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "RWY 29",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/07/AD_2_EPGD_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "RNAV RWY 11",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/08/AD_2_EPGD_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "RNAV RWY 29",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/08/AD_2_EPGD_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "RNAV RWY 11",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/10/AD_2_EPGD_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "RNAV RWY 29",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/10/AD_2_EPGD_10-5.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "(ILS CAT II & III or LOC) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/12/AD_2_EPGD_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "(VOR) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/12/AD_2_EPGD_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "(VOR) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/12/AD_2_EPGD_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "(RNP) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/12/AD_2_EPGD_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPGD",
+      "name": "(RNP) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPGD/12/AD_2_EPGD_12-11.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/02/AD_2_EPKT_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "PARKING APN 1",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/04/AD_2_EPKT_4-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "PARKING (APN 1, 2 (DE-ICING), 3)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/04/AD_2_EPKT_4-3.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "AERODROME GROUND MOVEMENT CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/05/AD_2_EPKT_5-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 08, RWY 26)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/06/AD_2_EPKT_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "RWY 26",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/07/AD_2_EPKT_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "RNAV RWY 08",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/08/AD_2_EPKT_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "RNAV RWY 26",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/08/AD_2_EPKT_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "RNAV RWY 08",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/10/AD_2_EPKT_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "RNAV RWY 26",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/10/AD_2_EPKT_10-5.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "(ILS CAT II or LOC) RWY 26 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/12/AD_2_EPKT_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "(VOR) RWY 08 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/12/AD_2_EPKT_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "(VOR) RWY 26 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/12/AD_2_EPKT_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "(RNP) RWY 08 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/12/AD_2_EPKT_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPKT",
+      "name": "(RNP) RWY 26 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPKT/12/AD_2_EPKT_12-11.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/02/AD_2_EPWR_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 11, RWY 29)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/06/AD_2_EPWR_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "RWY 29",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/07/AD_2_EPWR_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "RNAV RWY 11",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/08/AD_2_EPWR_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "RNAV RWY 29",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/08/AD_2_EPWR_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "RNAV RWY 11",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/10/AD_2_EPWR_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "RNAV RWY 29",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/10/AD_2_EPWR_10-5.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "(ILS CAT II or LOC) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/12/AD_2_EPWR_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "(VOR) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/12/AD_2_EPWR_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "(VOR z) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/12/AD_2_EPWR_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "(VOR y) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/12/AD_2_EPWR_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "(RNP) RWY 11 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/12/AD_2_EPWR_12-9.pdf"
+    },
+    {
+      "airportIcao": "EPWR",
+      "name": "(RNP) RWY 29 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPWR/12/AD_2_EPWR_12-13.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/02/AD_2_EPMO_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 08, RWY 26)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/06/AD_2_EPMO_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "RWY 08",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/07/AD_2_EPMO_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "RNAV RWY 08",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/08/AD_2_EPMO_8-1.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "RNAV RWY 26",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/08/AD_2_EPMO_8-5.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "RNAV RWY 08",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/10/AD_2_EPMO_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "RNAV RWY 26",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/10/AD_2_EPMO_10-7.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "(ILS CAT II or LOC) RWY 08 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/12/AD_2_EPMO_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "(VOR) RWY 08 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/12/AD_2_EPMO_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "(VOR) RWY 26 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/12/AD_2_EPMO_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "(RNP) RWY 08 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/12/AD_2_EPMO_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPMO",
+      "name": "(RNP) RWY 26 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPMO/12/AD_2_EPMO_12-11.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/02/AD_2_EPLL_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 07, RWY 25)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/06/AD_2_EPLL_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(RNP) RWY 07",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/08/AD_2_EPLL_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(RNP) RWY 25",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/08/AD_2_EPLL_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(RNP) RWY 25",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/08/AD_2_EPLL_08-9.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "AREA CHART ICAO - ARRIVAL AND TRANSIT ROUTES (TMA ŁÓDŹ)",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/09/AD_2_EPLL_09-1.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(RNP) RWY 07",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/10/AD_2_EPLL_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(RNP) RWY 25",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/10/AD_2_EPLL_10-5.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(ILS z RWY 25) CAT A,B,C,D",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/12/AD_2_EPLL_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(ILS y or LOC y) RWY 25 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/12/AD_2_EPLL_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(VOR RWY 07) CAT A,B,C,D",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/12/AD_2_EPLL_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(VOR RWY 25) CAT A,B,C,D",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/12/AD_2_EPLL_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(RNP RWY 07) CAT A,B,C,D",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/12/AD_2_EPLL_12-9.pdf"
+    },
+    {
+      "airportIcao": "EPLL",
+      "name": "(RNP RWY 25) CAT A,B,C,D",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPLL/12/AD_2_EPLL_12-13.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/02/AD_2_EPSC_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 13, RWY 31)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/06/AD_2_EPSC_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "RWY 31",
+      "type": "GEN",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/07/AD_2_EPSC_7-1.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "RNP RWY 13",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/08/AD_2_EPSC_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "RNP RWY 31",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/08/AD_2_EPSC_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "RNP RWY 13",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/10/AD_2_EPSC_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "RNP RWY 31",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/10/AD_2_EPSC_10-5.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "(ILS CAT II or LOC) RWY 31 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/12/AD_2_EPSC_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "AD_2_EPSC_12-3",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/12/AD_2_EPSC_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "AD_2_EPSC_12-5",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/12/AD_2_EPSC_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "AD_2_EPSC_12-7",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/12/AD_2_EPSC_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPSC",
+      "name": "AD_2_EPSC_12-11",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPSC/12/AD_2_EPSC_12-11.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/02/AD_2_EPZG_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "AERODROME CHART AREAS OF RESPONSIBILITY",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/03/AD_2_EPZG_3-1.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 06, RWY 24)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/06/AD_2_EPZG_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "RWY 06, RWY 24",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/10/AD_2_EPZG_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "RNP RWY 06, RWY 24",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/10/AD_2_EPZG_10-3.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "(ILS z) RWY 24 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/12/AD_2_EPZG_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "(ILS y or LOC y) RWY 24 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/12/AD_2_EPZG_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "(VOR) RWY 06 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/12/AD_2_EPZG_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "(VOR) RWY 24 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/12/AD_2_EPZG_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "(RNP) RWY 06 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/12/AD_2_EPZG_12-9.pdf"
+    },
+    {
+      "airportIcao": "EPZG",
+      "name": "(RNP) RWY 24 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPZG/12/AD_2_EPZG_12-13.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "AERODROME CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/02/AD_2_EPBY_2-1.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "PARKING APN 1,2,4, TWY E1, E3",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/04/AD_2_EPBY_4-1.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "PARKING TWY E2",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/04/AD_2_EPBY_4-3.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "AERODROME GROUND MOVEMENT CHART",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/05/AD_2_EPBY_5-1.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "AERODROME OBSTACLE CHART TYPE A (RWY 08, RWY 26)",
+      "type": "GND",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/06/AD_2_EPBY_6-1.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "RWY 26",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/08/AD_2_EPBY_08-1.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "RNP RWY 08",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/08/AD_2_EPBY_08-3.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "RNP RWY 26",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/08/AD_2_EPBY_08-5.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "AD_2_EPBY_08-7",
+      "type": "SID",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/08/AD_2_EPBY_08-7.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "RNP RWY 08",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/10/AD_2_EPBY_10-1.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "RNP RWY 26",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/10/AD_2_EPBY_10-3.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "AD_2_EPBY_10-5",
+      "type": "STAR",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/10/AD_2_EPBY_10-5.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "(ILS z) RWY 26 (CAT A,B,C,D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/12/AD_2_EPBY_12-1.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "(ILS y or LOC y) RWY 26 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/12/AD_2_EPBY_12-3.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "(VOR z) RWY 08 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/12/AD_2_EPBY_12-5.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "(VOR y) RWY 08 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/12/AD_2_EPBY_12-7.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "(VOR) RWY 26 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/12/AD_2_EPBY_12-9.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "(RNP) RWY 08 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/12/AD_2_EPBY_12-11.pdf"
+    },
+    {
+      "airportIcao": "EPBY",
+      "name": "(RNP) RWY 26 (CAT A/B/C/D)",
+      "type": "APP",
+      "url": "https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/documents/Root_WePub/AIP%20IFR/AD/EPBY/12/AD_2_EPBY_12-15.pdf"
+    }
+  ]
+}

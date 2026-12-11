@@ -1,0 +1,251 @@
+{
+  "aircraftCode": "B738",
+  "aircraftFullName": "Boeing 737-800",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "Oxygen",
+          "action": "TESTED 100%",
+          "state": false
+        },
+        {
+          "task": "Flight Instruments",
+          "action": "HDG & ALTIMETER SET",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Flight Deck Door",
+          "action": "CLOSED & LOCKED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Fuel",
+          "action": "PUMPS ON",
+          "state": false
+        },
+        {
+          "task": "Passenger Signs",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Windows",
+          "action": "LOCKED",
+          "state": false
+        },
+        {
+          "task": "MCP",
+          "action": "V2, HDG, ALT SET",
+          "state": false
+        },
+        {
+          "task": "Takeoff Speeds",
+          "action": "V1, VR, V2 SET",
+          "state": false
+        },
+        {
+          "task": "CDU Preflight",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Taxi and Takeoff Briefing",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Anti-Collision Light",
+          "action": "ON",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        {
+          "task": "Generators",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Pitot Heat",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Anti-Ice",
+          "action": "AS REQ",
+          "state": false
+        },
+        {
+          "task": "Isolation Valve",
+          "action": "AUTO",
+          "state": false
+        },
+        {
+          "task": "Engine Start Switches",
+          "action": "CONT",
+          "state": false
+        },
+        {
+          "task": "Recall",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "RTO",
+          "state": false
+        },
+        {
+          "task": "Engine Start Levers",
+          "action": "IDLE DETENT",
+          "state": false
+        },
+        {
+          "task": "Flight Controls",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Ground Equipment",
+          "action": "CLEARED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "SET, GREEN LIGHT",
+          "state": false
+        },
+        {
+          "task": "Stabilizer Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Pressurization",
+          "action": "LANDING ALT SET",
+          "state": false
+        },
+        {
+          "task": "Recall",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Landing Data",
+          "action": "VREF, MINIMA SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "APPROACH",
+      "items": [
+        {
+          "task": "Altimeters",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Engine Start Switches",
+          "action": "CONT",
+          "state": false
+        },
+        {
+          "task": "Speedbrake",
+          "action": "ARMED",
+          "state": false
+        },
+        {
+          "task": "Landing Gear",
+          "action": "DOWN",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "SET, GREEN LIGHT",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Probe Heat",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Hydraulic Panel",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "UP",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Engine Start Levers",
+          "action": "CUTOFF",
+          "state": false
+        },
+        {
+          "task": "Weather Radar",
+          "action": "OFF",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

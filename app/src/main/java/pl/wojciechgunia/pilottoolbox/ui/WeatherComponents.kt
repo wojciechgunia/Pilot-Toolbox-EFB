@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import pl.wojciechgunia.pilottoolbox.LocalIsDarkTheme
 import pl.wojciechgunia.pilottoolbox.data.AirportEntity
 import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
 import pl.wojciechgunia.pilottoolbox.data.HourlyTafSlot
@@ -146,7 +147,7 @@ fun MetarGraphicalPanel(
     onRefresh: () -> Unit,
     compact: Boolean = false
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
     val subSurface = subTileSurfaceColor(isDark)
     val configuration = LocalConfiguration.current
     val isTabletOrWide = configuration.screenWidthDp >= 600
@@ -461,7 +462,8 @@ fun MetarGraphicalPanel(
                     Text(
                         text = metar.icaoId,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Surface(
                         color = catColor,
@@ -788,7 +790,7 @@ fun TafHourlyTablePanel(
     cached: CachedAirportWeather?,
     onRefresh: () -> Unit
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
     val subSurface = subTileSurfaceColor(isDark)
 
     LaunchedEffect(cached?.icao) {
@@ -811,7 +813,8 @@ fun TafHourlyTablePanel(
             Text(
                 text = "TAF — ${cached?.icao ?: "ICAO"}",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
             )
         }
 

@@ -1,0 +1,166 @@
+{
+  "aircraftCode": "SF50",
+  "aircraftFullName": "Cirrus Vision SF50",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "BRS / CAPS",
+          "action": "SAFETY CHECKED",
+          "state": false
+        },
+        {
+          "task": "Documents",
+          "action": "ON BOARD",
+          "state": false
+        },
+        {
+          "task": "Fuel Quantity",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Exterior Walkaround",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Seats & Belts",
+          "action": "SECURED",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Avionics (G3000)",
+          "action": "ON & CONFIGURED",
+          "state": false
+        },
+        {
+          "task": "Fuel Pumps",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Engine",
+          "action": "STARTED",
+          "state": false
+        },
+        {
+          "task": "Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        {
+          "task": "Flight Controls",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Anti-Ice",
+          "action": "AS REQ",
+          "state": false
+        },
+        {
+          "task": "Autopilot / Yaw Damper",
+          "action": "CHECKED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "50%",
+          "state": false
+        },
+        {
+          "task": "Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        },
+        {
+          "task": "Takeoff Data",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Pressurization",
+          "action": "LANDING ALT SET",
+          "state": false
+        },
+        {
+          "task": "Landing Data",
+          "action": "VREF, MINIMA SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Landing Gear",
+          "action": "DOWN, 3 GREEN",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "FULL",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Engine",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Avionics",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

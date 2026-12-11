@@ -90,7 +90,7 @@ fun OtherAirportSearchSection(
             value = searchQuery,
             onValueChange = onQueryChange,
             singleLine = true,
-            label = { Text("Search airport (ICAO, city, name)") },
+            label = { Text("Search airport") },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {

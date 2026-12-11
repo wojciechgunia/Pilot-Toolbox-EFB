@@ -1,0 +1,211 @@
+{
+  "aircraftCode": "C172",
+  "aircraftFullName": "Cessna 172 Skyhawk",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "Documents (AROW)",
+          "action": "ON BOARD",
+          "state": false
+        },
+        {
+          "task": "Fuel Quantity",
+          "action": "CHECKED & SUMPED",
+          "state": false
+        },
+        {
+          "task": "Oil",
+          "action": "LEVEL CHECKED",
+          "state": false
+        },
+        {
+          "task": "Exterior Walkaround",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Seats & Belts",
+          "action": "SECURED",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Primer",
+          "action": "IN & LOCKED",
+          "state": false
+        },
+        {
+          "task": "Throttle",
+          "action": "CRACKED OPEN",
+          "state": false
+        },
+        {
+          "task": "Mixture",
+          "action": "RICH",
+          "state": false
+        },
+        {
+          "task": "Master Switch",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Magnetos",
+          "action": "BOTH",
+          "state": false
+        },
+        {
+          "task": "Engine",
+          "action": "STARTED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "RUN-UP",
+      "items": [
+        {
+          "task": "Magnetos",
+          "action": "CHECKED (L/R/BOTH)",
+          "state": false
+        },
+        {
+          "task": "Mixture",
+          "action": "SET FOR CONDITIONS",
+          "state": false
+        },
+        {
+          "task": "Flight Instruments",
+          "action": "SET & CHECKED",
+          "state": false
+        },
+        {
+          "task": "Radios / Nav",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "RELEASED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "SET (10 DEG)",
+          "state": false
+        },
+        {
+          "task": "Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        },
+        {
+          "task": "Doors",
+          "action": "CLOSED & LATCHED",
+          "state": false
+        },
+        {
+          "task": "Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "CLIMB",
+      "items": [
+        {
+          "task": "Mixture",
+          "action": "RICH / LEAN AS REQ",
+          "state": false
+        },
+        {
+          "task": "Engine Instruments",
+          "action": "IN GREEN",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Mixture",
+          "action": "RICH",
+          "state": false
+        },
+        {
+          "task": "Landing Data",
+          "action": "VREF, AIRFIELD SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "AS REQUIRED",
+          "state": false
+        },
+        {
+          "task": "Landing Gear",
+          "action": "FIXED (VISUAL CHECK)",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Mixture",
+          "action": "IDLE CUT-OFF",
+          "state": false
+        },
+        {
+          "task": "Magnetos",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Master Switch",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Fuel Selector",
+          "action": "OFF",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

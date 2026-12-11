@@ -1,0 +1,226 @@
+{
+  "aircraftCode": "A20N",
+  "aircraftFullName": "Airbus A320neo",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "Exterior Walkaround",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Oxygen",
+          "action": "TESTED",
+          "state": false
+        },
+        {
+          "task": "ADIRS",
+          "action": "NAV",
+          "state": false
+        },
+        {
+          "task": "PFD / ND",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Documents (EFB)",
+          "action": "ON BOARD",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Beacon",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Passenger Signs",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "FCU",
+          "action": "HDG, ALT, SPEED SET",
+          "state": false
+        },
+        {
+          "task": "MCDU Takeoff Data",
+          "action": "V1, VR, V2 SET",
+          "state": false
+        },
+        {
+          "task": "ECAM Status",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Taxi & Takeoff Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        {
+          "task": "APU Bleed",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Anti-Ice",
+          "action": "AS REQ",
+          "state": false
+        },
+        {
+          "task": "TCAS",
+          "action": "AUTO",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "MAX or MED",
+          "state": false
+        },
+        {
+          "task": "Flight Controls",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Ground Equipment",
+          "action": "CLEARED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "SET, CONFIG INDICATION",
+          "state": false
+        },
+        {
+          "task": "Spoilers",
+          "action": "ARMED",
+          "state": false
+        },
+        {
+          "task": "Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "AFTER TAKEOFF",
+      "items": [
+        {
+          "task": "Landing Gear",
+          "action": "UP",
+          "state": false
+        },
+        {
+          "task": "Autopilot",
+          "action": "ENGAGED AS REQ",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Pressurization",
+          "action": "LANDING ALT SET",
+          "state": false
+        },
+        {
+          "task": "Landing Data",
+          "action": "VAPP, MINIMA SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Landing Gear",
+          "action": "DOWN, 3 GREEN",
+          "state": false
+        },
+        {
+          "task": "Spoilers",
+          "action": "ARMED",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "FULL",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "UP / RETRACTED",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Engines",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "APU",
+          "action": "START THEN OFF",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

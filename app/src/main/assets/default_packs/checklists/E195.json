@@ -1,0 +1,141 @@
+{
+  "aircraftCode": "E195",
+  "aircraftFullName": "Embraer E-Jet 195",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "Exterior Walkaround",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Hydraulic Pumps",
+          "action": "AUTO",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Documents",
+          "action": "ON BOARD",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Beacon",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Takeoff Data",
+          "action": "SET (V1, VR, V2)",
+          "state": false
+        },
+        {
+          "task": "Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        {
+          "task": "Flight Controls",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Anti-Ice",
+          "action": "AS REQ",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Landing Data",
+          "action": "VREF, MINIMA SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Landing Gear",
+          "action": "DOWN, 3 GREEN",
+          "state": false
+        },
+        {
+          "task": "Spoilers",
+          "action": "ARMED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Engines",
+          "action": "OFF",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

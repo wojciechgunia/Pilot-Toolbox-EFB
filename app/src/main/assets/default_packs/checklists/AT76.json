@@ -1,0 +1,161 @@
+{
+  "aircraftCode": "AT76",
+  "aircraftFullName": "ATR 72-600",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "Exterior Walkaround",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Fuel Quantity",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Documents",
+          "action": "ON BOARD",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Beacon",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Avionics",
+          "action": "ON & SET",
+          "state": false
+        },
+        {
+          "task": "Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "ENGINE START",
+      "items": [
+        {
+          "task": "Condition Levers",
+          "action": "AUTO",
+          "state": false
+        },
+        {
+          "task": "Engines",
+          "action": "STARTED, PARAMETERS NORMAL",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        {
+          "task": "Flight Controls",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Anti-Ice",
+          "action": "AS REQ",
+          "state": false
+        },
+        {
+          "task": "Brakes",
+          "action": "CHECKED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "SET (15 DEG)",
+          "state": false
+        },
+        {
+          "task": "Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        },
+        {
+          "task": "Autofeather",
+          "action": "ARMED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Landing Data",
+          "action": "VREF, MINIMA SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Landing Gear",
+          "action": "DOWN, 3 GREEN",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "FULL",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Condition Levers",
+          "action": "FUEL SO",
+          "state": false
+        },
+        {
+          "task": "Avionics",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    }
+  ]
+}

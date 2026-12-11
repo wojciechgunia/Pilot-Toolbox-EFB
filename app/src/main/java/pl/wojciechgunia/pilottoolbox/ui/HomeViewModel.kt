@@ -11,6 +11,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
+import pl.wojciechgunia.pilottoolbox.data.ChecklistPhase
+import pl.wojciechgunia.pilottoolbox.data.ContentPackManager
 import pl.wojciechgunia.pilottoolbox.data.WeatherRepository
 
 enum class AirportTabMode { DEP, DES, OTHER }
@@ -59,6 +61,13 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _closeChartTrigger = MutableStateFlow(0)
     val closeChartTrigger: StateFlow<Int> = _closeChartTrigger.asStateFlow()
 
+    val contentPackManager: ContentPackManager by lazy {
+        ContentPackManager(
+            context = getApplication<Application>().applicationContext,
+            db = db
+        )
+    }
+
     // --- STRUMIENIE Z BAZY DANYCH ---
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -81,7 +90,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     // Automatyczne parsowanie JSONa do obiektów dla UI
     val parsedChecklist = activeChecklistEntity.map { entity ->
-        if (entity == null) null else Gson().fromJson(entity.checklistJson, ChecklistData::class.java)
+        val json = entity?.checklistJson?.trim().orEmpty()
+        if (json.isEmpty()) return@map null
+        try {
+            if (json.startsWith("[")) {
+                val phasesType = object : com.google.gson.reflect.TypeToken<List<ChecklistPhase>>() {}.type
+                val phases: List<ChecklistPhase> = gson.fromJson(json, phasesType)
+                ChecklistData(phases = phases)
+            } else {
+                gson.fromJson(json, ChecklistData::class.java)
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("HomeViewModel", "Invalid checklistJson for ${entity?.aircraftCode}: $json", e)
+            null
+        }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
 
@@ -127,15 +149,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val effectiveTargetIcao: StateFlow<String> = combine(
         _selectedAirportTabMode,
         _activeRoute,
-        _otherIcao,
-        _selectedIcao
-    ) { mode, route, other, fallback ->
+        _otherIcao
+    ) { mode, route, other ->
         when (mode) {
-            AirportTabMode.DEP -> route?.depIcao.orEmpty()
-            AirportTabMode.DES -> route?.desIcao.orEmpty()
-            AirportTabMode.OTHER -> other.ifEmpty { fallback }
+            AirportTabMode.DEP -> route?.depIcao.orEmpty().trim().uppercase()
+            AirportTabMode.DES -> route?.desIcao.orEmpty().trim().uppercase()
+            AirportTabMode.OTHER -> other.trim().uppercase()
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "EPPO")
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 
     val currentAirportWeather: StateFlow<CachedAirportWeather?> = combine(
         effectiveTargetIcao,
@@ -345,6 +366,30 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             checklistDao.insertAll(listOf(updatedEntity))
         }
     }
+
+    fun resetAllChecklists() {
+        viewModelScope.launch {
+            val currentEntities = checklistDao.getAllChecklistsOnce()
+            val resetEntities = currentEntities.map { entity ->
+                val rawJson = entity.checklistJson.trim()
+                if (rawJson.isEmpty()) return@map entity
+                try {
+                    val data = gson.fromJson(rawJson, ChecklistData::class.java)
+                    val clearedData = data.copy(
+                        phases = data.phases.map { phase ->
+                            phase.copy(items = phase.items.map { item -> item.copy(state = false) })
+                        }
+                    )
+                    entity.copy(checklistJson = gson.toJson(clearedData))
+                } catch (_: Exception) {
+                    entity
+                }
+            }
+            if (resetEntities.isNotEmpty()) {
+                checklistDao.insertAll(resetEntities)
+            }
+        }
+    }
     // --- AKCJE TRASY I CHECKLISTY ---
 
     fun startNewRoute(dep: String, des: String) {
@@ -353,6 +398,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val newRoute = RouteInfo(depClean, desClean, _activeRoute.value?.selectedAircraft)
         _activeRoute.value = newRoute
         saveLastRoute(newRoute)
+        resetAllChecklists()
         _selectedAirportTabMode.value = if (depClean.length == 4) AirportTabMode.DEP else AirportTabMode.OTHER
         if (depClean.length == 4) _selectedIcao.value = depClean
         _showRouteDialog.value = false

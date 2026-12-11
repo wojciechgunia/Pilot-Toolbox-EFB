@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import pl.wojciechgunia.pilottoolbox.LocalIsDarkTheme
 import pl.wojciechgunia.pilottoolbox.data.AirportEntity
 import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
 import pl.wojciechgunia.pilottoolbox.data.MetarResponseItem
@@ -181,7 +182,7 @@ private fun calcCardBg(isDark: Boolean): Color =
 
 @Composable
 fun CalculatorsScreen(viewModel: HomeViewModel) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = LocalIsDarkTheme.current
     val panelBg = calcPanelBg(isDark)
     val cardBg = calcCardBg(isDark)
     val configuration = LocalConfiguration.current
@@ -717,7 +718,7 @@ private fun TakeoffCalculatorSection(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = cardBg)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -726,7 +727,8 @@ private fun TakeoffCalculatorSection(
             Text(
                 text = "TAKEOFF PERFORMANCE",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = "${spec.code} — ${spec.subtitle}",
@@ -1123,7 +1125,7 @@ private fun TodCalculatorSection(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = cardBg)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -1132,7 +1134,8 @@ private fun TodCalculatorSection(
             Text(
                 text = "TOP OF DESCENT (TOD)",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = "${spec.code} — ${spec.subtitle}",
@@ -1353,7 +1356,7 @@ private fun LandingCalculatorSection(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = cardBg)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -1362,7 +1365,8 @@ private fun LandingCalculatorSection(
             Text(
                 text = "LANDING PERFORMANCE",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = "${spec.code} — ${spec.subtitle}",

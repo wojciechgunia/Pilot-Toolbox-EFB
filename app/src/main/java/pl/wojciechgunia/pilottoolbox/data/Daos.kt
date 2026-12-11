@@ -28,6 +28,12 @@ interface AirportDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(airports: List<AirportEntity>)
+
+    @Query("DELETE FROM airports")
+    suspend fun deleteAll()
+
+    @Query("SELECT * FROM airports")
+    suspend fun getAllAirportsOnce(): List<AirportEntity>
 }
 
 @Dao
@@ -40,6 +46,9 @@ interface ChartDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(charts: List<ChartEntity>)
+
+    @Query("DELETE FROM charts")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -55,4 +64,10 @@ interface ChecklistDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(checklists: List<ChecklistEntity>)
+
+    @Query("DELETE FROM checklists")
+    suspend fun deleteAll()
+
+    @Query("SELECT * FROM checklists")
+    suspend fun getAllChecklistsOnce(): List<ChecklistEntity>
 }

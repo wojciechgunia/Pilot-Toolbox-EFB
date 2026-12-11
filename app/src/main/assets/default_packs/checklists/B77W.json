@@ -1,0 +1,196 @@
+{
+  "aircraftCode": "B77W",
+  "aircraftFullName": "Boeing 777-300ER",
+  "phases": [
+    {
+      "name": "PRE-FLIGHT",
+      "items": [
+        {
+          "task": "EFB",
+          "action": "ON BOARD & UPDATED",
+          "state": false
+        },
+        {
+          "task": "Oxygen",
+          "action": "TESTED",
+          "state": false
+        },
+        {
+          "task": "Flight Instruments",
+          "action": "HDG & ALTIMETER SET",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "EICAS Messages",
+          "action": "REVIEWED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE START",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Passenger Signs",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "CDU Preflight",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Takeoff Speeds",
+          "action": "V1, VR, V2 SET",
+          "state": false
+        },
+        {
+          "task": "Taxi & Takeoff Briefing",
+          "action": "COMPLETED",
+          "state": false
+        },
+        {
+          "task": "Anti-Collision Light",
+          "action": "ON",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        {
+          "task": "Generators",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Pitot Heat",
+          "action": "ON",
+          "state": false
+        },
+        {
+          "task": "Anti-Ice",
+          "action": "AS REQ",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "RTO",
+          "state": false
+        },
+        {
+          "task": "Flight Controls",
+          "action": "CHECKED",
+          "state": false
+        },
+        {
+          "task": "Ground Equipment",
+          "action": "CLEARED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "BEFORE TAKEOFF",
+      "items": [
+        {
+          "task": "Flaps",
+          "action": "SET, SLAT/FLAP SYNC",
+          "state": false
+        },
+        {
+          "task": "Stabilizer Trim",
+          "action": "SET FOR TAKEOFF",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        {
+          "task": "Pressurization",
+          "action": "LANDING ALT SET",
+          "state": false
+        },
+        {
+          "task": "Autobrake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Landing Data",
+          "action": "VREF, MINIMA SET",
+          "state": false
+        },
+        {
+          "task": "Approach Briefing",
+          "action": "COMPLETED",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        {
+          "task": "Speedbrake",
+          "action": "ARMED",
+          "state": false
+        },
+        {
+          "task": "Landing Gear",
+          "action": "DOWN, 3 GREEN",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "SET",
+          "state": false
+        }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        {
+          "task": "Fuel Pumps",
+          "action": "OFF",
+          "state": false
+        },
+        {
+          "task": "Flaps",
+          "action": "UP",
+          "state": false
+        },
+        {
+          "task": "Parking Brake",
+          "action": "SET",
+          "state": false
+        },
+        {
+          "task": "Engines",
+          "action": "CUTOFF",
+          "state": false
+        },
+        {
+          "task": "EICAS Messages",
+          "action": "REVIEWED",
+          "state": false
+        }
+      ]
+    }
+  ]
+}
