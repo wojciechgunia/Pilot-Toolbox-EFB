@@ -3,81 +3,236 @@
   "aircraftFullName": "Airbus A320neo",
   "phases": [
     {
-      "name": "COCKPIT PRE-FLIGHT & START-UP PREPARATION",
+      "name": "COCKPIT PRE-FLIGHT",
       "items": [
-        { "task": "Battery Master 1+2 (>25.5V) / EXT Power", "action": "ON", "state": false },
-        { "task": "Instruments & Displays Brightness / Annunciator Lights", "action": "SET / TEST", "state": false },
-        { "task": "Navigation Lights / Strobe Lights", "action": "ON / AUTO", "state": false },
-        { "task": "APU, ENG, Cargo Fire, Calls Test / ECAM", "action": "TEST / CHECK ALL", "state": false },
-        { "task": "ADIRS / Seatbelts / No Smoking / Emergency Exit Signs", "action": "NAV / ON / ARM", "state": false },
-        { "task": "MCDU Setup (F-PLN, INIT 1/2, RAD/NAV, PERF) & FCU / EFIS Setup", "action": "SET & CHECK", "state": false },
-        { "task": "Parking Brake / Wipers / Spoilers / Engine Master / Mode Selector / Thrust Levers", "action": "SET / OFF / RETRACTED / NORM / IDLE", "state": false },
-        { "task": "Flaps / Anti-Skid / Landing Gear / APU Bleed / EXT Power", "action": "RETRACTED / ON / CHECK DOWN / ON / OFF", "state": false },
-        { "task": "Crew Oxygen Supply / Fuel Pumps / Packs Flow", "action": "ON / SET", "state": false }
+        { "task": "Parking Brake", "action": "SET", "state": false },
+        { "task": "Wipers", "action": "OFF", "state": false },
+        { "task": "Spoilers", "action": "RETRACTED", "state": false },
+        { "task": "Engine Master", "action": "OFF", "state": false },
+        { "task": "Engine Mode Sleclector", "action": "NORM", "state": false },
+        { "task": "Thrust Lervers", "action": "IDLE", "state": false },
+        { "task": "Flaps", "action": "RETRACTED", "state": false },
+        { "task": "Anti-Skid", "action": "ON", "state": false },
+        { "task": "Landing Gear", "action": "CHECK DOWN", "state": false }
+      ]
+    },
+    {
+      "name": "COCKPIT PREPARATION",
+      "items": [
+        { "task": "Battery Master 1+2 >25.5V", "action": "ON", "state": false },
+        { "task": "EXT Power", "action": "ON", "state": false },
+        { "task": "Instruments & Displays Brightness", "action": "SET", "state": false },
+        { "task": "Annunciator Lights", "action": "TEST", "state": false },
+        { "task": "Navigation Lights", "action": "ON", "state": false },
+        { "task": "Strobe Lights", "action": "AUTO", "state": false },
+        { "task": "APU, ENG, Cargo Fire, Calls", "action": "TEST", "state": false },
+        { "task": "ECAM", "action": "CHECK/ALL", "state": false },
+        { "task": "ADIRS", "action": "SET TO NAV", "state": false },
+        { "task": "Seatbelts Signs", "action": "ON", "state": false },
+        { "task": "No Smoking Signs", "action": "ON", "state": false },
+        { "task": "Emergency Exit Signs", "action": "ARM", "state": false },
+        { "comment": "REQUEST ATC IFR CLEARANCE", "align": "center" },
+        { "task": "Transpondeur", "action": "SET", "state": false },
+        { "comment": "MCDU Setup", "align": "left" },
+        { "comment": "- INIT (Page. 1)", "align": "left" },
+        { "comment": "- F-PLN", "align": "left" },
+        { "comment": "- RAD/NAV", "align": "left" },
+        { "comment": "- INIT (Page. 2)", "align": "left" },
+        { "comment": "- PERF", "align": "left" },
+        { "task": "Cockpit Door", "action": "LOCK", "state": false },
+        { "task": "APU Master", "action": "ON", "state": false },
+        { "task": "APU Starter", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "FCU / EFIS SETUP",
+      "items": [
+        { "task": "Barometric Reference", "action": "SET", "state": false },
+        { "task": "FCU", "action": "SET", "state": false },
+        { "task": "IRS Alignment", "action": "CHECK", "state": false },
+        { "task": "EFIS", "action": "NAV/10NM", "state": false },
+        { "task": "Flight Director", "action": "BOTH ON", "state": false },
+        { "task": "CSTR", "action": "ON", "state": false },
+        { "task": "Aircraft doors", "action": "LOCK", "state": false }
+      ]
+    },
+    {
+      "name": "START-UP PREPARATION",
+      "items": [
+        { "task": "APU Bleed", "action": "ON", "state": false },
+        { "task": "EXT Power", "action": "OFF", "state": false },
+        { "comment": "DISCONNECT GROUND SERVICES", "align": "center" },
+        { "task": "Crew Oxygen Supply", "action": "ON", "state": false },
+        { "task": "Fuel Pumps", "action": "ON", "state": false },
+        { "task": "Packs Flow", "action": "SET", "state": false }
       ]
     },
     {
       "name": "START-UP",
       "items": [
-        { "task": "Beacon Lights / Parking Brake", "action": "ON / RELEASED", "state": false },
-        { "task": "Engine Mode Selector / Engine Master 2 & 1", "action": "IGN/START -> ON -> NORMAL", "state": false },
-        { "task": "APU Bleed / APU Master", "action": "OFF", "state": false }
+        { "task": "Beacon Lights", "action": "ON", "state": false },
+        { "task": "Parking Brake", "action": "REALESED", "state": false },
+        { "comment": "START PUSHBACK", "align": "center" },
+        { "task": "Engine Mode Selector", "action": "IGN/START", "state": false },
+        { "task": "Engine Master 2", "action": "ON", "state": false },
+        { "comment": "Engine 2 stabilized", "align": "center" },
+        { "task": "Engine Master 1", "action": "ON", "state": false },
+        { "comment": "Engine 1 stabilized", "align": "center" },
+        { "task": "Engine Mode Selector", "action": "NORMAL", "state": false },
+        { "task": "APU Bleed", "action": "OFF", "state": false },
+        { "task": "APU Master", "action": "OFF", "state": false }
       ]
     },
     {
       "name": "BEFORE TAXI",
       "items": [
-        { "task": "Aircraft doors / Probe/Windows Heat / Spoilers / Flaps", "action": "LOCK / AUTO / ARM / T/O CONFIG", "state": false },
-        { "task": "Flight Control / Pitch Trim / Rudder Trim / Anti-Ice / Auto Brake", "action": "CHECK / SET / AS REQ / MAX", "state": false },
-        { "task": "Nose Lights / RWY Turnoff Lights / Chrono (ET) / T/O Config & Memo", "action": "TAXI / AS REQ / ON / CHEK GREEN", "state": false }
+        { "task": "Probe/Windows Heat", "action": "AUTO", "state": false },
+        { "task": "Spoilers", "action": "ARM", "state": false },
+        { "task": "Flaps", "action": "T/O CONFIG", "state": false },
+        { "task": "Flight Control", "action": "CHECK", "state": false },
+        { "task": "Pitch Trim", "action": "SET", "state": false },
+        { "task": "Rudder Trim", "action": "SET", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "Auto Brake", "action": "MAX", "state": false },
+        { "task": "Nose Lights", "action": "TAXI", "state": false },
+        { "task": "RWY Turnoff Lights", "action": "AS REQ", "state": false },
+        { "comment": "REQUEST TAXI CLEARANCE", "align": "center" },
+        { "task": "Parking Brake", "action": "RELEASED", "state": false },
+        { "task": "Chrono (ET)", "action": "ON", "state": false },
+        { "task": "T/O Config", "action": "DEPRESS", "state": false },
+        { "task": "T/O Memo", "action": "CHEK GREEN", "state": false },
+        { "task": "During taxi", "action": "Briefing T/O", "state": false },
+        { "task": "If rain", "action": "IGN/START", "state": false },
+        { "task": "Cabin", "action": "CALL", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKE-OFF",
       "items": [
-        { "task": "Seatbelt Signs / Anti Ice / FCU Altitude", "action": "SET & PUSH", "state": false },
-        { "task": "Weather radar / Pred. Windshear / Terrain radar", "action": "ON / AUTO / AS REQ", "state": false },
-        { "task": "Nose Lights / Landing Lights / TCAS / Transpondeur / Brake temp / Packs / Chrono", "action": "T/O / ON / TA/RA/ALL / CHECK / AS REQ / ON", "state": false }
+        { "comment": "REQUEST TAKE-OFF CLERANCE", "align": "center" },
+        { "task": "Weather radar", "action": "ON", "state": false },
+        { "task": "Pred. Windshear", "action": "AUTO", "state": false },
+        { "task": "Terrain radar", "action": "AS REQ", "state": false },
+        { "task": "Nose Lights", "action": "T/O", "state": false },
+        { "task": "Landing Lights", "action": "ON", "state": false },
+        { "task": "TCAS", "action": "TA/RA / ALL", "state": false },
+        { "task": "Transpondeur", "action": "ON", "state": false },
+        { "task": "Brake temp", "action": "CHECK", "state": false },
+        { "task": "Packs", "action": "AS REQ", "state": false },
+        { "task": "Chrono (CHR)", "action": "ON", "state": false }
       ]
     },
     {
-      "name": "AFTER TAKE-OFF & CLIMB",
+      "name": "AFTER TAKE-OFF",
       "items": [
-        { "task": "Landing Gear / Flaps / Spoilers / Thrust / Autopilot", "action": "UP / RETRACT / DISARM / CLIMB / AP1", "state": false },
-        { "task": "Nose Lights / RWY Turnoff Lights / Packs", "action": "OFF / ON", "state": false },
+        { "task": "Landing Gear", "action": "UP/LIGHT OFF", "state": false },
+        { "task": "Flaps", "action": "RETRACT", "state": false },
+        { "task": "Spoilers", "action": "DISARM", "state": false },
+        { "task": "Thrust", "action": "CLIMB", "state": false },
+        { "task": "Autopilot", "action": "AP1", "state": false },
+        { "task": "Nose Lights", "action": "OFF", "state": false },
+        { "task": "RWY Turnoff Lights", "action": "OFF", "state": false },
+        { "task": "Packs", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "CLIMB",
+      "items": [
         { "task": "Barometric Reference", "action": "SET", "state": false },
-        { "task": "Above 10,000ft LDG LIGHT / Anti Ice / Seatbelts Signs", "action": "OFF / AS REQ", "state": false }
+        { "task": "Above 10,000ft", "action": "LDG LIGHT OFF", "state": false },
+        { "task": "Anti Ice", "action": "AS REQ", "state": false },
+        { "task": "Seatblets Signs", "action": "OFF", "state": false }
       ]
     },
     {
-      "name": "CRUISE & DESCENT",
+      "name": "CRUISE",
       "items": [
-        { "task": "ECAM / Weather / F/O ND Display", "action": "CHECK / SELECTED / APRT", "state": false },
-        { "task": "MCDU PERF PAGE (QNH, Temp, Winds, Trans Alt, Minimums, Landing Config)", "action": "SET", "state": false },
-        { "task": "Lower 10,000ft Constraints / RAD/NAV / Go Around Altitude / Barometric Reference", "action": "DISPLAY / CHECK / SET", "state": false }
+        { "comment": "CHECK ECAM (every 30min)", "align": "center" },
+        { "comment": "CHECK WEATHER", "align": "center" },
+        { "task": "Approach", "action": "SELECTED", "state": false },
+        { "task": "F/O ND Display", "action": "APRT", "state": false }
       ]
     },
     {
-      "name": "APPROACH & BEFORE LANDING",
+      "name": "DESCENT",
       "items": [
+        { "task": "FCU Altitude", "action": "SET & PUSH", "state": false },
+        { "task": "Seatbelt Signs", "action": "AS REQ", "state": false },
+        { "task": "ANTI ICE", "action": "AS REQ", "state": false },
+        { "comment": "MCDU PERF PAGE", "align": "left" },
+        { "comment": "- QNH", "align": "left" },
+        { "comment": "- TEMPERATURE", "align": "left" },
+        { "comment": "- WINDS", "align": "left" },
+        { "comment": "- TRANSITION ALT", "align": "left" },
+        { "comment": "- MINIMUMS", "align": "left" },
+        { "comment": "- LANDING CONFIG", "align": "left" },
+        { "task": "Barometric Reference", "action": "SET", "state": false },
+        { "task": "Lower 10,000ft", "action": "LNDG light ON", "state": false },
+        { "task": "Briefing Landing", "action": "CHECK", "state": false }
+      ]
+    },
+    {
+      "name": "APPROACH",
+      "items": [
+        { "task": "Constraints", "action": "DISPLAY", "state": false },
+        { "task": "RAD/NAV", "action": "CHECK", "state": false },
         { "task": "LOC/GS", "action": "CAPTURED", "state": false },
-        { "task": "On final 6Nm Landing Gear / Auto Brake / Nose Lights / RWY turnoff / Spoilers", "action": "DOWN / AS REQ / T/O / ARM", "state": false }
+        { "task": "Go Around Altitude", "action": "SET", "state": false },
+        { "comment": "On final 6Nm", "align": "left" },
+        { "task": "Landing Gear", "action": "DOWN", "state": false },
+        { "task": "Auto Brake", "action": "AS REQ", "state": false },
+        { "task": "Nose Lights", "action": "T/O", "state": false },
+        { "task": "RWY turnoff Lights", "action": "AS REQ", "state": false },
+        { "task": "Spoilers", "action": "Arm", "state": false }
       ]
     },
     {
       "name": "AFTER LANDING",
       "items": [
-        { "task": "Chrono (CHR) / Weather Radar / Flaps / Spoilers / TCAS / Transpondeur / Pred. Windshear", "action": "STOP / OFF / RETRACT", "state": false },
-        { "task": "Nose Lights / Landing Lights / APU Master & Starter", "action": "TAXI / OFF / ON", "state": false },
-        { "task": "Anti-Ice / Brake temp / Brake fan", "action": "AS REQ / CHECK", "state": false }
+        { "task": "Chrono (CHR)", "action": "STOP", "state": false },
+        { "task": "Weather Radar", "action": "OFF", "state": false },
+        { "task": "Flaps", "action": "RETRACT", "state": false },
+        { "task": "Spoilers", "action": "RETRACT", "state": false },
+        { "task": "TCAS", "action": "OFF", "state": false },
+        { "task": "Transpondeur", "action": "OFF", "state": false },
+        { "task": "Predective Windshear", "action": "OFF", "state": false },
+        { "task": "Nose Lights", "action": "TAXI", "state": false },
+        { "task": "Landing Lights", "action": "OFF", "state": false },
+        { "task": "APU Master", "action": "ON", "state": false },
+        { "task": "APU Starter", "action": "ON", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "Brake temp", "action": "CHECK", "state": false },
+        { "task": "Brake fan", "action": "AS REQ", "state": false }
       ]
     },
     {
-      "name": "SHUTDOWN & SECURING THE AIRCRAFT",
+      "name": "SHUTDOWN",
       "items": [
-        { "task": "Parking brake / Anti-Ice / APU Bleed / EXT Power / Engine Master 1+2 / Chrono (ET)", "action": "ON / OFF / AS REQ / OFF / STOP", "state": false },
-        { "task": "Exterior Lights / Navigation Lights / Seatbelt Signs / Fuel Pumps / Ground Equipment", "action": "OFF / ON / OFF / CONNECTED", "state": false },
-        { "task": "ADIRS / Crew Oxygen / EXT Lights / APU Bleed & Master / Emer & No Smoking Signs / Battery 1+2", "action": "OFF", "state": false }
+        { "task": "Parking brake", "action": "ON", "state": false },
+        { "task": "Anti-Ice", "action": "OFF", "state": false },
+        { "task": "APU Bleed", "action": "AS REQ", "state": false },
+        { "task": "EXT Power", "action": "IF AVAIL", "state": false },
+        { "task": "Engine Master 1+2", "action": "OFF", "state": false },
+        { "task": "Chrono (ET)", "action": "STOP", "state": false },
+        { "task": "Exterior Lights", "action": "OFF", "state": false },
+        { "task": "Navigation Lights", "action": "ON", "state": false },
+        { "task": "Seatblet Signs", "action": "OFF", "state": false },
+        { "task": "Fuel Pumps", "action": "OFF", "state": false },
+        { "task": "Ground Equipment", "action": "CONNECTED", "state": false }
+      ]
+    },
+    {
+      "name": "SECURING THE AIRCRAFT",
+      "items": [
+        { "task": "ADIRS", "action": "OFF", "state": false },
+        { "task": "Crew Oxygen", "action": "OFF", "state": false },
+        { "task": "EXT Lights", "action": "OFF", "state": false },
+        { "task": "APU Bleed", "action": "OFF", "state": false },
+        { "task": "APU Master", "action": "OFF", "state": false },
+        { "task": "EXT Power", "action": "AS REQ", "state": false },
+        { "task": "Emergency Exit Signs", "action": "OFF", "state": false },
+        { "task": "No Smoking Signs", "action": "OFF", "state": false },
+        { "task": "Battery 1+2", "action": "OFF", "state": false }
       ]
     }
   ]

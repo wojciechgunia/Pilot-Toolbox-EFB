@@ -6,26 +6,29 @@
       "name": "PREFLIGHT",
       "items": [
         { "task": "Oxygen", "action": "Tested, 100%", "state": false },
-        { "task": "Flight instruments", "action": "HDG / Altimeter", "state": false },
+        { "task": "Flight instruments", "action": "HDG___, Altimeter___", "state": false },
         { "task": "Parking brake", "action": "Set", "state": false },
         { "task": "Fuel control switches", "action": "CUTOFF", "state": false },
-        { "task": "Fuel", "action": "Required / Onboard", "state": false },
-        { "task": "Doors mode", "action": "DISARMED", "state": false },
-        { "task": "Flight deck door", "action": "Closed and locked", "state": false },
-        { "task": "Passenger signs", "action": "ON", "state": false },
-        { "task": "Supernumerary signs", "action": "ON", "state": false },
-        { "task": "MCP", "action": "V2, HDG/TRK, ALTITUDE", "state": false },
-        { "task": "Takeoff speeds", "action": "V1, VR, V2", "state": false },
-        { "task": "CDU preflight", "action": "Completed", "state": false },
-        { "task": "Trim", "action": "Units, 0, 0", "state": false },
-        { "task": "Taxi and takeoff briefing", "action": "Completed", "state": false }
+        { "task": "Fuel", "action": "__._Required __._Onboard", "state": false }
       ]
     },
     {
       "name": "BEFORE START",
       "items": [
-        { "task": "Beacon", "action": "ON", "state": false },
-        { "task": "Anti-ice", "action": "ON", "state": false },
+        { "task": "Flight deck door", "action": "Closed and locked", "state": false },
+        { "task": "Passenger signs", "action": "ON", "state": false },
+        { "task": "MCP", "action": "V2___, HDG/TRK___, ALTITUDE___", "state": false },
+        { "task": "Takeoff speeds", "action": "V1___,VR___, V2___", "state": false },
+        { "task": "CDU preflight", "action": "Completed", "state": false },
+        { "task": "Trim", "action": "___ Units, 0, 0", "state": false },
+        { "task": "Taxi and takeoff briefing", "action": "Completed", "state": false },
+        { "task": "Beacon", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI",
+      "items": [
+        { "task": "Anti-ice", "action": "___", "state": false },
         { "task": "Recall", "action": "Checked", "state": false },
         { "task": "Autobrake", "action": "RTO", "state": false },
         { "task": "Flight controls", "action": "Checked", "state": false },
@@ -34,19 +37,9 @@
       ]
     },
     {
-      "name": "BEFORE TAXI",
-      "items": [
-        { "task": "Speedbrake", "action": "DOWN", "state": false },
-        { "task": "APU selector", "action": "START, then ON", "state": false },
-        { "task": "Landing lights", "action": "OFF", "state": false },
-        { "task": "Strobe lights", "action": "OFF", "state": false },
-        { "task": "Weather radar", "action": "OFF", "state": false }
-      ]
-    },
-    {
       "name": "BEFORE TAKEOFF",
       "items": [
-        { "task": "Flaps", "action": "UP", "state": false },
+        { "task": "Flaps", "action": "___", "state": false },
         { "task": "Cabin Ready", "action": "Received", "state": false }
       ]
     },
@@ -62,17 +55,16 @@
       "items": [
         { "task": "Recall", "action": "Checked", "state": false },
         { "task": "Notes", "action": "Checked", "state": false },
-        { "task": "Autobrake", "action": "SET", "state": false },
-        { "task": "Landing data", "action": "VREF / Minimums", "state": false },
+        { "task": "Autobrake", "action": "___", "state": false },
+        { "task": "Landing data", "action": "VREF___, Minimums___", "state": false },
         { "task": "Approach briefing", "action": "Completed", "state": false }
       ]
     },
     {
       "name": "APPROACH",
       "items": [
-        { "task": "Altimeters", "action": "SET", "state": false },
-        { "task": "Passenger signs", "action": "ON", "state": false },
-        { "task": "Supernumerary signs", "action": "ON", "state": false }
+        { "task": "Altimeters", "action": "___", "state": false },
+        { "task": "Passenger signs", "action": "ON", "state": false }
       ]
     },
     {
@@ -80,12 +72,17 @@
       "items": [
         { "task": "Speedbrake", "action": "ARMED", "state": false },
         { "task": "Landing gear", "action": "DOWN", "state": false },
-        { "task": "Flaps", "action": "SET", "state": false }
+        { "task": "Flaps", "action": "___", "state": false }
       ]
     },
     {
       "name": "AFTER LANDING",
       "items": [
+        { "task": "Speedbrake", "action": "DOWN", "state": false },
+        { "task": "APU selector", "action": "START, then ON", "state": false },
+        { "task": "Landing lights", "action": "OFF", "state": false },
+        { "task": "Strobe lights", "action": "OFF", "state": false },
+        { "task": "Weather radar", "action": "OFF", "state": false },
         { "task": "Flaps", "action": "UP", "state": false }
       ]
     },
@@ -94,7 +91,7 @@
       "items": [
         { "task": "Hydraulic panel", "action": "Set", "state": false },
         { "task": "Fuel pumps", "action": "OFF", "state": false },
-        { "task": "Parking brake", "action": "SET", "state": false },
+        { "task": "Parking brake", "action": "___", "state": false },
         { "task": "Fuel control switches", "action": "CUTOFF", "state": false }
       ]
     },
@@ -103,8 +100,7 @@
       "items": [
         { "task": "ADIRU", "action": "OFF", "state": false },
         { "task": "Emergency lights", "action": "OFF", "state": false },
-        { "task": "Packs", "action": "OFF", "state": false },
-        { "task": "Battery switch", "action": "OFF", "state": false }
+        { "task": "Packs", "action": "___", "state": false }
       ]
     }
   ]

@@ -5,10 +5,10 @@
     {
       "name": "PRE FLIGHT FLOWS",
       "items": [
-        { "task": "Download charts & NOTAMS", "action": "CHECK", "state": false },
-        { "task": "Check weather & forecasts", "action": "CHECK", "state": false },
-        { "task": "Load PAX, CARGO & FUEL", "action": "SET", "state": false },
-        { "task": "File Flight-plan", "action": "FILED", "state": false }
+        { "comment": "Download charts & NOTAMS", "align": "left" },
+        { "comment": "Check weather & forecasts", "align": "left" },
+        { "comment": "Load PAX, CARGO & FUEL", "align": "left" },
+        { "comment": "File Flight-plan", "align": "left" }
       ]
     },
     {
@@ -29,6 +29,8 @@
         { "task": "PACKS", "action": "AUTO / HIGH", "state": false },
         { "task": "IRS MODE SELECTORS", "action": "OFF > NAV", "state": false },
         { "task": "FMC", "action": "SET", "state": false },
+        { "space": "1" },
+        { "comment": "Request Flight-plan Clearance", "align": "center" },
         { "task": "TRANSPONDER", "action": "SET", "state": false },
         { "task": "IAS / MACH SPEED", "action": "SET", "state": false },
         { "task": "HDG / TAKEOFF RUNWAY", "action": "SET", "state": false },
@@ -51,6 +53,7 @@
     {
       "name": "BEFORE START CHECKLIST",
       "items": [
+        { "comment": "Request Pushback & Startup Clearance", "align": "center" },
         { "task": "AUTOTHROTTLE", "action": "ARM", "state": false },
         { "task": "L & R C FUEL PUMPS", "action": "AS REQUIRED", "state": false },
         { "task": "A & F FUEL PUMPS", "action": "ON", "state": false },
@@ -89,6 +92,8 @@
         { "task": "FLIGHT CONTROLS", "action": "FREE AND CORRECT", "state": false },
         { "task": "RECALL (737-800 only)", "action": "CHECK", "state": false },
         { "task": "LOWE DISPLAY UNIT (DU)", "action": "OFF", "state": false },
+        { "space": "1" },
+        { "comment": "Request Taxi Clearance", "align": "center" },
         { "task": "TAXI LIGHTS", "action": "ON", "state": false },
         { "task": "RWY TURN-OFF LIGHTS", "action": "AS REQUIRED", "state": false }
       ]
@@ -96,7 +101,7 @@
     {
       "name": "TAXI CHECKLIST",
       "items": [
-        { "task": "TAXI to assigned runway (SPEED Max. 20 knots)", "action": "TAXI", "state": false },
+        { "task": "TAXI to assigned runway", "action": "SPEED Max. 20 knots", "state": false },
         { "task": "BRKS/GYRO/TURN COORDINATOR", "action": "CHECK", "state": false }
       ]
     },
@@ -112,6 +117,8 @@
         { "task": "ENGINE INSTRUMENTS", "action": "CHECK", "state": false },
         { "task": "TAKE-OFF DATA", "action": "CHECK", "state": false },
         { "task": "NAV EQUIPMENT", "action": "CHECK", "state": false },
+        { "space": "1" },
+        { "comment": "Request Takeoff Clearance", "align": "center" },
         { "task": "LANDING LIGHTS", "action": "ON", "state": false },
         { "task": "STROBE LIGHT", "action": "ON", "state": false },
         { "task": "TAXI LIGHTS", "action": "OFF", "state": false },
@@ -135,12 +142,16 @@
       "name": "CLIMB-OUT CHECKLIST",
       "items": [
         { "task": "CMD A or B", "action": "ENGAGE (when suitable)", "state": false },
-        { "task": "Passing TA ALTIMETER", "action": "PUSH TO SET STD (29.92 / 1013)", "state": false },
-        { "task": "Passing TA BELOW 10'000FT", "action": "MAX. 250 KIAS", "state": false },
-        { "task": "Passing TA ATC", "action": "AS REQUIRED", "state": false },
-        { "task": "Passing 10'000 ft LANDING LIGHTS", "action": "OFF", "state": false },
-        { "task": "Passing 10'000 ft FASTEN SEAT BELTS", "action": "OFF", "state": false },
-        { "task": "Passing 10'000 ft C FUEL PUMPS", "action": "AS REQUIRED", "state": false }
+        { "space": "1" },
+        { "comment": "Passing TA (Transition-Altitude)", "align": "center" },
+        { "task": "ALTIMETER", "action": "PUSH TO SET STD (29.92 / 1013)", "state": false },
+        { "task": "BELOW 10'000FT", "action": "MAX. 250 KIAS", "state": false },
+        { "task": "ATC", "action": "AS REQUIRED", "state": false },
+        { "space": "1" },
+        { "comment": "Passing 10'000 ft", "align": "center" },
+        { "task": "LANDING LIGHTS", "action": "OFF", "state": false },
+        { "task": "FASTEN SEAT BELTS", "action": "OFF", "state": false },
+        { "task": "C FUEL PUMPS", "action": "AS REQUIRED", "state": false }
       ]
     },
     {
@@ -149,22 +160,31 @@
         { "task": "ENGINE & INSTRUMENTS", "action": "MONITOR", "state": false },
         { "task": "FUEL QUANTITY", "action": "CHECK", "state": false },
         { "task": "LIGHTS", "action": "AS REQUIRED", "state": false },
-        { "task": "Before TOD ATIS / AIRPORT INFORMATION", "action": "CHECK", "state": false },
-        { "task": "Before TOD ALTIMETER", "action": "CHECK", "state": false },
-        { "task": "Before TOD RADIOS", "action": "SET", "state": false },
-        { "task": "Before TOD RESET MCP ALTITUDE", "action": "CHECK", "state": false },
-        { "task": "Before TOD FMC APPR SPEED REF", "action": "SET", "state": false },
-        { "task": "Before TOD LOCALIZER FREQ", "action": "SET", "state": false },
-        { "task": "Before TOD ILS LOC COURSE", "action": "SET", "state": false },
-        { "task": "Descent DE-ICE", "action": "AS REQUIRED", "state": false },
-        { "task": "Descent LANDING ALT", "action": "CHECK", "state": false },
-        { "task": "Descent RECALL (737-800 only)", "action": "CHECK", "state": false },
-        { "task": "Descent RADIO ALT / BARO MIN", "action": "SET, CHECK", "state": false },
-        { "task": "Descent AUTO BRAKE", "action": "AS REQUIRED", "state": false },
-        { "task": "Passing TA ALTIMETER", "action": "RESET TO LOCAL", "state": false },
-        { "task": "Below 10'000 SPEED", "action": "250 KIAS", "state": false },
-        { "task": "Below 10'000 LANDING LIGHTS", "action": "ON", "state": false },
-        { "task": "Below 10'000 PASSENGER SIGNS", "action": "ON", "state": false }
+        { "space": "1" },
+        { "comment": "Before TOD", "align": "center" },
+        { "task": "ATIS / AIRPORT INFORMATION", "action": "CHECK", "state": false },
+        { "task": "ALTIMETER", "action": "CHECK", "state": false },
+        { "task": "RADIOS", "action": "SET", "state": false },
+        { "task": "RESET MCP ALTITUDE", "action": "CHECK", "state": false },
+        { "task": "FMC APPR SPEED REF", "action": "SET", "state": false },
+        { "task": "LOCALIZER FREQ", "action": "SET", "state": false },
+        { "task": "ILS LOC COURSE", "action": "SET", "state": false },
+        { "space": "1" },
+        { "comment": "Descent", "align": "center" },
+        { "task": "DE-ICE", "action": "AS REQUIRED", "state": false },
+        { "task": "LANDING ALT", "action": "CHECK", "state": false },
+        { "task": "RECALL (737-800 only)", "action": "CHECK", "state": false },
+        { "task": "RADIO ALT / BARO MIN", "action": "SET, CHECK", "state": false },
+        { "task": "AUTO BRAKE", "action": "AS REQUIRED", "state": false },
+        { "space": "1" },
+        { "comment": "Passing TA (Transition-Altitude)", "align": "center" },
+        { "task": "ALTIMETER", "action": "RESET TO LOCAL", "state": false },
+        { "space": "1" },
+        { "comment": "Below 10'000", "align": "center" },
+        { "task": "SPEED", "action": "250 KIAS", "state": false },
+        { "task": "LANDING LIGHTS", "action": "ON", "state": false },
+        { "task": "PASSENGER SIGNS", "action": "ON", "state": false },
+        { "comment": "Check Weather (ATIS, Flight Services)", "align": "center" }
       ]
     },
     {
@@ -190,11 +210,13 @@
         { "task": "LANDING GEAR", "action": "CHECKED DOWN", "state": false },
         { "task": "AUTOPILOT", "action": "AS REQUIRED", "state": false },
         { "task": "AUTO-THRUST", "action": "AS REQUIRED", "state": false },
-        { "task": "After Touch-Down THRUST REVERSE", "action": "ENGAGE", "state": false },
-        { "task": "After Touch-Down AUTOPILOT", "action": "OFF", "state": false },
-        { "task": "After Touch-Down AUTOTHRUST", "action": "OFF", "state": false },
-        { "task": "After Touch-Down AT 60 KTS", "action": "REV THRUST TO IDLE", "state": false },
-        { "task": "After Touch-Down AT 30 KTS", "action": "AUTO-BRAKE DISENGAGE", "state": false }
+        { "space": "1" },
+        { "comment": "After Touch-Down", "align": "center" },
+        { "task": "THRUST REVERSE", "action": "ENGAGE", "state": false },
+        { "task": "AUTOPILOT", "action": "OFF", "state": false },
+        { "task": "AUTOTHRUST", "action": "OFF", "state": false },
+        { "task": "AT 60 KTS", "action": "REV THRUST TO IDLE", "state": false },
+        { "task": "AT 30 KTS", "action": "AUTO-BRAKE DISENGAGE", "state": false }
       ]
     },
     {
@@ -212,9 +234,13 @@
         { "task": "PROBE HEAT", "action": "OFF", "state": false },
         { "task": "ENG START SWITCHES", "action": "OFF", "state": false },
         { "task": "AUTO-BRAKE", "action": "OFF", "state": false },
-        { "task": "Taxi to Assigned Gate/Parking (Speed Max 20 knots) RWY TURNOFF LIGHTS", "action": "OFF", "state": false },
-        { "task": "Taxi to Assigned Gate/Parking (Speed Max 20 knots) APU GEN", "action": "ON / CHECK VOLTS", "state": false },
-        { "task": "Turning Into The Gate TAXI LIGHTS", "action": "OFF", "state": false }
+        { "space": "1" },
+        { "comment": "Taxi to Assigned Gate/Parking (Speed Max 20 knots)", "align": "center" },
+        { "task": "RWY TURNOFF LIGHTS", "action": "OFF", "state": false },
+        { "task": "APU GEN", "action": "ON / CHECK VOLTS", "state": false },
+        { "space": "1" },
+        { "comment": "Turning Into The Gate:", "align": "center" },
+        { "task": "TAXI LIGHTS", "action": "OFF", "state": false }
       ]
     },
     {

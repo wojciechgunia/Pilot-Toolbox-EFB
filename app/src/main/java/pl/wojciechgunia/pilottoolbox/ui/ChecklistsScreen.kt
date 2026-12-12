@@ -11,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -40,7 +41,7 @@ fun ChecklistsScreen(viewModel: HomeViewModel) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // 1. Select samolotu (zmiana aktualizuje także HomeScreen)
+        // 1. Select samolotu
         Box(modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(
                 onClick = { aircraftDropdownExpanded = true },
@@ -79,7 +80,7 @@ fun ChecklistsScreen(viewModel: HomeViewModel) {
             }
         }
 
-        // 2. Select listy / fazy (łatwe przełączanie bez konieczności klikania Next/Previous)
+        // 2. Select listy / fazy
         if (phases.isNotEmpty()) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
@@ -115,7 +116,7 @@ fun ChecklistsScreen(viewModel: HomeViewModel) {
             }
         }
 
-        // 3. Lista zadań dla wybranej fazy
+        // 3. Lista zadań, komentarzy i odstępów dla wybranej fazy
         if (currentPhase != null) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -131,28 +132,63 @@ fun ChecklistsScreen(viewModel: HomeViewModel) {
                     Spacer(Modifier.height(8.dp))
 
                     currentPhase.items.forEachIndexed { itemIndex, item ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Checkbox(
-                                checked = item.state,
-                                onCheckedChange = { isChecked ->
-                                    viewModel.toggleChecklistItem(currentPhaseIndex, itemIndex, isChecked)
+                        when {
+                            // Odstęp wierszowy {"space": "1"} / {"space": "2"}
+                            !item.space.isNullOrBlank() -> {
+                                val lines = item.space.toIntOrNull()?.coerceAtLeast(1) ?: 1
+                                Spacer(modifier = Modifier.height((lines * 16).dp))
+                            }
+
+                            // Komentarz {"comment": "...", "align": "left/center/right"}
+                            !item.comment.isNullOrBlank() -> {
+                                val textAlign = when (item.align?.trim()?.lowercase()) {
+                                    "center" -> TextAlign.Center
+                                    "right" -> TextAlign.End
+                                    else -> TextAlign.Start
                                 }
-                            )
-                            Text(
-                                text = item.task,
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Text(
-                                text = item.action,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary
-                            )
+                                Text(
+                                    text = item.comment,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 3.dp, horizontal = 4.dp),
+                                    textAlign = textAlign,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+
+                            // Standardowy wiersz z checkboxem — task i action po równe 50% (weight(1f))
+                            else -> {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Checkbox(
+                                        checked = item.state,
+                                        onCheckedChange = { isChecked ->
+                                            viewModel.toggleChecklistItem(currentPhaseIndex, itemIndex, isChecked)
+                                        }
+                                    )
+                                    Text(
+                                        text = item.task,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .padding(end = 6.dp),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Text(
+                                        text = item.action,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .padding(start = 6.dp),
+                                        textAlign = TextAlign.End,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
                         }
                     }
 

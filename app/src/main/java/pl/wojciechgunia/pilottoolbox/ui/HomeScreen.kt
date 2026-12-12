@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import pl.wojciechgunia.pilottoolbox.data.AirportEntity
 import pl.wojciechgunia.pilottoolbox.data.CachedAirportWeather
@@ -336,7 +337,12 @@ fun ChecklistsWidgetContent(
 ) {
     if (route == null) {
         Box(modifier = Modifier.fillMaxWidth().height(100.dp), contentAlignment = Alignment.Center) {
-            Icon(Icons.AutoMirrored.Filled.FactCheck, contentDescription = "No Route", modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(
+                Icons.AutoMirrored.Filled.FactCheck,
+                contentDescription = "No Route",
+                modifier = Modifier.size(48.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
         return
     }
@@ -377,22 +383,68 @@ fun ChecklistsWidgetContent(
 
         if (phase != null) {
             Column {
-                Text("${phase.name} - ${route.selectedAircraft}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    "${phase.name} - ${route.selectedAircraft}",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
                 Spacer(Modifier.height(8.dp))
 
                 phase.items.forEachIndexed { itemIndex, item ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Checkbox(
-                            checked = item.state,
-                            onCheckedChange = { isChecked ->
-                                viewModel.toggleChecklistItem(currentPhaseIndex, itemIndex, isChecked)
+                    when {
+                        !item.space.isNullOrBlank() -> {
+                            val lines = item.space.toIntOrNull()?.coerceAtLeast(1) ?: 1
+                            Spacer(modifier = Modifier.height((lines * 16).dp))
+                        }
+
+                        !item.comment.isNullOrBlank() -> {
+                            val textAlign = when (item.align?.trim()?.lowercase()) {
+                                "center" -> TextAlign.Center
+                                "right" -> TextAlign.End
+                                else -> TextAlign.Start
                             }
-                        )
-                        Text(item.task, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                        Text(item.action, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                            Text(
+                                text = item.comment,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 3.dp, horizontal = 4.dp),
+                                textAlign = textAlign,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        else -> {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(
+                                    checked = item.state,
+                                    onCheckedChange = { isChecked ->
+                                        viewModel.toggleChecklistItem(currentPhaseIndex, itemIndex, isChecked)
+                                    }
+                                )
+                                Text(
+                                    text = item.task,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(end = 6.dp),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Text(
+                                    text = item.action,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(start = 6.dp),
+                                    textAlign = TextAlign.End,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.tertiary
+                                )
+                            }
+                        }
                     }
                 }
                 Spacer(Modifier.height(6.dp))

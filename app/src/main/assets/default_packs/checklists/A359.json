@@ -1,49 +1,96 @@
 {
   "aircraftCode": "A359",
-  "aircraftFullName": "Airbus A350-900/1000",
+  "aircraftFullName": "Airbus A350-900",
   "phases": [
     {
-      "name": "PREPARATION",
+      "name": "COCKPIT PREPARATION",
       "items": [
-        { "task": "ATIS / SIMBRIEF", "action": "CHECK/GENERATE", "state": false },
+        { "task": "ATIS / BRIEF", "action": "CHECK / GENERATE", "state": false },
         { "task": "ENG / PITOTS COVERS", "action": "REMOVE", "state": false },
-        { "task": "GPU/JETWAY OR STAIRS (GSX)", "action": "REQUEST", "state": false },
-        { "task": "FUEL KG / CATERING (GSX)", "action": "REQUEST", "state": false },
+        { "task": "*GPU / JETWAY OR STAIRS", "action": "REQUEST", "state": false },
+        { "task": "FUEL KG / CATERING", "action": "REQUEST", "state": false },
         { "task": "EXTERNAL POWER / BATTERY", "action": "ON", "state": false },
-        { "task": "DOME LIGHT", "action": "STORM", "state": false },
+        { "task": "*DOME LIGHT", "action": "STORM", "state": false },
         { "task": "PARKING BRAKE", "action": "ON", "state": false },
         { "task": "ADIRS", "action": "NAV", "state": false },
-        { "task": "GND CTL/CREW SUPPLY", "action": "ON", "state": false },
+        { "task": "GND CTL / CREW SUPPLY", "action": "ON", "state": false },
         { "task": "FIRE TEST", "action": "CHECK", "state": false },
         { "task": "NAV LIGHT", "action": "1 OR 2", "state": false },
         { "task": "LOGO LIGHT", "action": "ON", "state": false },
         { "task": "COMPASS LIGHT", "action": "ON", "state": false },
-        { "task": "ANN LIGHT", "action": "TEST -> BRT", "state": false },
+        { "task": "ANN LIGHT", "action": "TEST", "state": false },
+        { "task": "ANN LIGHT", "action": "BRT", "state": false },
         { "task": "SEAT BELTS", "action": "ON", "state": false },
-        { "task": "NO SMOKING / NO MOBILE", "action": "AUTO", "state": false },
-        { "task": "EMER EXIT LIGHT", "action": "ARM", "state": false },
-        { "task": "FUEL QTY & BALANCE", "action": "CHECK", "state": false },
-        { "task": "OIS: GSX CONTROL OFF", "action": "SET", "state": false },
-        { "task": "FMS (DATA/INIT/IRS/F-PLN/NAV AID/WIND)", "action": "SET & CHECK", "state": false }
+        { "task": "NO SMOKING", "action": "AUTO", "state": false },
+        { "task": "NO MOBILE", "action": "AUTO", "state": false },
+        { "task": "EMER EXIT LIGHT", "action": "ARM", "state": false }
+      ]
+    },
+    {
+      "name": "PEDESTAL PANEL",
+      "items": [
+        { "task": "STANDBY INSTRUMENT BRIGHT", "action": "50%", "state": false },
+        { "task": "VHF1 / INT / CAB / PA", "action": "ON / VOL 50%", "state": false },
+        { "task": "CPT / COP VHF BRIGHT", "action": "25%", "state": false },
+        { "task": "FLOOD LIGHT", "action": "25%", "state": false },
+        { "task": "INTEG LIGHT", "action": "100%", "state": false },
+        { "task": "DU MASTER BRIGHT", "action": "25%", "state": false },
+        { "task": "FMS BRIGHT", "action": "15%", "state": false }
+      ]
+    },
+    {
+      "name": "INSTRUMENT PANEL",
+      "items": [
+        { "task": "CPT / COP MAP / CONSOLE LIGHTS", "action": "50%", "state": false },
+        { "task": "CPT / COP PEDALS LIGHT", "action": "ON", "state": false },
+        { "task": "FCU LH / RH LWR SCROLL BRIGHT", "action": "100%", "state": false },
+        { "task": "CPT / COP OIS BRIGHT", "action": "15%", "state": false }
+      ]
+    },
+    {
+      "name": "ONBOARD INFORMATION SYSTEM (OIS)",
+      "items": [
+        { "task": "MAINTENANCE", "action": "CHECK", "state": false },
+        { "task": "FLT OPS: IMPORT", "action": "REQUEST", "state": false },
+        { "task": "LOADSHEET: IMPORT ZFW / FUEL", "action": "REQUEST", "state": false }
+      ]
+    },
+    {
+      "name": "FLIGHT MANAGEMENT SYSTEM (FMS)",
+      "items": [
+        { "task": "DATA", "action": "CHECK", "state": false },
+        { "task": "INIT", "action": "REQUEST", "state": false },
+        { "task": "IRS", "action": "ALIGN", "state": false },
+        { "task": "F-PLN: DEP INFORMATION", "action": "*OFP", "state": false },
+        { "task": "SEC INDEX", "action": "REQUEST", "state": false },
+        { "comment": "1 (ICAO) DEL, Good day (Call Sign) radio check.", "align": "left" },
+        { "comment": "2 (Call Sign) request IFR clearance to (City) Information_. except RWY_ / via [SID]_ departure / with _TRANS. OR except radar vectors *INTL CLMB_ / SQWK_ / DEP FREQ _.", "align": "left" },
+        { "task": "BOARDING / CGO LOADING (GSX)", "action": "REQUEST", "state": false },
+        { "task": "APU", "action": "ON", "state": false },
+        { "task": "F-PLN: NO DISCONNECT", "action": "CHECK", "state": false },
+        { "task": "NAV AID", "action": "CHECK", "state": false },
+        { "task": "WIND", "action": "REQUEST", "state": false },
+        { "task": "FUEL / LOAD", "action": "OFP", "state": false }
       ]
     },
     {
       "name": "BEFORE START",
       "items": [
-        { "task": "FUEL PUMPS", "action": "ON", "state": false },
+        { "task": "*FUEL PUMPS", "action": "ON", "state": false },
         { "task": "APU BLEED", "action": "ON", "state": false },
         { "task": "PROBE / WINDOW HEAT", "action": "AUTO", "state": false },
         { "task": "ALTIMETER / STANDBY INSTRUMENT", "action": "SET", "state": false },
-        { "task": "ARC/CSTR/VOR/ID/FD", "action": "ON", "state": false },
-        { "task": "RWY HDG/INTL CLMB ALT", "action": "SET", "state": false },
+        { "task": "ARC / CSTR / VOR / ID / FD", "action": "ON", "state": false },
+        { "task": "RWY HDG / INTL CLMB ALT", "action": "SET", "state": false },
         { "task": "PFD RANGE", "action": "20", "state": false },
-        { "task": "TERMAL CHART: BRIEF TAXI TO RWY", "action": "OIS", "state": false },
-        { "task": "TCAS", "action": "SET/STBY", "state": false },
+        { "task": "TERMAL CHART: BRIEF TAXI TO RWY_", "action": "OIS", "state": false },
+        { "task": "TCAS", "action": "SET / STBY", "state": false },
         { "task": "COP FMS: CHECKLIST", "action": "COMPLETE", "state": false },
-        { "task": "T.O PERF", "action": "OIS", "state": false },
+        { "task": "*T.O PERF", "action": "OIS", "state": false },
         { "task": "PREPARE DEPARTURE (GSX)", "action": "REQUEST", "state": false },
         { "task": "DOORS / EXITS", "action": "CLOSE / ARM", "state": false },
-        { "task": "CHOCKS/GPU", "action": "OFF", "state": false },
+        { "task": "CHOCKS / GPU", "action": "OFF", "state": false },
+        { "comment": "3 (ICAO) GND, Good day (Call Sign) at gate_, request pushback and startup. Face_ / Altimeter_.", "align": "left" },
         { "task": "BEACON LIGHT", "action": "ON", "state": false },
         { "task": "WING LIGHT", "action": "ON", "state": false },
         { "task": "PARKING BRAKE", "action": "OFF", "state": false },
@@ -53,24 +100,25 @@
     {
       "name": "AFTER START",
       "items": [
-        { "task": "FLPS/THS", "action": "SET", "state": false },
+        { "task": "FLPS / THS", "action": "SET", "state": false },
         { "task": "RUDDER TRIM", "action": "ZERO", "state": false },
         { "task": "ENG START", "action": "NORM", "state": false },
         { "task": "APU BLEED / APU", "action": "OFF", "state": false },
         { "task": "FLIGHT CONTROLS", "action": "CHECK", "state": false },
         { "task": "ECAM MEMO", "action": "NO BLUE", "state": false },
-        { "task": "TERMAL CHART: DISPLAY TAXI TO RWY", "action": "OIS", "state": false },
+        { "task": "TERMAL CHART: DISPLAY TAXI TO RWY_", "action": "OIS", "state": false },
         { "task": "EQUIPMENT", "action": "CLEAR", "state": false }
       ]
     },
     {
       "name": "BEFORE TAXI",
       "items": [
-        { "task": "WING / ENG ANTI-ICE", "action": "AS REQ", "state": false },
+        { "task": "*WING / ENG ANTI-ICE", "action": "AS REQ", "state": false },
         { "task": "WX / TERR", "action": "AS REQ", "state": false },
         { "task": "COP FMS: CHECKLIST", "action": "COMPLETE", "state": false },
         { "task": "DOME LIGHT", "action": "15%", "state": false },
         { "task": "WING LIGHT", "action": "OFF", "state": false },
+        { "comment": "4 (ICAO) GND, (Call Sign) request taxi to RWY_. taxi to hold point_ / OR hold short RWY_ / via_.", "align": "left" },
         { "task": "NOSE LIGHT", "action": "TAXI", "state": false },
         { "task": "STEERING / BRAKES", "action": "CHECK", "state": false }
       ]
@@ -80,7 +128,8 @@
       "items": [
         { "task": "TRAFFIC", "action": "CLEAR", "state": false },
         { "task": "CABIN CREW", "action": "ADVISE", "state": false },
-        { "task": "HUD/BRIT", "action": "DEPLOY/5%", "state": false },
+        { "task": "HUD / BRIT", "action": "DEPLOY / 5%", "state": false },
+        { "comment": "5 (ICAO) TWR, Good day (Call Sign) holding short RWY_, ready for departure.", "align": "left" },
         { "task": "LAND LIGHT", "action": "ON", "state": false },
         { "task": "NOSE LIGHT", "action": "TO", "state": false },
         { "task": "STROBE LIGHT / CHRONO / TA-RA", "action": "ON", "state": false }
@@ -91,51 +140,64 @@
       "items": [
         { "task": "LANDING GEAR", "action": "UP", "state": false },
         { "task": "NOSE LIGHT", "action": "OFF", "state": false },
+        { "comment": "6 (ICAO) TWR, (Call Sign) RWY_ airborne 1,000 ft.", "align": "left" },
+        { "comment": "7 (ICAO) DEP, Good day (Call Sign) climbing to *INTL CLMB_.", "align": "left" },
         { "task": "GND SPLRS", "action": "DISARM", "state": false },
-        { "task": "HUD", "action": "STOW", "state": false },
-        { "task": "PFD RANGE", "action": "40", "state": false }
+        { "task": "HUD", "action": "STOW", "state": false }
       ]
     },
     {
       "name": "CLIMB",
       "items": [
-        { "task": "Passing 10,000 ft LAND LIGHT", "action": "OFF", "state": false },
-        { "task": "ALTIMETER / STANDBY INSTRUMENT", "action": "STD", "state": false }
+        { "task": "PFD RANGE", "action": "40", "state": false },
+        { "comment": "Passing 10,000 ft", "align": "center" },
+        { "task": "LAND LIGHT", "action": "OFF", "state": false },
+        { "task": "ALTIMETER / STANDBY INSTRUMENT", "action": "STD", "state": false },
+        { "comment": "8 (City) CTR, Good day (Call Sign) inbound_ / _ft.", "align": "left" }
       ]
     },
     {
       "name": "CRUISE",
       "items": [
-        { "task": "WING/ENG ANTI-ICE / SEAT BELTS", "action": "AS REQ", "state": false },
-        { "task": "ATIS / METAR", "action": "CHECK", "state": false },
-        { "task": "F-PLN: ARR INFORMATION & NO DISCONNECT", "action": "CHECK", "state": false },
-        { "task": "NAV AID / FIX INFO / APPR PAGE", "action": "SET & CHECK", "state": false },
-        { "task": "BARO [DA] OR RADIO [RA]", "action": "SET", "state": false },
-        { "task": "WX / TERR", "action": "AS REQ", "state": false },
-        { "task": "RWY HDG/LANDING ALT", "action": "SET", "state": false },
-        { "task": "HOLD PATTERN & GO AROUND PROCEDURE", "action": "BRIEF", "state": false },
-        { "task": "TERMAL CHART: BRIEF TAXI TO GATE", "action": "OIS", "state": false },
-        { "task": "AUTO BRK", "action": "SET", "state": false }
+        { "comment": "9 (City) CTR, Good day (Call Sign) inbound / FL_.", "align": "left" },
+        { "task": "WING / ENG ANTI-ICE", "action": "OFF", "state": false },
+        { "task": "SEAT BELTS", "action": "AUTO", "state": false }
       ]
     },
     {
       "name": "DESCEND",
       "items": [
+        { "comment": "Before TOD 100 nm", "align": "center" },
+        { "task": "ATIS / METAR", "action": "CHECK", "state": false },
+        { "task": "*F-PLN: ARR INFORMATION", "action": "OFP", "state": false },
+        { "task": "F-PLN: NO DISCONNECT", "action": "CHECK", "state": false },
+        { "task": "NAV AID", "action": "CHECK", "state": false },
+        { "task": "FIX INFO", "action": "SET", "state": false },
+        { "task": "*APPR PAGE", "action": "METAR", "state": false },
+        { "task": "*BARO [DA], OR RADIO [RA (xxx)]", "action": "SET", "state": false },
+        { "task": "WIND", "action": "REQUEST", "state": false },
+        { "task": "WX / TERR", "action": "AS REQ", "state": false },
+        { "task": "RWY HDG / LANDING ALT", "action": "SET", "state": false },
+        { "task": "BRIEF HOLD PATTERN PROCEDURES", "action": "NOTE", "state": false },
+        { "task": "BRIEF GO AROUND PROCEDURE", "action": "NOTE", "state": false },
+        { "task": "TERMAL CHART: BRIEF TAXI TO GATE_", "action": "OIS", "state": false },
+        { "task": "AUTO BRK EXT via_", "action": "SET", "state": false },
+        { "comment": "Before TOD 10 nm", "align": "center" },
+        { "comment": "10 (City) CTR, (Call Sign) ready for descent. except [STAR]_ arrival / with _TRANS / RWY_.", "align": "left" },
         { "task": "WING/ENG ANTI-ICE", "action": "AS REQ", "state": false },
         { "task": "COP FMS: CHECKLIST", "action": "COMPLETE", "state": false },
-        { "task": "TERMAL CHART: DISPLAY TAXI TO GATE", "action": "OIS", "state": false },
+        { "task": "TERMAL CHART: DISPLAY TAXI TO GATE_", "action": "OIS", "state": false },
         { "task": "SEAT BELTS", "action": "ON", "state": false },
-        { "task": "ALTIMETER/STANDBY INSTRUMENT", "action": "SET", "state": false }
-      ]
-    },
-    {
-      "name": "APPROACH",
-      "items": [
-        { "task": "Below 10,000 ft LAND LIGHT", "action": "ON", "state": false },
+        { "task": "ALTIMETER/STANDBY INSTRUMENT", "action": "SET", "state": false },
+        { "comment": "11 (ICAO) APP, Good day (Call Sign) Information_. except RWY_ / with _TRANS / Altimeter_. OR expect radar vectors for RWY_.", "align": "left" },
+        { "comment": "Below 10,000 ft", "align": "center" },
+        { "task": "LAND LIGHT", "action": "ON", "state": false },
         { "task": "PFD RANGE", "action": "20", "state": false },
-        { "task": "LS / APPR", "action": "ON", "state": false },
+        { "task": "LS", "action": "ON", "state": false },
+        { "task": "APPR", "action": "ON", "state": false },
         { "task": "TRAFFIC", "action": "CLEAR", "state": false },
-        { "task": "CABIN CREW", "action": "ADVISE", "state": false }
+        { "task": "CABIN CREW", "action": "ADVISE", "state": false },
+        { "comment": "12 (ICAO) APP, (Call Sign) established RWY_.", "align": "left" }
       ]
     },
     {
@@ -145,16 +207,20 @@
         { "task": "NOSE LIGHT", "action": "TO", "state": false },
         { "task": "ECAM MEMO", "action": "NO BLUE", "state": false },
         { "task": "HUD / BRIT", "action": "DEPLOY / 5%", "state": false },
-        { "task": "GO AROUND HDG / GO AROUND ALT", "action": "SET", "state": false },
-        { "task": "FLIGHT CONTROL REPLAY", "action": "CHECK", "state": false }
+        { "task": "GO AROUND HDG", "action": "SET", "state": false },
+        { "task": "GO AROUND ALT", "action": "SET", "state": false },
+        { "comment": "13 (ICAO) TWR, Good day (Call Sign) RWY_, or GO AROUND", "align": "left" },
+        { "task": "FLIGHT CONTROL REPLAY", "action": "AS REQ", "state": false }
       ]
     },
     {
       "name": "AFTER LANDING",
       "items": [
-        { "task": "AUTO BRK/REV (below 70 kt)", "action": "CHECK", "state": false },
-        { "task": "HUD", "action": "OFF / STOW", "state": false },
-        { "task": "FLPS", "action": "ZERO", "state": false },
+        { "task": "AUTO BRK / REV (below 70 kt)", "action": "OFF", "state": false },
+        { "task": "HUD", "action": "STOW", "state": false },
+        { "comment": "14 (ICAO) TWR, (Call Sign) vacated RWY_, holding point_.", "align": "left" },
+        { "comment": "15 (ICAO) GND, Good day (Call Sign) holding point_, request taxi to gate. taxi to gate_ OR ramp_/ via_.", "align": "left" },
+        { "task": "*FLPS", "action": "ZERO", "state": false },
         { "task": "GND SPLRS", "action": "RET", "state": false },
         { "task": "APU", "action": "ON", "state": false },
         { "task": "LAND LIGHT", "action": "OFF", "state": false },
@@ -172,11 +238,13 @@
         { "task": "PARKING BRAKE", "action": "ON", "state": false },
         { "task": "ENGINES", "action": "OFF", "state": false },
         { "task": "BEACON LIGHT", "action": "OFF", "state": false },
+        { "comment": "16 (ICAO) GND, (Call Sign) on block.", "align": "left" },
         { "task": "DOME LIGHT", "action": "STORM", "state": false },
         { "task": "GND CTL", "action": "ON", "state": false },
-        { "task": "CHOCKS / GPU / EXTERNAL POWER", "action": "ON", "state": false },
+        { "task": "CHOCKS / GPU", "action": "ON", "state": false },
+        { "task": "EXTERNAL POWER", "action": "ON", "state": false },
         { "task": "SEAT BELTS", "action": "OFF", "state": false },
-        { "task": "DE-BOARDING / CGO UNLOADING (GSX)", "action": "REQUEST", "state": false }
+        { "task": "DE-BOARDING / CGO UNLOADING", "action": "REQUEST", "state": false }
       ]
     },
     {
@@ -191,7 +259,8 @@
         { "task": "NAV/LOGO LIGHT", "action": "OFF", "state": false },
         { "task": "EMER EXIT LIGHT", "action": "OFF", "state": false },
         { "task": "DOME LIGHT", "action": "OFF", "state": false },
-        { "task": "BATTERY / EXTERNAL POWER", "action": "OFF", "state": false }
+        { "task": "BATTERY", "action": "OFF", "state": false },
+        { "task": "*EXTERNAL POWER", "action": "OFF", "state": false }
       ]
     }
   ]

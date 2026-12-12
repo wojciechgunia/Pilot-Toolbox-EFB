@@ -3,137 +3,507 @@
   "aircraftFullName": "ATR 72-600",
   "phases": [
     {
-      "name": "PRE-FLIGHT & POWERING UP",
+      "name": "PRE-FLIGHT DOCUMENTATION",
       "items": [
-        { "task": "Flight Tracking & Flight Plan", "action": "START / FILE", "state": false },
-        { "task": "EFB OFP / Payload / Performance", "action": "IMPORT & SET", "state": false },
+        { "task": "Flight Tracking", "action": "START", "state": false },
+        { "task": "Flight Plan", "action": "FILE", "state": false },
+        { "task": "EFB OFP", "action": "IMPORT SIMBRIEF", "state": false },
+        { "task": "GPU / Tail Prop", "action": "SET AS DESIRED", "state": false },
+        { "task": "Payload", "action": "SET", "state": false },
+        { "task": "Performance", "action": "CALCULATE", "state": false }
+      ]
+    },
+    {
+      "name": "POWERING UP",
+      "items": [
         { "task": "Windshield Wipers", "action": "OFF", "state": false },
         { "task": "Battery Switch", "action": "ON", "state": false },
-        { "task": "MFC Self-test / EMERBUS / Undervoltage", "action": "CHECK", "state": false },
+        { "task": "MFC Self-test", "action": "NO FAULT", "state": false },
+        { "task": "EMERBUS", "action": "ILLUMINATED", "state": false },
+        { "task": "Undervoltage Warning", "action": "OFF", "state": false },
         { "task": "Navigation Lights", "action": "ON", "state": false },
-        { "task": "Master Caution / ISEI", "action": "CLEAR / ALIGNED", "state": false },
-        { "task": "GPU (if available)", "action": "EXTERNAL > 28V, ON", "state": false }
+        { "task": "Master Caution", "action": "CLEAR", "state": false },
+        { "task": "ISEI", "action": "ALIGNED", "state": false },
+        { "comment": "GPU (if available)", "align": "center" },
+        { "task": "Electrical Indicators", "action": "EXTERNAL > 28V", "state": false },
+        { "task": "DC External Power", "action": "ILLUMINATED & ON", "state": false }
       ]
     },
     {
-      "name": "INITIAL COCKPIT PREPARATION",
+      "name": "PREPARING FOR EXTERNAL INSPECTION",
       "items": [
-        { "task": "Annunciator Lights / Minimum Cabin Light", "action": "TEST / OFF", "state": false },
-        { "task": "Fuel Pump Test / Door Switch Test", "action": "PERFORM / TEST", "state": false },
+        { "task": "White Lights Excl. Probe Heat & Fuel Pumps", "action": "OFF", "state": false },
+        { "task": "MFD - ACW & HYDRAULICS SYSTEM PAGE", "action": "MED", "state": false },
+        { "task": "Auxiliary Hydraulic Pump", "action": "PUSH", "state": false },
+        { "task": "Hydraulic Cross Feed", "action": "ON", "state": false },
+        { "task": "Beacon, Logo & Wing Lights", "action": "ON", "state": false },
+        { "task": "Emergency Exit Lights", "action": "ARMED", "state": false },
+        { "comment": "Once complete, cross feed and external lights off excl. nav", "align": "left" }
+      ]
+    },
+    {
+      "name": "INITIAL COCKPIT PREPARATION (OHP)",
+      "items": [
+        { "task": "Annunciator Lights", "action": "TEST then BRT/DIM", "state": false },
+        { "task": "Minimum Cabin Light", "action": "OFF", "state": false },
+        { "task": "Flight Computer Lights", "action": "AS DESIRED", "state": false },
+        { "task": "Fuel Pump Test", "action": "PERFORM", "state": false },
+        { "task": "Door Switch Test", "action": "TEST", "state": false },
         { "task": "Landing Gear Secondary Indicator", "action": "3 GREEN", "state": false },
-        { "task": "MEC / Flight Control Panel / TLU Selector", "action": "NO FAULTS / AUTO", "state": false },
-        { "task": "Engine 1 & 2 Squib / Loop Fault / Fire Test", "action": "TEST", "state": false },
-        { "task": "Auxiliary Hydraulic Pump / Propeller Brake", "action": "PUSH / GREEN READY -> ON", "state": false },
-        { "task": "Main Elec Panel / Seat Belts / No Devices Sign", "action": "CHECK / ON", "state": false },
-        { "task": "De-Icing / Anti-Icing Panel", "action": "NO LIGHTS", "state": false },
+        { "task": "MEC", "action": "NO FAULTS", "state": false },
+        { "task": "Flight Control Panel", "action": "NO FAULTS", "state": false },
+        { "task": "TLU Selector", "action": "AUTO", "state": false },
+        { "task": "Engine 1 Squib Test", "action": "TEST", "state": false },
+        { "task": "Engine 1 Loop Fault Test", "action": "TEST", "state": false },
+        { "task": "Engine 1 Fire Test", "action": "TEST", "state": false },
+        { "task": "Auxiliary Hydraulic Pump", "action": "PUSH", "state": false },
+        { "task": "Propeller Brake", "action": "GREEN READY then ON", "state": false },
+        { "task": "Main Elec Panel", "action": "NO WHITE/AMBER excl. DC GENS", "state": false },
+        { "task": "Seat Belts Sign", "action": "ON", "state": false },
+        { "task": "No Devices Sign", "action": "ON", "state": false },
+        { "comment": "Start Boarding", "align": "center" },
+        { "task": "De-Icing Panel", "action": "NO LIGHTS excl. AIRFRAME AIR BLEED", "state": false },
+        { "task": "Anti-Icing Panel", "action": "NO LIGHTS", "state": false },
         { "task": "Windshield Heating L & R", "action": "ON & FAULT", "state": false },
-        { "task": "Oxygen Main Supply & Pressure", "action": "ON (>1400 PSI)", "state": false },
-        { "task": "Smoke Test / Exhaust Mode", "action": "TEST / RESET", "state": false },
-        { "task": "ATPCS Engine 1 & 2", "action": "ARM -> ENG 1 / ENG 2", "state": false },
+        { "task": "Oxygen Main Supply", "action": "ON", "state": false },
+        { "task": "Oxygen Pressure", "action": ">1400 PSI", "state": false },
+        { "task": "Smoke Test", "action": "TEST", "state": false },
+        { "task": "Exhaust Mode", "action": "RESET", "state": false }
+      ]
+    },
+    {
+      "name": "INITIAL COCKPIT PREPARATION (OHP) CONTINUED",
+      "items": [
+        { "task": "Engine 2 Loop Fault Test", "action": "TEST", "state": false },
+        { "task": "Engine 2 Fire Test", "action": "TEST", "state": false },
+        { "task": "Engine 2 Squib Test", "action": "TEST", "state": false }
+      ]
+    },
+    {
+      "name": "POWERING UP (ONLY IF NO GPU)",
+      "items": [
+        { "task": "Service Door", "action": "CLOSED", "state": false },
+        { "task": "Fuel Pump Engine 2", "action": "ON", "state": false },
+        { "task": "Wing Lights", "action": "ON", "state": false },
+        { "task": "Propeller Brake", "action": "ON", "state": false },
+        { "task": "Engine Start Mode", "action": "START A & B, A OR B", "state": false },
+        { "comment": "First of the day is A & B, after, A on odd days, B on even days", "align": "left" },
+        { "task": "Engine 2 Starter", "action": "ON", "state": false },
+        { "task": "@10% NH Condition Lever 2", "action": "FEATHER", "state": false },
+        { "task": "@ 45% NH Engine 2 Starter", "action": "CHECK OFF", "state": false },
+        { "comment": "Once Stabilised", "align": "left" },
+        { "task": "Engine Start Mode", "action": "OFF & START ABORT", "state": false },
+        { "task": "DC Gen 2 Voltage", "action": "CHECK", "state": false },
+        { "task": "DC Gen 2", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "DC BTC", "action": "CLOSED", "state": false },
+        { "task": "Engine Bleed 2", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "Cross Valve Open", "action": "ILLUMINATED", "state": false },
+        { "task": "Pack Valve 1 & 2", "action": "FAULT EXTINGUISHED", "state": false }
+      ]
+    },
+    {
+      "name": "INITIAL COCKPIT PREPARATION (PEDESTAL)",
+      "items": [
+        { "task": "ATPCS Engine 1", "action": "ARM", "state": false },
+        { "comment": "ATPCS indicator is displays green \"ARM\" & torque increases", "align": "left" },
+        { "task": "ATPCS Engine 1", "action": "ENG 1", "state": false },
+        { "comment": "Torque decreases, up trim, auto feather & ATPCS unlit", "align": "left" },
+        { "task": "ATPCS Engine 2", "action": "ARM", "state": false },
+        { "task": "ATPCS Engine 2", "action": "ENG 2", "state": false },
         { "task": "Standby Pitch, Rudder & Aileron Trim", "action": "CYCLE", "state": false },
-        { "task": "Idle Gate / Emergency Audio Cancel / Gust Lock", "action": "GROUND/OPEN / GUARDED / LOCKED", "state": false },
-        { "task": "Flaps / TCAS / Transponder / Radar", "action": "0° / AUTO / STBY / TEST", "state": false },
-        { "task": "Stick Pusher Shaker / APM / PEC 1, 2 & BOOST", "action": "IN & GUARDED / TEST / NO LIGHTS", "state": false },
+        { "task": "Idle Gate", "action": "GROUND/OPEN", "state": false },
+        { "task": "Emergency Audio Cancel Switch", "action": "GUARDED", "state": false },
+        { "task": "Gust Lock", "action": "LOCKED", "state": false },
+        { "task": "Flaps", "action": "0°", "state": false },
+        { "task": "TCAS Traffic", "action": "ABOVE", "state": false },
+        { "task": "Transponder", "action": "STANDBY", "state": false },
+        { "task": "TCAS", "action": "AUTO", "state": false },
+        { "task": "Radar", "action": "TEST / STANDBY", "state": false },
+        { "task": "Stick Pusher Shaker", "action": "IN & GUARDED", "state": false },
+        { "task": "APM", "action": "TEST", "state": false },
+        { "task": "PEC 1, 2 & BOOST", "action": "NO LIGHTS", "state": false },
         { "task": "Power Management Selector 1 & 2", "action": "TAKEOFF", "state": false },
-        { "task": "Trims / TAT & SAT / Fuel Used", "action": "CENTRED / IDENTICAL / 0KG", "state": false },
-        { "task": "EEC 1, 2 & ATPCS / Cabin Pressure / Landing Gear", "action": "NO LIGHTS / 9 O'CLOCK / 3 GREENS", "state": false },
-        { "task": "Navigation Source 1 & 2 (FM1 / FM2)", "action": "SET", "state": false },
-        { "task": "PERF > CRUISE PAGE / Messages / ND / ALT Selector", "action": "ENTER & CHECK", "state": false }
+        { "task": "IESI", "action": "NO FLAGS", "state": false },
+        { "task": "Trims", "action": "CENTRED", "state": false },
+        { "task": "Flaps", "action": "0°", "state": false },
+        { "task": "TAT & SAT", "action": "IDENTICAL", "state": false },
+        { "task": "Fuel Used", "action": "0KG", "state": false },
+        { "comment": "If fuel is not 0KG, reset it via the PERFORMANCE page on MFD", "align": "left" },
+        { "task": "EEC 1, 2 & ATPCS", "action": "NO LIGHTS", "state": false },
+        { "task": "Cabin Pressure Panel", "action": "NO LIGHTS", "state": false },
+        { "task": "Cabin Rate Selector", "action": "9 O'CLOCK", "state": false },
+        { "task": "Landing Gear Panel", "action": "3 GREENS & DOWN", "state": false },
+        { "task": "Anti-Skid", "action": "NO LIGHT", "state": false }
       ]
     },
     {
-      "name": "FINAL COCKPIT PREPARATION & FMS",
+      "name": "INITIAL COCKPIT PREPARATION (GLARESHIELD)",
       "items": [
-        { "task": "Final Cockpit Preparation 1/2 & 2/2 E-Checklist", "action": "COMPLETED", "state": false },
-        { "task": "FMS 1 INIT WEIGHT / PERF INIT / FPLN INIT / PROG", "action": "SET & EXECUTE", "state": false },
-        { "task": "Transponder", "action": "SET CODE", "state": false }
+        { "task": "Pull Up GPWS", "action": "TEST", "state": false },
+        { "task": "Navigation Source 1", "action": "FM1", "state": false },
+        { "task": "Navigation Source 2", "action": "FM2", "state": false },
+        { "comment": "- Enter Mean Wind & Alternate", "align": "left" },
+        { "task": "Messages", "action": "CHECK", "state": false },
+        { "task": "Navigation Display", "action": "CHECK", "state": false },
+        { "task": "Altitude Selector", "action": "SET", "state": false },
+        { "task": "Navigation Display Format", "action": "FPLN", "state": false },
+        { "task": "Flight Plan", "action": "CHECK", "state": false }
       ]
     },
     {
-      "name": "BEFORE PROPELLER ROTATION & TAXI",
+      "name": "INITIAL COCKPIT PREPARATION (LEFT SIDE PANEL)",
       "items": [
-        { "task": "Pitch Trim / MFD Performance Page", "action": "SET & CONFIRM T/O DATA", "state": false },
-        { "task": "Doors / Tail Prop / Recall", "action": "ALL CLOSED / REMOVED / PUSH", "state": false },
-        { "task": "ATIS / Barometric / VOR/ILS / Fuel Quantity & Used", "action": "SET & CHECK", "state": false },
+        { "task": "Gust Lock", "action": "OFF", "state": false },
+        { "task": "Master Warning", "action": "CLEAR", "state": false },
+        { "task": "Maintenance Test Mode Selector", "action": "YES", "state": false },
+        { "task": "Maintenance Test", "action": "TEST", "state": false },
+        { "task": "Maintenance Test Mode Selector", "action": "NORM FLT", "state": false },
+        { "task": "Gust Lock", "action": "ON", "state": false },
+        { "task": "Document Door", "action": "OPEN", "state": false },
+        { "task": "Captain Switching Panel", "action": "NO LIGHTS", "state": false }
+      ]
+    },
+    {
+      "name": "FINAL COCKPIT PREPARATION (INITIAL)",
+      "items": [
+        { "task": "Final Cockpit Preparation 1/2 E-Checklist", "action": "COMPLETED", "state": false },
+        { "task": "Final Cockpit Preparation 2/2 E-Checklist", "action": "COMPLETED", "state": false }
+      ]
+    },
+    {
+      "name": "FINAL COCKPIT PREPARATION (FMS)",
+      "items": [
+        { "comment": "Request Clearance", "align": "center" },
+        { "task": "Transponder", "action": "SET CODE", "state": false },
+        { "comment": "- Enter Estimated Zero Fuel Weight", "align": "left" },
+        { "comment": "- Set Block Fuel", "align": "left" },
+        { "comment": "- Enter Reserve Fuel (Finres + Alternate)", "align": "left" },
+        { "comment": "- Set Cruise Level", "align": "left" },
+        { "comment": "- Enter Alternate & Alternate Cruise Level", "align": "left" },
+        { "comment": "- Set Flight Identification Number", "align": "left" },
+        { "comment": "- Enter Departure & Arrival ICAO", "align": "left" },
+        { "comment": "- Execute", "align": "left" },
+        { "comment": "- Departure LSK", "align": "left" },
+        { "comment": "- Set Runway, SID & Transition", "align": "left" },
+        { "comment": "- Execute", "align": "left" },
+        { "comment": "- Input Route", "align": "left" },
+        { "comment": "- Arrival LSK", "align": "left" },
+        { "comment": "- Set Runway, STAR & Transition", "align": "left" },
+        { "comment": "- Execute", "align": "left" },
+        { "comment": "- Clear FLT DISCONTINUITIES", "align": "left" },
+        { "comment": "- Execute", "align": "left" },
+        { "comment": "- Check Distance & Estimated Fuel on Board", "align": "left" }
+      ]
+    },
+    {
+      "name": "BEFORE PROPELLER ROTATION PROCEDURE",
+      "items": [
+        { "task": "Pitch Trim", "action": "SET", "state": false },
+        { "comment": "- Set Icing Conditions As Required", "align": "left" },
+        { "comment": "- Confirm Take Off Data", "align": "left" },
+        { "task": "Doors", "action": "ALL CLOSED", "state": false },
+        { "task": "Tail Prop", "action": "REMOVED", "state": false },
+        { "task": "Recall", "action": "PUSH", "state": false },
+        { "comment": "Check ATIS & Set Other Frequencies", "align": "center" },
+        { "task": "Barometric", "action": "SET", "state": false },
+        { "task": "VOR/ILS", "action": "AUTO", "state": false },
+        { "task": "Fuel Quantity", "action": "CHECK & BALANCED", "state": false },
+        { "task": "Fuel Used", "action": "0KG", "state": false },
+        { "comment": "If fuel is not 0KG, reset it via the PERFORMANCE page on MFD", "align": "left" },
         { "task": "Propeller Brake", "action": "CHECK ON", "state": false },
-        { "task": "Engine Start (Engine 2 & Engine 1)", "action": "START -> FEATHER @10% NH -> AUTO", "state": false },
-        { "task": "Beacon / Aux Hyd Pump / Prop Brake", "action": "ON / PUSH / OFF & GUARDED", "state": false },
-        { "task": "AC Wild Gen 1 & 2 / Hyd Pressure / TRU / Probes", "action": "CHECK / ON", "state": false },
-        { "task": "Anti-Icing / Anti-Skid / Flaps", "action": "AS REQ / TEST / 15°", "state": false }
+        { "comment": "Request Pushback & Startup", "align": "center" },
+        { "task": "Before Propeller Rotation E-Checklist", "action": "COMPLETED", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI PROCEDURE (ONLY IF GPU ATTACHED)",
+      "items": [
+        { "task": "Service Door", "action": "CLOSED", "state": false },
+        { "task": "Fuel Pump Engine 2", "action": "ON", "state": false },
+        { "task": "Wing Lights", "action": "ON", "state": false },
+        { "task": "Propeller Brake", "action": "ON", "state": false },
+        { "task": "Engine Start Mode", "action": "START A & B", "state": false },
+        { "comment": "First of the day is A & B, after, A on odd days, B on even days", "align": "left" },
+        { "task": "Engine 2 Starter", "action": "ON", "state": false },
+        { "task": "@10% NH Condition Lever 2", "action": "FEATHER", "state": false },
+        { "task": "@ 45% NH Engine 2 Starter", "action": "CHECK OFF", "state": false },
+        { "comment": "Once Stabilised", "align": "left" },
+        { "task": "Engine Start Mode", "action": "OFF & START ABORT", "state": false },
+        { "task": "DC Gen 2 Voltage", "action": "CHECK", "state": false },
+        { "task": "DC External Power", "action": "OFF", "state": false },
+        { "task": "DC Gen 2", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "DC BTC", "action": "CLOSED", "state": false },
+        { "task": "Engine Bleed 2", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "Cross Valve Open", "action": "ILLUMINATED", "state": false },
+        { "task": "Pack Valve 1 & 2", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "GPU", "action": "DISCONNECT", "state": false },
+        { "task": "Wheel Chocks", "action": "REMOVE", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI PROCEDURE",
+      "items": [
+        { "task": "Beacon", "action": "ON", "state": false },
+        { "task": "Auxiliary Hydraulic Pump", "action": "PUSH", "state": false },
+        { "task": "Propeller Brake", "action": "OFF & GUARDED", "state": false },
+        { "task": "Condition Lever 2", "action": "AUTO", "state": false },
+        { "task": "AC Wild Generator 2", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "AC Wild BTC", "action": "CHECK CLOSED", "state": false },
+        { "task": "Hydraulic Pressure", "action": "CHECK", "state": false },
+        { "task": "Transformer Rectifier Unit", "action": "ON & GUARDED", "state": false },
+        { "task": "Probes Heating", "action": "ON", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE TAXI PROCEDURE CONTINUED",
+      "items": [
+        { "task": "Anti-Icing", "action": "AS REQUIRED", "state": false },
+        { "task": "Anti-Skid", "action": "TEST", "state": false },
+        { "task": "Flaps", "action": "15°", "state": false },
+        { "task": "Fuel Pump Engine 1", "action": "ON", "state": false },
+        { "task": "Wing Lights", "action": "ON", "state": false },
+        { "task": "Propeller Brake", "action": "OFF", "state": false },
+        { "task": "Engine Start Mode", "action": "START A & B, A OR B", "state": false },
+        { "task": "Engine 1 Starter", "action": "ON", "state": false },
+        { "task": "@10% NH Condition Lever 1", "action": "FEATHER", "state": false },
+        { "task": "@ 45% NH Engine 1 Starter", "action": "CHECK OFF", "state": false },
+        { "comment": "Once Stabilised", "align": "left" },
+        { "task": "Engine Start Mode", "action": "OFF & START ABORT", "state": false },
+        { "task": "DC Gen 1 Voltage", "action": "CHECK", "state": false },
+        { "task": "DC Gen 1", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "DC BTC", "action": "CLOSED", "state": false },
+        { "task": "Engine Bleed 1", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "Cross Valve Open", "action": "ILLUMINATED", "state": false },
+        { "task": "Condition Lever 1", "action": "AUTO", "state": false },
+        { "comment": "Single Channel, Low Pitch & NP% stabilises ~71%", "align": "left" },
+        { "task": "AC Wild Generator 1", "action": "FAULT EXTINGUISHED", "state": false },
+        { "task": "AC Wild BTC", "action": "OPEN & GREEN BAR EXTINGUISHED", "state": false },
+        { "task": "Exhaust Mode", "action": "FAULT FOR 3 MINS", "state": false },
+        { "task": "Fault Messages", "action": "NON", "state": false },
+        { "task": "Recall", "action": "NO ALERTS", "state": false },
+        { "task": "Document Door", "action": "CLOSED", "state": false },
+        { "task": "Navigation Source 1", "action": "FM1", "state": false },
+        { "task": "Navigation Source 2", "action": "FM2", "state": false },
+        { "task": "Altitude Selector", "action": "SET", "state": false },
+        { "task": "Heading Selector", "action": "SET RWY HDG", "state": false },
+        { "task": "Heading Mode", "action": "SELECTED", "state": false },
+        { "task": "Navigation Mode", "action": "SELECTED", "state": false },
+        { "task": "IAS/VNAV IAS Mode", "action": "SELECTED", "state": false },
+        { "task": "Target Speed Mode", "action": "AUTO", "state": false },
+        { "task": "Before Taxi E-Checklist", "action": "COMPLETE", "state": false }
       ]
     },
     {
       "name": "TAXI PROCEDURE",
       "items": [
+        { "comment": "Request Taxi Clearance", "align": "center" },
         { "task": "Taxi & Take-Off Lights", "action": "ON", "state": false },
         { "task": "F/Q Elapsed Timer", "action": "START", "state": false },
-        { "task": "Parking Brakes / Brakes / Emergency Brake", "action": "OFF / CHECK", "state": false },
-        { "task": "Take-Off Configuration Test / Taxi E-Checklist", "action": "TEST / COMPLETE", "state": false }
+        { "task": "Parking Brakes", "action": "OFF", "state": false },
+        { "task": "Brakes", "action": "CHECK", "state": false },
+        { "task": "Emergency Brake", "action": "CHECK", "state": false },
+        { "task": "Take-Off Configuration Test", "action": "TEST", "state": false },
+        { "task": "Taxi E-Checklist", "action": "COMPLETE", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKE-OFF PROCEDURE",
       "items": [
-        { "task": "Take-Off Briefing", "action": "COMPLETE", "state": false },
-        { "task": "Gust Lock / Flight Controls / Recall", "action": "OFF / CHECK / PUSH", "state": false },
-        { "task": "Transponder / TCAS / Radar", "action": "ON / AUTO / AS REQ", "state": false },
-        { "task": "Strobe / Landing Lights / Air Flow / Bleed Air", "action": "ON / ON / NORM / AS REQ", "state": false },
-        { "task": "Heading / Rudder Trim", "action": "SET RWY HDG / RESET", "state": false },
+        { "comment": "Take-Off Briefing", "align": "center" },
+        { "comment": "Departure runway, V numbers, failure decisions, acceleration altitude (minimum 400ft above runway), failure navigation", "align": "left" },
+        { "task": "Gust Lock", "action": "OFF", "state": false },
+        { "task": "Flight Controls", "action": "CHECK", "state": false },
+        { "task": "Recall", "action": "PUSH", "state": false },
+        { "task": "Transponder", "action": "ON", "state": false },
+        { "task": "TCAS", "action": "AUTO", "state": false },
+        { "task": "Radar", "action": "AS REQUIRED/WX+5", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE TAKE-OFF PROCEDURE CONTINUED",
+      "items": [
+        { "comment": "MFD > ROSE/ARC > RANGE 10-20NM", "align": "left" },
+        { "comment": "MFD PF > ND OVERLAY > TERRAIN", "align": "left" },
+        { "comment": "MFD PM > ND OVERLAY > WEATHER", "align": "left" },
+        { "comment": "MCDU PF > PERF TAKE-OFF", "align": "left" },
+        { "comment": "MCDU PM > FPLN", "align": "left" },
+        { "task": "Messages", "action": "CHECK/NO AMBERS", "state": false },
+        { "comment": "Request Departure Clearance", "align": "center" },
+        { "task": "Strobe", "action": "ON", "state": false },
+        { "task": "Landing Lights", "action": "ON", "state": false },
+        { "task": "Air Flow", "action": "NORM", "state": false },
+        { "task": "Engine 1 & 2 Bleed Air", "action": "AS REQUIRED", "state": false },
+        { "task": "Overhead Panel", "action": "NO WHITE OR AMBER", "state": false },
+        { "task": "Heading", "action": "SET RWY HDG", "state": false },
+        { "task": "Rudder Trim", "action": "RESET", "state": false },
         { "task": "Before Take-Off E-Checklist", "action": "COMPLETED", "state": false }
       ]
     },
     {
       "name": "TAKE-OFF",
       "items": [
-        { "task": "Parking Brake & Foot Brake", "action": "RELEASED", "state": false },
-        { "task": "Throttle / ATPCS / NP% / ITT", "action": "NOTCH / ARMED / 100% / GREEN", "state": false },
-        { "task": "@V1 Pitch 5° until T/O, then FD", "action": "ROTATE", "state": false },
-        { "task": "@Positive Rate GEAR UP", "action": "GEAR UP", "state": false },
-        { "task": "Yaw Damper / Taxi & Take-Off Lights", "action": "ON / OFF", "state": false },
+        { "task": "Parking Brake", "action": "CHECK RELEASED", "state": false },
+        { "task": "Foot Brake", "action": "RELEASED", "state": false },
+        { "task": "Throttle", "action": "NOTCH", "state": false },
+        { "task": "ATPCS", "action": "CHECK ARMED", "state": false },
+        { "task": "NP%", "action": "100%", "state": false },
+        { "task": "ITT", "action": "GREEN", "state": false },
+        { "task": "@V1", "action": "PITCH 5° UNTIL T/O, THEN FD", "state": false },
+        { "task": "@Positive Rate", "action": "GEAR UP", "state": false },
+        { "task": "Yaw Damper", "action": "ON", "state": false },
+        { "task": "Taxi & Take-Off Lights", "action": "OFF", "state": false },
+        { "comment": "Acceleration Altitude (min QFE+400ft)", "align": "center" },
         { "task": "Power Management Selector 1 & 2", "action": "CLIMB", "state": false },
-        { "task": "Flaps @ 170 KTS / Autopilot", "action": "0° / ON", "state": false },
+        { "task": "Engine 1 & 2 Bleed Air", "action": "AS REQUIRED", "state": false },
+        { "task": "Flaps", "action": "0°", "state": false },
+        { "task": "@ 170KTS", "action": "AUTOPILOT ON", "state": false },
         { "task": "After Take-Off E-Checklist", "action": "COMPLETE", "state": false }
       ]
     },
     {
-      "name": "CLIMB & CRUISE",
+      "name": "CLIMB",
       "items": [
-        { "task": "Transition Altitude Altimeters", "action": "SET STANDARD", "state": false },
-        { "task": "10,000ft/FL100 Seat Belts / No Devices / Wing / Landing Lights", "action": "OFF", "state": false },
-        { "task": "Systems Pages & Cabin Pressure", "action": "CHECK", "state": false },
-        { "task": "Cruise Power Management Selector 1 & 2", "action": "CRUISE", "state": false }
+        { "comment": "Transition Altitude", "align": "center" },
+        { "task": "Altimeters", "action": "SET STANDARD", "state": false },
+        { "comment": "10,000ft/FL100", "align": "center" },
+        { "task": "Seat Belts Sign", "action": "OFF", "state": false },
+        { "task": "No Devices Sign", "action": "OFF", "state": false },
+        { "task": "Wing Light", "action": "OFF", "state": false },
+        { "task": "Landing Lights", "action": "OFF", "state": false },
+        { "task": "Systems Pages", "action": "CHECK", "state": false },
+        { "task": "Cabin Pressure", "action": "CHECK", "state": false }
       ]
     },
     {
-      "name": "APPROACH PREPARATIONS & DESCENT",
+      "name": "CRUISE",
       "items": [
-        { "task": "ATIS / METAR / FMS Arrival / VOR/ILS 1&2", "action": "RETRIEVE & SET", "state": false },
-        { "task": "PERF > APPROACH (Wind, Trans Alt, QNH, VAPP, Minimums)", "action": "SET", "state": false },
+        { "comment": "Once at cruise speed", "align": "center" },
+        { "task": "Power Management Selector 1 & 2", "action": "CRUISE", "state": false },
+        { "task": "Systems Pages", "action": "CHECK", "state": false },
+        { "task": "Cabin Pressure", "action": "CHECK", "state": false },
+        { "comment": "20 minutes before TOD, go to \"APPROACH PREPARATIONS\"", "align": "left" }
+      ]
+    },
+    {
+      "name": "APPROACH PREPARATIONS",
+      "items": [
+        { "task": "ATIS", "action": "RETRIEVE", "state": false },
+        { "task": "METAR", "action": "RETRIEVE", "state": false },
+        { "task": "FMS Arrival Procedure", "action": "SET", "state": false },
+        { "task": "VOR/ILS 1&2", "action": "SET", "state": false },
+        { "task": "VOR/ILS 1 & 2 Course", "action": "SET", "state": false },
+        { "comment": "- Set Wind", "align": "left" },
+        { "comment": "- Enter Transition Altitude", "align": "left" },
+        { "comment": "- Set QNH", "align": "left" },
+        { "comment": "- Check Approach Speed (VAPP)", "align": "left" },
+        { "task": "Minimums", "action": "SET AS REQUIRED", "state": false }
+      ]
+    },
+    {
+      "name": "DESCENT",
+      "items": [
+        { "comment": "Request Descent Clearance", "align": "center" },
         { "task": "Descent E-Checklist", "action": "COMPLETE", "state": false },
-        { "task": "10,000ft/FL100 Seat Belts / No Devices / Wing / Landing Lights", "action": "ON", "state": false },
-        { "task": "Speed Target / Transition Altitude Altimeters", "action": "200KTS / SET BARO", "state": false },
+        { "comment": "10,000ft/FL100", "align": "center" },
+        { "task": "Seat Belts Sign", "action": "ON", "state": false },
+        { "task": "No Devices Sign", "action": "ON", "state": false },
+        { "task": "Wing Light", "action": "ON", "state": false },
+        { "task": "Landing Lights", "action": "ON", "state": false },
+        { "task": "Systems Pages", "action": "CHECK", "state": false },
+        { "task": "Cabin Pressure", "action": "CHECK", "state": false },
+        { "task": "Speed Target", "action": "200KTS", "state": false },
+        { "comment": "Transition Altitude", "align": "center" },
+        { "task": "Altimeters", "action": "SET BARO", "state": false },
         { "task": "Approach E-Checklist", "action": "COMPLETE", "state": false }
       ]
     },
     {
-      "name": "APPROACH, LANDING & GO-AROUND",
+      "name": "APPROACH & LANDING",
       "items": [
-        { "task": "Intercept Localiser (FD / Nav Source / Heading)", "action": "SET", "state": false },
-        { "task": "On Glide Slope Missed Approach Alt", "action": "SET", "state": false },
-        { "task": "Flaps 15° / Landing Gear DOWN / Flaps 30°", "action": "SET / DOWN", "state": false },
-        { "task": "Before Landing E-Checklist / Autopilot", "action": "COMPLETED / DISENGAGE", "state": false },
-        { "task": "Go-Around: TOGA, Power 1&2 RAMP, Flaps 15°, GEAR UP, Flaps 0° >140KTS", "action": "AS REQ", "state": false }
+        { "comment": "Start", "align": "center" },
+        { "task": "Speed Target", "action": "AUTO", "state": false },
+        { "comment": "Intercept Localiser", "align": "center" },
+        { "task": "FD", "action": "NAV OR HDG TO INTERCEPT", "state": false },
+        { "task": "Navigation Source", "action": "VOR/ILS WHEN LOCL BAR MOVE", "state": false },
+        { "task": "Heading", "action": "SET RWY HDG", "state": false },
+        { "comment": "Report Established", "align": "center" },
+        { "comment": "On Glide Slope", "align": "center" },
+        { "task": "Altimeter Selector", "action": "SET MISSED APPROACH ALT", "state": false },
+        { "task": "Flaps", "action": "15°", "state": false },
+        { "task": "Landing Gear", "action": "DOWN", "state": false },
+        { "task": "Power Management Selector 1 & 2", "action": "TAKE-OFF", "state": false },
+        { "task": "Taxi & Take-Off Lights", "action": "ON", "state": false },
+        { "task": "Flaps", "action": "30°", "state": false },
+        { "task": "Before Landing E-Checklist", "action": "COMPLETED", "state": false },
+        { "task": "Autopilot", "action": "DISENGAGE AS DESIRED", "state": false }
       ]
     },
     {
-      "name": "AFTER LANDING, PARKING & LEAVING AIRCRAFT",
+      "name": "GO-AROUND",
       "items": [
-        { "task": "Radar / Gust Lock / Flaps / Trims / Anti-Icing / De-Icing / Probes / TRU", "action": "SET / OFF", "state": false },
-        { "task": "Landing Lights / Strobe Lights", "action": "OFF", "state": false },
-        { "task": "Condition Lever 1 / After Landing E-Checklist", "action": "FEATHER -> FUEL SHUTOFF / COMPLETE", "state": false },
-        { "task": "Parking Brake / Condition Levers 2 / Aux Hyd / Prop Brake", "action": "ENGAGE / FEATHER / ON", "state": false },
-        { "task": "Beacon / Transponder / Tail Prop / Seat Belts / Parking E-Checklist", "action": "OFF / STBY / IN POS / OFF / COMPLETE", "state": false },
-        { "task": "Oxygen / Lights / Emer Lights / Radar / Lever 2 / Fuel Pumps / Door / Battery", "action": "OFF / SHUTOFF / END TRACKING", "state": false }
+        { "task": "TOGA", "action": "PRESSED", "state": false },
+        { "task": "Power Lever 1 & 2", "action": "RAMP", "state": false },
+        { "task": "Flaps", "action": "15°", "state": false },
+        { "task": "@Positive Rate", "action": "GEAR UP", "state": false },
+        { "task": "Heading Mode", "action": "SELECTED", "state": false },
+        { "task": "Indicated Air Speed Mode", "action": "SELECTED", "state": false },
+        { "comment": "Report Go-Around", "align": "center" },
+        { "task": "Flaps", "action": "0°", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER LANDING",
+      "items": [
+        { "task": "Radar", "action": "STANDBY", "state": false },
+        { "task": "Gust Lock", "action": "ON", "state": false },
+        { "task": "Flaps", "action": "0°", "state": false },
+        { "task": "Trims", "action": "RESET", "state": false },
+        { "task": "Anti-Icing", "action": "OFF", "state": false },
+        { "task": "De-Icing", "action": "OFF", "state": false },
+        { "task": "Probes Heating", "action": "OFF", "state": false },
+        { "task": "Transformer Rectifier Unit", "action": "OFF & GUARDED", "state": false },
+        { "comment": "When clear of runway", "align": "center" },
+        { "task": "Landing Lights", "action": "OFF", "state": false },
+        { "task": "Strobe Lights", "action": "OFF", "state": false },
+        { "comment": "Report Clear of Active & Request Taxi To Gate", "align": "center" },
+        { "comment": "After 2 minutes", "align": "center" },
+        { "task": "Condition Lever 1", "action": "FEATHER then FUEL SHUTOFF", "state": false },
+        { "task": "After Landing E-Checklist", "action": "COMPLETE", "state": false }
+      ]
+    },
+    {
+      "name": "PARKING",
+      "items": [
+        { "task": "Altimeters", "action": "SET BARO", "state": false },
+        { "task": "Approach E-Checklist", "action": "COMPLETE", "state": false },
+        { "comment": "Before turning into parking", "align": "center" },
+        { "task": "Taxi & Take-Off Lights", "action": "OFF", "state": false },
+        { "comment": "When parked", "align": "center" },
+        { "task": "Parking Brake", "action": "ENGAGE", "state": false },
+        { "task": "Condition Levers 2", "action": "FEATHER", "state": false },
+        { "task": "Auxiliary Hydraulic Pump", "action": "PUSH", "state": false },
+        { "task": "Propeller Brake", "action": "GREEN READY then ON", "state": false },
+        { "task": "Beacon", "action": "OFF", "state": false },
+        { "task": "Transponder", "action": "STANDBY", "state": false },
+        { "task": "Tail Prop", "action": "IN POSITION", "state": false },
+        { "task": "Seat Belts Sign", "action": "OFF", "state": false },
+        { "comment": "Deboarding", "align": "center" },
+        { "task": "Parking E-Checklist", "action": "COMPLETE", "state": false }
+      ]
+    },
+    {
+      "name": "LEAVING AIRCRAFT",
+      "items": [
+        { "task": "Oxygen Main Supply", "action": "OFF", "state": false },
+        { "task": "All External & Internal Lights", "action": "OFF", "state": false },
+        { "task": "Emergency Exit Lights", "action": "OFF", "state": false },
+        { "task": "Radar", "action": "OFF", "state": false },
+        { "task": "Condition Lever 2", "action": "FUEL SHUTOFF", "state": false },
+        { "task": "Fuel Pumps 1&2", "action": "OFF", "state": false },
+        { "task": "Cockpit Door Locking System", "action": "OFF", "state": false },
+        { "task": "Leaving The Aircraft E-Checklist", "action": "COMPLETE", "state": false },
+        { "task": "Battery", "action": "OFF", "state": false },
+        { "task": "Flight Tracking", "action": "END", "state": false }
       ]
     }
   ]

@@ -12,7 +12,7 @@
         { "task": "Essential Bus", "action": "CHECK 23-25 V", "state": false },
         { "task": "Battery 1", "action": "ON", "state": false },
         { "task": "Avionics Cooling Fans", "action": "AUDIBLE", "state": false },
-        { "task": "Oxygen System", "action": "ON, CHECK, THEN OFF", "state": false },
+        { "task": "Oxygen System", "action": "ON, CHECK, then OFF", "state": false },
         { "task": "Fuel Quantity", "action": "CHECK", "state": false },
         { "task": "Fuel Selector", "action": "FULLEST TANK", "state": false },
         { "task": "Flaps", "action": "100%", "state": false },
@@ -48,14 +48,15 @@
         { "task": "Strobe Lights", "action": "ON", "state": false },
         { "task": "Power Lever", "action": "FULL FORWARD", "state": false },
         { "task": "Mixture Lever", "action": "FULL RICH", "state": false },
-        { "task": "Propeller Area", "action": "CLEAR", "state": false },
-        { "task": "Power Lever", "action": "FULL FORWARD", "state": false },
-        { "task": "Fuel Pump", "action": "BOOST (or PRIME)", "state": false },
-        { "task": "Power Lever", "action": "OPEN 1/4 INCH", "state": false },
-        { "task": "Ignition", "action": "START -> RELEASE", "state": false },
-        { "task": "Engine Indications", "action": "MONITOR", "state": false },
-        { "task": "Mixture", "action": "LEAN FOR MAX. RPM", "state": false },
-        { "task": "Power Lever", "action": "1.000 RPM", "state": false },
+        { "task": "Engine Start", "action": "PERFORM", "state": false },
+        { "comment": "-> Propeller Area -> CLEAR", "align": "left" },
+        { "comment": "-> Power Lever -> FULL FORWARD", "align": "left" },
+        { "comment": "-> Fuel Pump -> BOOST (or PRIME for a few seconds if required)", "align": "left" },
+        { "comment": "-> Power Lever -> OPEN 1/4 INCH", "align": "left" },
+        { "comment": "-> Ignition -> START -> RELEASE (after Engines started firing)", "align": "left" },
+        { "comment": "-> Engine Indications -> MONITOR", "align": "left" },
+        { "comment": "-> Mixture -> LEAN FOR MAX. RPM", "align": "left" },
+        { "comment": "-> Power Lever -> 1.000 RPM", "align": "left" },
         { "task": "Alternator Master 1 & 2", "action": "ON", "state": false },
         { "task": "Avionics Master", "action": "ON", "state": false }
       ]
@@ -63,15 +64,17 @@
     {
       "name": "AFTER START",
       "items": [
-        { "task": "Engine Synoptic Page (Electrical)", "action": "CHECK ELECTRICAL SYSTEM", "state": false },
-        { "task": "Engine Synoptic Page (Engine)", "action": "CHECK ENGINE PARAMETERS", "state": false },
-        { "task": "Engine Synoptic Page (Fuel)", "action": "CHECK / SET FUEL-W&B", "state": false },
+        { "task": "Engine Synoptic Page", "action": "CHECK ELECTRICAL SYSTEM", "state": false },
+        { "task": "Engine Synoptic Page", "action": "CHECK ENGINE PARAMETERS", "state": false },
+        { "task": "Engine Synoptic Page", "action": "CHECK / SET FUEL-W&B", "state": false },
         { "task": "Anti-Ice", "action": "AS REQ", "state": false },
         { "task": "Cabin Heat/Defrost", "action": "AS DES", "state": false },
         { "task": "Flaps", "action": "UP", "state": false },
         { "task": "Fuel Selector", "action": "SWITCH", "state": false },
+        { "space": "1" },
         { "task": "ATIS", "action": "AS REQ", "state": false },
         { "task": "ATC (Delivery/Clearance - IFR)", "action": "AS REQ", "state": false },
+        { "space": "1" },
         { "task": "Altimeters", "action": "SET LOCAL QNH", "state": false },
         { "task": "Transponder", "action": "SQUAWK SET & STBY", "state": false },
         { "task": "GPS & Nav Radios", "action": "AS DES", "state": false },
@@ -80,7 +83,9 @@
         { "task": "PFD", "action": "CHECK & SET AS DES", "state": false },
         { "task": "MFD", "action": "CHECK & SET AS DES", "state": false },
         { "task": "Flight Controls", "action": "FULL & FREE MOVEMENT", "state": false },
-        { "task": "Elevator Trim", "action": "SET FOR T.O.", "state": false }
+        { "task": "Elevator Trim", "action": "SET FOR T.O.", "state": false },
+        { "comment": "-> for rearward CG -> more ND end of TO TRIM", "align": "left" },
+        { "comment": "-> for forward CG -> more NU end of TO TRIM", "align": "left" }
       ]
     },
     {
@@ -90,8 +95,13 @@
         { "task": "Nav Lights", "action": "ON", "state": false },
         { "task": "Landing Lights", "action": "AS REQ", "state": false },
         { "task": "Parking Brake", "action": "RELEASE", "state": false },
-        { "task": "Max. taxi speed (5 kts during turns)", "action": "20-30 KTS", "state": false },
-        { "task": "When crossing a runway Strobes", "action": "ON", "state": false }
+        { "space": "1" },
+        { "comment": "DURING TAXI", "align": "center" },
+        { "comment": "-> use minimum power only", "align": "left" },
+        { "comment": "-> check braking and steering", "align": "left" },
+        { "comment": "-> check engine & flight instruments", "align": "left" },
+        { "comment": "-> max. taxi speed = 20-30 kts (5 kts during turns)", "align": "left" },
+        { "comment": "-> when crossing a runway -> Strobes -> ON", "align": "left" }
       ]
     },
     {
@@ -100,8 +110,17 @@
         { "task": "Parking Brake", "action": "SET", "state": false },
         { "task": "Mixture Lever", "action": "FULL RICH", "state": false },
         { "task": "Power Lever", "action": "1.700 RPM", "state": false },
-        { "task": "Alternator Check (Engine Page / CAS / Voltage / Lights)", "action": "PERFORM", "state": false },
-        { "task": "Magneto Check (Drop <= 150 RPM, Diff <= 75 RPM)", "action": "PERFORM", "state": false },
+        { "task": "Alternator Check", "action": "PERFORM", "state": false },
+        { "comment": "-> Engine Page -> CHECK (positive Load for each Alt.)", "align": "left" },
+        { "comment": "-> CAS -> NO ALTERNATOR CAUTIONS", "align": "left" },
+        { "comment": "-> Voltage -> CHECK GREEN", "align": "left" },
+        { "comment": "-> Pitot Heat -> ON -> CHECK INCREASED LOAD", "align": "left" },
+        { "comment": "-> Landing Lights -> ON -> CHECK INCREASED LOAD", "align": "left" },
+        { "comment": "-> Pitot Heat and Landings Lights -> OFF", "align": "left" },
+        { "task": "Magneto Check", "action": "PERFORM", "state": false },
+        { "comment": "-> verify Drop <= 150 RPM and Differential <= 75 RPM", "align": "left" },
+        { "comment": "-> Ignition R -> CHECK RPM -> BOTH -> CHECK RPM", "align": "left" },
+        { "comment": "-> Ignition L -> CHECK RPM -> BOTH -> CHECK RPM", "align": "left" },
         { "task": "Engine Parameter & CAS", "action": "CHECK", "state": false },
         { "task": "Power Lever", "action": "IDLE", "state": false }
       ]
@@ -109,6 +128,7 @@
     {
       "name": "BEFORE TAKEOFF",
       "items": [
+        { "comment": "HOLDING SHORT", "align": "center" },
         { "task": "Parking Brake", "action": "SET", "state": false },
         { "task": "Fuel Quantity", "action": "CHECK", "state": false },
         { "task": "Altimeters", "action": "SET LOCAL QNH", "state": false },
@@ -121,24 +141,28 @@
         { "task": "Fuel Pump", "action": "BOOST", "state": false },
         { "task": "Elevator Trim", "action": "SET FOR T.O.", "state": false },
         { "task": "Fuel Selector", "action": "FULLEST TANK", "state": false },
+        { "space": "1" },
         { "task": "ATC (Departure Clearance)", "action": "AS REQ", "state": false },
         { "task": "Replay Tool", "action": "AS DES", "state": false },
-        { "task": "Before Entering Runway Nav Lights", "action": "ON", "state": false },
-        { "task": "Before Entering Runway Strobes", "action": "ON", "state": false },
-        { "task": "Before Entering Runway Landing Lights", "action": "ON", "state": false }
+        { "space": "1" },
+        { "comment": "BEFORE ENTERING THE RUNWAY", "align": "center" },
+        { "task": "Nav Lights", "action": "ON", "state": false },
+        { "task": "Strobes", "action": "ON", "state": false },
+        { "task": "Landing Lights", "action": "ON", "state": false }
       ]
     },
     {
       "name": "TAKEOFF",
       "items": [
-        { "task": "Brake and ATC Clearance", "action": "CHECK", "state": false },
-        { "task": "Power Levers", "action": "FULL FORWARD", "state": false },
-        { "task": "Engine Indications", "action": "CHECK", "state": false },
-        { "task": "Brakes (Normal TO release / Short Field hold)", "action": "RELEASE / HOLD", "state": false },
-        { "task": "@ VR", "action": "ROTATE", "state": false },
-        { "task": "Maintain until clear of obstacles", "action": "85 KIAS", "state": false },
-        { "task": "Accelerate", "action": "TO 120 KIAS", "state": false },
-        { "task": "Above 90 KIAS Flaps", "action": "UP", "state": false }
+        { "comment": "-> brake and wait for ATC Clearance if required", "align": "left" },
+        { "comment": "-> Normal Takeoff -> release Brakes | Short Field Takeoff -> hold Brakes", "align": "left" },
+        { "comment": "-> Power Levers -> FULL FORWARD", "align": "left" },
+        { "comment": "-> check Engine Indications", "align": "left" },
+        { "comment": "-> release Brakes", "align": "left" },
+        { "comment": "@ VR -> ROTATE (Normal: 75-85 KIAS | Short Field: 67-77 KIAS)", "align": "left" },
+        { "comment": "-> maintain 85 KIAS until clear of obstacles", "align": "left" },
+        { "comment": "-> accelerate to 120 KIAS", "align": "left" },
+        { "comment": "-> above 90 KIAS -> Flaps UP", "align": "left" }
       ]
     },
     {
@@ -149,10 +173,16 @@
         { "task": "Fuel Pump", "action": "BOOST", "state": false },
         { "task": "Landing Lights", "action": "AS DES", "state": false },
         { "task": "Anti-Ice", "action": "AS REQ", "state": false },
-        { "task": "@ TRANSITION ALTITUDE Altimeters / Baro Ref", "action": "SET STD (29.92 / 1013)", "state": false },
-        { "task": "ABOVE 10.000 ft Oxygen", "action": "ON", "state": false },
-        { "task": "ABOVE 18.000 ft Fuel Pump", "action": "PRIME (High Boost)", "state": false },
-        { "task": "ABOVE 18.000 ft Power Lever", "action": "MIN. 15 inHG", "state": false }
+        { "space": "1" },
+        { "comment": "@ TRANSITION ALTITUDE", "align": "center" },
+        { "task": "Altimeters / Baro Ref", "action": "SET STD (29.92 / 1013)", "state": false },
+        { "space": "1" },
+        { "comment": "ABOVE 10.000 ft", "align": "center" },
+        { "task": "Oxygen", "action": "ON", "state": false },
+        { "space": "1" },
+        { "comment": "ABOVE 18.000 ft", "align": "center" },
+        { "task": "Fuel Pump", "action": "PRIME (High Boost)", "state": false },
+        { "task": "Power Lever", "action": "min. 15 inHG", "state": false }
       ]
     },
     {
@@ -162,7 +192,9 @@
         { "task": "Fuel Pumps", "action": "AS REQ", "state": false },
         { "task": "Fuel Selector", "action": "SWITCH AS REQ", "state": false },
         { "task": "Anti-Ice", "action": "AS REQ", "state": false },
-        { "task": "Oxygen", "action": "AS REQ", "state": false }
+        { "task": "Oxygen", "action": "AS REQ", "state": false },
+        { "space": "1" },
+        { "comment": "Leaning: Above 30.5 inHG Full Rich only. At/below 30.5 inHG lean to Cyan Marker (50-75°F LOP).", "align": "left" }
       ]
     },
     {
@@ -175,61 +207,111 @@
         { "task": "Fuel Selector", "action": "SWITCH AS REQ", "state": false },
         { "task": "Anti-Ice", "action": "AS REQ", "state": false },
         { "task": "Oxygen", "action": "AS REQ", "state": false },
-        { "task": "@ TRANSITION FLIGHT LEVEL (above FL 100) Altimeters", "action": "SET LOCAL QNH", "state": false },
-        { "task": "ABOVE 18.000 ft Fuel Pump", "action": "PRIME (High Boost)", "state": false },
-        { "task": "ABOVE 18.000 ft Power Lever", "action": "MIN. 15 inHG", "state": false },
-        { "task": "ABOVE 10.000 ft Oxygen", "action": "ON", "state": false }
+        { "space": "1" },
+        { "comment": "@ TRANSITION FLIGHT LEVEL (if above FL 100)", "align": "center" },
+        { "task": "Altimeters / Baro Ref", "action": "SET LOCAL QNH", "state": false },
+        { "space": "1" },
+        { "comment": "ABOVE 18.000 ft", "align": "center" },
+        { "task": "Fuel Pump", "action": "PRIME (High Boost)", "state": false },
+        { "task": "Power Lever", "action": "min. 15 inHG", "state": false },
+        { "space": "1" },
+        { "comment": "ABOVE 10.000 ft", "align": "center" },
+        { "task": "Oxygen", "action": "ON", "state": false }
       ]
     },
     {
       "name": "INITIAL INSTRUMENT APPROACH",
       "items": [
-        { "task": "@ 10.000 ft (~30-40 NM) ILS Frequency & Course", "action": "CHECK SET", "state": false },
-        { "task": "@ 10.000 ft (~30-40 NM) Landing Lights", "action": "ON", "state": false },
-        { "task": "@ TRANSITION FLIGHT LEVEL (below FL 100) Altimeters", "action": "SET LOCAL QNH", "state": false }
+        { "comment": "@ 10.000 ft (~ 30-40 NM)", "align": "center" },
+        { "task": "ILS Frequency & Course (if desired)", "action": "CHECK SET", "state": false },
+        { "task": "Landing Lights", "action": "ON", "state": false },
+        { "space": "1" },
+        { "comment": "@ TRANSITION FLIGHT LEVEL (if below FL 100)", "align": "center" },
+        { "task": "Altimeters / Baro Ref", "action": "SET LOCAL QNH", "state": false }
       ]
     },
     {
       "name": "VISUAL PATTERN APPROACH",
       "items": [
-        { "task": "@ 10 NM OUT (~3.000 ft AGL) Fuel Pumps", "action": "BOOST", "state": false },
-        { "task": "@ 10 NM OUT (~3.000 ft AGL) Fuel Selector", "action": "FULLEST", "state": false },
-        { "task": "@ 10 NM OUT (~3.000 ft AGL) Anti-Ice", "action": "AS REQ", "state": false },
-        { "task": "@ 10 NM OUT (~3.000 ft AGL) Landing Lights", "action": "ON", "state": false },
-        { "task": "@ 10 NM OUT (~3.000 ft AGL) Pattern Entry Speed", "action": "~130 KIAS", "state": false },
-        { "task": "Downwind Leg @ 1.000 ft AGL", "action": "~130 KIAS -> FLAPS 50% -> ~100 KIAS", "state": false },
-        { "task": "Base Turn (500-700 fpm, not < 500 ft AGL)", "action": "FLAPS FULL, ~90-100 KIAS", "state": false },
-        { "task": "Landing Check Landing Lights", "action": "ON", "state": false },
-        { "task": "Landing Check Flaps", "action": "FULL", "state": false },
-        { "task": "Final (@ 50 ft / 30 ft)", "action": "VREF -> POWER IDLE -> FLARE", "state": false }
+        { "comment": "@ 10 NM OUT (~ 3.000 ft AGL)", "align": "center" },
+        { "task": "Fuel Pumps", "action": "BOOST", "state": false },
+        { "task": "Fuel Selector", "action": "FULLEST", "state": false },
+        { "task": "Anti-Ice", "action": "AS REQ", "state": false },
+        { "task": "Landing Lights", "action": "ON", "state": false },
+        { "task": "Pattern Entry Speed", "action": "~130 KIAS", "state": false },
+        { "space": "1" },
+        { "comment": "DOWNWIND LEG @ 1.000 ft AGL", "align": "center" },
+        { "comment": "-> enter pattern with ~ 130 KIAS", "align": "left" },
+        { "comment": "-> mid downwind -> FLAPS 50%", "align": "left" },
+        { "comment": "-> decelerate to turn base with ~100 KIAS", "align": "left" },
+        { "comment": "-> when 45° behind threshold -> turn base", "align": "left" },
+        { "space": "1" },
+        { "comment": "BASE TURN", "align": "center" },
+        { "comment": "-> start descending with ~ 500-700 fpm", "align": "left" },
+        { "comment": "-> FLAPS FULL", "align": "left" },
+        { "comment": "-> maintain ~ 90 - 100 KIAS", "align": "left" },
+        { "comment": "-> don't descent below 500 ft AGL before turning final", "align": "left" },
+        { "space": "1" },
+        { "comment": "LANDING CHECK", "align": "center" },
+        { "task": "Landing Lights", "action": "ON", "state": false },
+        { "task": "Flaps", "action": "FULL", "state": false },
+        { "space": "1" },
+        { "comment": "FINAL", "align": "center" },
+        { "comment": "-> be at VREF over threshold / 50 ft", "align": "left" },
+        { "comment": "@ Threshold / 50 ft -> Power Lever -> slowly to IDLE", "align": "left" },
+        { "comment": "@ 30 ft -> slowly flare", "align": "left" }
       ]
     },
     {
       "name": "INSTRUMENT APPROACH & ILS",
       "items": [
-        { "task": "@ 15 NM OUT Speed & ILS check", "action": "~150 KIAS, VERIFY ILS", "state": false },
-        { "task": "@ 15 NM OUT Autopilot APR mode", "action": "ARM LOC AND GS", "state": false },
-        { "task": "Glide Slope Intercept", "action": "LOC/GS ACTIVE, ~130 KIAS", "state": false },
-        { "task": "On Glide Slope (latest @ 1.500 ft AGL)", "action": "FLAPS 50% -> ~100 KIAS -> FLAPS FULL", "state": false },
-        { "task": "Landing Check Landing Lights", "action": "ON", "state": false },
-        { "task": "Landing Check Flaps", "action": "FULL", "state": false },
-        { "task": "@ 1.000 ft (IMC) / 500 ft (VMC) Stabilized", "action": "~100 KIAS OR GO-AROUND", "state": false },
-        { "task": "@ 500 ft / 200 ft / 50 ft / 30 ft Landing", "action": "VREF -> AP OFF <= 200 ft -> IDLE -> FLARE", "state": false }
+        { "comment": "- intercept localizer first and then glide slope from below -", "align": "center" },
+        { "space": "1" },
+        { "comment": "@ 15 NM OUT (LOCALIZER INTERCEPT COURSE)", "align": "center" },
+        { "comment": "-> Speed ~ 150 KIAS", "align": "left" },
+        { "comment": "-> verify ILS signal is in range", "align": "left" },
+        { "comment": "-> arm AP APR mode -> verify FMA LOC and GS armed", "align": "left" },
+        { "comment": "-> verify localizer gets captured and FMA LOC active", "align": "left" },
+        { "space": "1" },
+        { "comment": "GLIDE SLOPE INTERCEPT", "align": "center" },
+        { "comment": "-> verify glide slope gets captured and FMA GS active", "align": "left" },
+        { "comment": "-> decelerate to ~130 KIAS", "align": "left" },
+        { "space": "1" },
+        { "comment": "ON GLIDE SLOPE - LATEST @ 1.500 ft AGL", "align": "center" },
+        { "comment": "-> FLAPS 50%", "align": "left" },
+        { "comment": "-> decelerate to ~100 KIAS", "align": "left" },
+        { "comment": "-> FLAPS FULL", "align": "left" },
+        { "space": "1" },
+        { "comment": "LANDING CHECK", "align": "center" },
+        { "task": "Landing Lights", "action": "ON", "state": false },
+        { "task": "Flaps", "action": "FULL", "state": false },
+        { "space": "1" },
+        { "comment": "@ 1.000 ft (IMC) or @ 500 ft (VMC)", "align": "center" },
+        { "comment": "-> be fully configured for landing and stabilized on LOC & GS", "align": "left" },
+        { "comment": "-> be stable at ~ 100 KIAS", "align": "left" },
+        { "comment": "-> else initiate a missed approach", "align": "left" },
+        { "space": "1" },
+        { "comment": "LANDING", "align": "center" },
+        { "comment": "@ 500 ft -> decelerate to be at VREF over threshold / 50 ft", "align": "left" },
+        { "comment": "-> disengage AUTOPILOT latest at 200 ft AGL", "align": "left" },
+        { "comment": "@ Threshold / 50 ft -> Power Lever -> slowly to IDLE", "align": "left" },
+        { "comment": "@ 30 ft -> slowly flare", "align": "left" }
       ]
     },
     {
       "name": "GO-AROUND",
       "items": [
-        { "task": "Power Levers", "action": "FULL FORWARD", "state": false },
-        { "task": "Flaps", "action": "50%", "state": false },
-        { "task": "Maintain until clear of obstacles", "action": "80 KIAS", "state": false },
-        { "task": "Accelerate", "action": "TO 120 KIAS", "state": false },
-        { "task": "Above 90 KIAS Flaps", "action": "UP", "state": false }
+        { "comment": "-> Power Levers -> FULL FORWARD", "align": "left" },
+        { "comment": "-> FLAPS 50%", "align": "left" },
+        { "comment": "-> maintain 80 KIAS until clear of obstacles", "align": "left" },
+        { "comment": "-> accelerate to 120 KIAS", "align": "left" },
+        { "comment": "-> above 90 KIAS -> Flaps UP", "align": "left" }
       ]
     },
     {
       "name": "AFTER LANDING",
       "items": [
+        { "comment": "AFTER VACATING THE RUNWAY", "align": "center" },
         { "task": "Flaps", "action": "UP", "state": false },
         { "task": "Landing Lights", "action": "AS REQ", "state": false },
         { "task": "Strobe Lights", "action": "AS REQ", "state": false },
@@ -244,8 +326,8 @@
       "name": "TAXI IN",
       "items": [
         { "task": "ATC (Taxi Clearance)", "action": "AS REQ", "state": false },
-        { "task": "Max. taxi speed (5 kts during turns)", "action": "20 KTS", "state": false },
-        { "task": "When crossing a runway Strobes", "action": "ON", "state": false }
+        { "comment": "-> max. taxi speed = 20 kts (5 kts during turns)", "align": "left" },
+        { "comment": "-> when crossing a runway -> Strobes -> ON", "align": "left" }
       ]
     },
     {

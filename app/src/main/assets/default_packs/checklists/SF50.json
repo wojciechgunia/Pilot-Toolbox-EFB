@@ -1,80 +1,204 @@
 {
   "aircraftCode": "SF50",
-  "aircraftFullName": "Cirrus Vision Jet SF-50 G2",
+  "aircraftFullName": "Cirrus Vision Jet G2",
   "phases": [
     {
       "name": "PREFLIGHT",
       "items": [
-        { "task": "Preflight Inspection", "action": "COMPLETED", "state": false },
-        { "task": "Door / Parking Brake", "action": "LATCHED / SET", "state": false },
-        { "task": "BAT 1/BAT 2 / GEN 1/GEN 2 / EXTERNAL GPU", "action": "ON / AS NEEDED", "state": false },
-        { "task": "FADEC / BLEED AIR / OXYGEN MASTER / AVIONICS INIT / CAPS PIN", "action": "CHECK / ON / COMPLETE / REMOVE", "state": false },
-        { "task": "Brief Passengers / Seat Belts / ECS Control Panel / External GPU", "action": "BRIEF / ON / SET / DISCONNECT", "state": false }
+        { "task": "PREFLIGHT INSPECTION", "action": "COMPLETED", "state": false },
+        { "task": "DOOR", "action": "LATCHED", "state": false },
+        { "task": "PARKING BRAKE", "action": "SET", "state": false },
+        { "task": "BAT 1/BAT 2", "action": "ON", "state": false },
+        { "task": "GEN 1/GEN 2", "action": "ON", "state": false },
+        { "task": "EXTERNAL GPU", "action": "AS NEEDED", "state": false },
+        { "task": "FADEC", "action": "Channel shown below % thrust", "state": false }
       ]
     },
     {
       "name": "BEFORE ENGINE START",
       "items": [
-        { "task": "Strobe Lights / CAS Messages", "action": "ON / CHECK", "state": false },
-        { "task": "Thrust Lever / Brakes / Engine Knob / Fuel Pump", "action": "IDLE / HOLD / RUN / CHECK ON", "state": false },
-        { "task": "Engine Start Bat Temp & Volts CAS / Engine Start/Stop", "action": "NOT DISPLAYED / PRESS", "state": false },
-        { "task": "Engine Instruments (N2/N1/ITT/Lightoff/Oil/EIS/Engine IPS)", "action": "MONITOR / CHECK", "state": false }
+        { "task": "STROBE LIGHTS", "action": "ON", "state": false },
+        { "task": "CAS MESSAGES", "action": "CHECK", "state": false },
+        { "task": "THRUST LEVER", "action": "IDLE", "state": false },
+        { "task": "BRAKES", "action": "HOLD", "state": false },
+        { "task": "ENGINE KNOB", "action": "RUN", "state": false },
+        { "task": "FUEL PUMP", "action": "CHECK ON", "state": false },
+        { "task": "CAS ADVISORY", "action": "FUEL PUMP ON", "state": false },
+        { "task": "ENGINE START BAT TEMP", "action": "NOT DISPLAYED", "state": false },
+        { "task": "ENGINE START VOLTS CAS", "action": "NOT DISPLAYED", "state": false },
+        { "task": "ENGINE START/STOP", "action": "PRESS", "state": false },
+        { "task": "ENGINE INSTRUMENTS", "action": "MONITOR", "state": false },
+        { "comment": "At 25% N2 - positive N1", "align": "center"  },
+        { "comment": "ITT - within limits", "align": "center"  },
+        { "comment": "N1 indication - by 25%", "align": "center"  },
+        { "comment": "Evidence of lightoff after - 8 seconds", "align": "center"  },
+        { "comment": "Oil pressure after start - Green", "align": "center"  },
+        { "task": "EIS", "action": "CHECK NORMAL", "state": false },
+        { "task": "ENGINE IPS", "action": "AS REQUIRED", "state": false },
+        { "task": "ECS CONTROL PANEL", "action": "SET", "state": false },
+        { "task": "EXTERNAL GPU", "action": "DISCONNECT", "state": false },
+        { "task": "OXYGEN MASTER SWITCH", "action": "ON", "state": false },
+        { "task": "AVIONICS INIT", "action": "ALL COMPLETE", "state": false },
+        { "task": "CAPS PIN", "action": "REMOVE & STOW", "state": false },
+        { "task": "PASSENGERS", "action": "BRIEF", "state": false },
+        { "task": "SEAT BELTS", "action": "SECURED", "state": false },
+        { "task": "BLEED AIR", "action": "ON", "state": false }
       ]
     },
     {
       "name": "BEFORE TAXI",
       "items": [
-        { "task": "COM / NAV/GPS / ATIS / Clearance / Altimeter / Transponder / Heading", "action": "SET / OBTAIN", "state": false },
-        { "task": "Flight Controls / Engine IPS (OAT <=5°C)", "action": "FREE & CORRECT / ON", "state": false },
-        { "task": "Trim (6° UP) / Flaps (50%) / Electric Roll Trim / TO/GA Button / CAS / Seats", "action": "SET / PRESS / CHECK / UPRIGHT", "state": false },
-        { "task": "Parking Brake / Brakes", "action": "RELEASED / CHECK", "state": false }
+        { "task": "COM", "action": "SET", "state": false },
+        { "task": "NAV/GPS", "action": "SET", "state": false },
+        { "task": "ATIS", "action": "OBTAIN", "state": false },
+        { "task": "CLEARANCE", "action": "OBTAIN", "state": false },
+        { "task": "ALTIMETER", "action": "SET", "state": false },
+        { "task": "TRANSPONDER", "action": "SET", "state": false },
+        { "task": "HEADING", "action": "RUNWAY HDG", "state": false },
+        { "task": "FLIGHT CONTROLS", "action": "FREE & CORRECT", "state": false },
+        { "task": "ENGINE IPS", "action": "(if OAT <=5°C / 41°F) ON", "state": false },
+        { "task": "TRIM", "action": "6° UP", "state": false },
+        { "task": "FLAPS", "action": "50%", "state": false },
+        { "task": "ELECTRIC ROLL TRIM", "action": "SET", "state": false },
+        { "task": "TO/GA Button", "action": "PRESS", "state": false },
+        { "task": "CAS Messages", "action": "CHECK", "state": false },
+        { "task": "SEATS", "action": "Upright", "state": false },
+        { "task": "PARKING BRAKE", "action": "RELEASED", "state": false },
+        { "task": "BRAKES", "action": "CHECK", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKEOFF",
       "items": [
-        { "task": "Departure Briefing", "action": "COMPLETE", "state": false },
-        { "task": "Landing Lights / Probe Heat / Engine IPS / Wing/Stab IPS", "action": "ON / AS REQ / OFF", "state": false },
-        { "task": "CAS / Trim (6° up) / Flaps (50%) / CAS No TAKEOFF EMER BAT", "action": "CHECK / VERIFY", "state": false }
+        { "task": "DEPARTURE BRIEFING", "action": "COMPLETE", "state": false },
+        { "task": "LANDING LIGHTS", "action": "ON", "state": false },
+        { "task": "PROBE HEAT", "action": "ON", "state": false },
+        { "task": "ENGINE IPS", "action": "As Required", "state": false },
+        { "task": "WING/STAB IPS", "action": "OFF", "state": false },
+        { "task": "CAS", "action": "CHECK", "state": false },
+        { "task": "TRIM", "action": "Verify 6° up", "state": false },
+        { "task": "FLAPS", "action": "VERIFY 50%", "state": false },
+        { "task": "CAS", "action": "No TAKEOFF EMER BAT message", "state": false }
       ]
     },
     {
-      "name": "NORMAL TAKEOFF & CLIMB",
+      "name": "NORMAL TAKEOFF",
       "items": [
-        { "task": "Brakes / Thrust Lever T/O / Engine Instruments / VR 80-90 KIAS", "action": "HOLD-RELEASE / T/O / CHECK / ROTATE", "state": false },
-        { "task": "Pitch 5° / Landing Gear UP / Flaps UP / >500ft AGL & >115 KIAS", "action": "UP / CLEAR OBSTACLES", "state": false },
-        { "task": "Climb Thrust Lever MCT (max 5min T/O) / Engine / Cabin / Ice / Altimeter STD", "action": "MONITOR / SET STD", "state": false }
+        { "task": "BRAKES", "action": "Hold", "state": false },
+        { "task": "THRUST LEVER", "action": "T/O", "state": false },
+        { "task": "ENGINE INSTRUMENTS", "action": "CHECK", "state": false },
+        { "task": "BRAKES", "action": "Release", "state": false },
+        { "task": "VR", "action": "80-90 KIAS", "state": false },
+        { "comment": "After rotate", "align": "center" },
+        { "task": "Pitch Attitude", "action": "5°", "state": false },
+        { "comment": "Positive rate", "align": "center" },
+        { "task": "LANDING GEAR", "action": "UP", "state": false },
+        { "task": "FLAPS", "action": "UP", "state": false },
+        { "comment": "Clear of Obstacles (>500ft AGL, >115 KIAS)", "align": "left" }
       ]
     },
     {
-      "name": "CRUISE & DESCENT",
+      "name": "CLIMB",
       "items": [
-        { "task": "EIS / Thrust MGT/FMS / IPS", "action": "MONITOR / AS REQUIRED", "state": false },
-        { "task": "Landing Field Elevation / QNH Destination / Minimums", "action": "CHECK / SET", "state": false },
-        { "task": "Transition Altitude Altimeter / Below 10.000 Feet Landing Lights", "action": "SET LOCAL / ON", "state": false }
+        { "task": "THRUST LEVER", "action": "MCT", "state": false },
+        { "comment": "max 5min TAKEOFF THRUST", "align": "left" },
+        { "task": "ENGINE PARAMETERS", "action": "MONITOR", "state": false },
+        { "task": "CABIN PRESSURE", "action": "MONITOR", "state": false },
+        { "task": "ICE PROTECTION", "action": "As Required", "state": false },
+        { "task": "ALTIMETER", "action": "(above Transition Alt) STD", "state": false }
       ]
     },
     {
-      "name": "APPROACH & BEFORE LANDING",
+      "name": "CRUISE",
       "items": [
-        { "task": "Approach Briefing / Airspeed <150 KIAS / Flaps 50% / Airspeed <140 KIAS", "action": "COMPLETED / SET", "state": false },
-        { "task": "Landing Gear DOWN / Flaps 50%-100% / Cabin Pressure 0 PSI DIFF / Windshield IPS", "action": "DOWN / SET / OFF", "state": false },
-        { "task": "Autopilot OFF / Airspeed 97 KIAS / Landing Light Verify ON", "action": "OFF / VERIFY", "state": false }
+        { "task": "EIS", "action": "MONITOR", "state": false },
+        { "task": "THRUST", "action": "MGT/FMS", "state": false },
+        { "task": "IPS", "action": "As Required", "state": false }
       ]
     },
     {
-      "name": "LANDING & GO AROUND",
+      "name": "DESCENT",
       "items": [
-        { "task": "Flaps 100% (50% ice) / Airspeed VREF / Landing Gear DOWN / Landing Light ON", "action": "SET / VERIFY", "state": false },
-        { "task": "Go Around: Thrust T/O, TO/GA PRESS, Pitch 7°, Flaps 50%, GEAR UP, Flaps UP >500ft & >115 KIAS", "action": "AS REQ", "state": false }
+        { "task": "LANDING FIELD ELEVATION", "action": "CHECK", "state": false },
+        { "task": "QNH Destination", "action": "CHECK", "state": false },
+        { "task": "MINIMUMS", "action": "SET", "state": false },
+        { "comment": "Transition Altitude", "align": "center" },
+        { "task": "ALTIMETER", "action": "SET LOCAL", "state": false },
+        { "comment": "Below 10.000 Feet", "align": "center" },
+        { "task": "LANDING LIGHTS", "action": "ON", "state": false }
       ]
     },
     {
-      "name": "AFTER LANDING & SHUTDOWN",
+      "name": "APPROACH",
       "items": [
-        { "task": "Flaps UP / Wing, Stab, Engine IPS & Probe Heat OFF / Landing Light OFF / Brakes CHECK", "action": "UP / OFF / CHECK", "state": false },
-        { "task": "Idle Thrust (min 2 min) / Parking Brake SET / Engine IPS OFF / Bleed FRESH / Oxygen OFF", "action": "SET / OFF / FRESH", "state": false },
-        { "task": "Lights OFF / Engine Knob OFF / Engine Button PRESS / GEN 1/2 OFF / BAT 1/2 OFF", "action": "OFF / PRESS", "state": false }
+        { "task": "Approach Briefing", "action": "Completed", "state": false },
+        { "task": "AIRSPEED", "action": "< 150 KIAS", "state": false },
+        { "task": "AIRSPEED (<150 KIAS)", "action": "FLAPS 50%", "state": false },
+        { "task": "AIRSPEED", "action": "< 140 KIAS", "state": false }
+      ]
+    },
+    {
+      "name": "BEFORE LANDING",
+      "items": [
+        { "task": "LANDING GEAR", "action": "DOWN", "state": false },
+        { "task": "FLAPS", "action": "50%-100%", "state": false },
+        { "comment": "if ice on airframe max 50%", "align": "left" },
+        { "task": "CABIN PRESSURE", "action": "0 PSI DIFF", "state": false },
+        { "task": "WINDSHIELD IPS", "action": "OFF", "state": false },
+        { "task": "AUTOPILOT", "action": "OFF", "state": false },
+        { "task": "AIRSPEED", "action": "97 KIAS", "state": false },
+        { "task": "LANDING LIGHT", "action": "Verify ON", "state": false }
+      ]
+    },
+    {
+      "name": "LANDING",
+      "items": [
+        { "task": "FLAPS", "action": "100%", "state": false },
+        { "comment": "if ice on airframe max 50%", "align": "left" },
+        { "task": "AIRSPEED", "action": "VREF", "state": false },
+        { "task": "LANDING GEAR", "action": "DOWN", "state": false },
+        { "task": "LANDING LIGHT", "action": "Verify ON", "state": false }
+      ]
+    },
+    {
+      "name": "GO AROUND",
+      "items": [
+        { "task": "THRUST LEVER", "action": "T/O", "state": false },
+        { "task": "TO/GA", "action": "PRESS", "state": false },
+        { "task": "Pitch", "action": "7°", "state": false },
+        { "task": "Flaps", "action": "50%", "state": false },
+        { "task": "LANDING GEAR (positive rate)", "action": "UP", "state": false },
+        { "task": "FLAPS", "action": "UP", "state": false },
+        { "comment": "Clear of Obstacles (>500ft AGL, >115 KIAS)", "align": "left" },
+        { "task": "AIRSPEED", "action": "Vx", "state": false }
+      ]
+    },
+    {
+      "name": "AFTER LANDING",
+      "items": [
+        { "task": "FLAPS", "action": "UP", "state": false },
+        { "task": "WING IPS", "action": "OFF", "state": false },
+        { "task": "STAB IPS", "action": "OFF", "state": false },
+        { "task": "ENGINE IPS", "action": "OFF", "state": false },
+        { "task": "PROBE HEAT", "action": "OFF", "state": false },
+        { "task": "LANDING LIGHT", "action": "OFF", "state": false },
+        { "task": "BRAKES", "action": "CHECK", "state": false }
+      ]
+    },
+    {
+      "name": "SHUTDOWN",
+      "items": [
+        { "task": "THRUST", "action": "IDLE", "state": false },
+        { "comment": "Allow engine to idle for 2 minutes (minimum) prior to shutdown for hot section component temperatures to equalize", "align": "center" },
+        { "task": "PARKING BRAKE", "action": "SET", "state": false },
+        { "task": "ENGINE IPS", "action": "OFF", "state": false },
+        { "task": "BLEED", "action": "FRESH", "state": false },
+        { "task": "OXYGEN MASTER", "action": "OFF", "state": false },
+        { "task": "LIGHTS", "action": "OFF", "state": false },
+        { "task": "ENGINE KNOB", "action": "OFF", "state": false },
+        { "task": "ENGINE BUTTON", "action": "PRESS", "state": false },
+        { "task": "GEN 1/GEN 2", "action": "OFF", "state": false },
+        { "task": "BAT 1/BAT 2", "action": "OFF", "state": false }
       ]
     }
   ]

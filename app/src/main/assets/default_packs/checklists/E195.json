@@ -5,59 +5,113 @@
     {
       "name": "POWER UP",
       "items": [
-        { "task": "Internal Safety Inspections", "action": "PERFORMED", "state": false },
-        { "task": "BATT 1 Knob / BATT 2 Knob", "action": "ON / AUTO", "state": false },
-        { "task": "Displays 2 and 3 only / Battery Voltage / EICAS Messages", "action": "CHECK", "state": false },
-        { "task": "GPU Button / Fire Extinguisher / APU / DVDR Panel", "action": "PUSH IN / CHECK / AS REQUIRED", "state": false },
-        { "task": "Annunciators Test / EMER LT / NAV Switch", "action": "PRESS / ON THEN ARMED / ON", "state": false },
-        { "task": "Hydraulic / EFB / Electronic Checklist / CBs / Cockpit Door / Photoluminescent Strips", "action": "CHECK / ON", "state": false }
+        { "task": "INTERNAL SAFETY INSPECTIONS (FDECL Backside)", "action": "PERFORMED", "state": false },
+        { "comment": "NOTE: ENSURE THE AIRPLANE IS NOT MOVED BEFORE THE IESS IS INITIALIZED.", "align": "left" },
+        { "task": "BATT 1 Knob", "action": "ON", "state": false },
+        { "task": "BATT 2 Knob", "action": "AUTO", "state": false },
+        { "comment": "CAUTION: VERIFY THAT ONLY DISPLAYS 2 AND 3 ARE AVAILABLE. IF MORE THAN DISPLAYS 2 AND 3 ARE AVAILABLE, THE AIRPLANE MUST NOT BE DISPATCHED.", "align": "left" },
+        { "task": "Battery Voltage", "action": "CHECK", "state": false },
+        { "task": "EICAS Messages", "action": "CHECK DISPLAYED", "state": false },
+        { "task": "GPU Button (if applicable)", "action": "PUSH IN", "state": false },
+        { "task": "*FIRE EXTINGUISHER Panel", "action": "CHECK", "state": false },
+        { "task": "APU CONTROL Panel", "action": "AS REQUIRED", "state": false },
+        { "task": "*DVDR CONTROL Panel", "action": "CHECK", "state": false },
+        { "task": "*Cockpit lights ANNUNCIATORS Test Button", "action": "PRESS", "state": false },
+        { "task": "*EMER LT Selector", "action": "ON, THEN ARMED", "state": false },
+        { "task": "External Lights NAV Switch", "action": "ON", "state": false },
+        { "task": "HYDRAULIC Panel", "action": "AS REQUIRED", "state": false },
+        { "task": "Electronic Flight Bag (if applicable)", "action": "CHECK", "state": false },
+        { "task": "Electronic Checklist (if applicable)", "action": "ON", "state": false },
+        { "task": "Electronic CBs", "action": "CHECK", "state": false },
+        { "task": "COCKPIT DOOR CONTROL Panel (if applicable)", "action": "CHECK", "state": false },
+        { "task": "*Photoluminescent Strips", "action": "CHECK", "state": false }
       ]
     },
     {
       "name": "BEFORE START",
       "items": [
-        { "task": "Seat Belts Sign / Pressurization Panel / Oxygen Masks / Flight Instruments", "action": "ON / SET / CHECKED / X-CHECKED", "state": false },
-        { "task": "Thrust Levers / Fuel Quantity / MCDU / TRIM Panel", "action": "IDLE / CHECKED / SET / SET/ZERO/ZERO", "state": false },
-        { "task": "Doors and Windows / Red BCN / Transponder / Parking Brake", "action": "CLOSED / ON / TA/RA / AS REQUIRED", "state": false },
-        { "task": "Clear Signal / Slat/Flap / Flight Controls / Autobrake", "action": "RECIEVED / SET / CHECKED / RTO/OFF", "state": false }
+        { "task": "Seat Belts Sign", "action": "ON", "state": false },
+        { "task": "PRESSURIZATION Panel", "action": "SET", "state": false },
+        { "task": "Oxygen Masks", "action": "CHECKED", "state": false },
+        { "task": "Flight Instruments", "action": "X-CHECKED", "state": false },
+        { "task": "Thrust Levers", "action": "IDLE", "state": false },
+        { "task": "Fuel Quantity", "action": "CHECKED", "state": false },
+        { "task": "MCDU", "action": "SET", "state": false },
+        { "task": "TRIM Panel", "action": "SET/ZERO/ZERO", "state": false },
+        { "task": "Doors and Windows", "action": "CLOSED", "state": false },
+        { "task": "Red BCN", "action": "ON", "state": false },
+        { "task": "Transponder", "action": "TA/RA", "state": false },
+        { "task": "Parking Brake", "action": "AS REQUIRED", "state": false }
       ]
     },
     {
-      "name": "AFTER START & DEPARTURE CHANGE",
+      "name": "AFTER START",
       "items": [
-        { "task": "RWY & SID / T.O Speeds & N1 / Slat/Flap", "action": "CONF / SET", "state": false },
-        { "task": "Brakes Temperature / EICAS / Autothrottle / Takeoff Configuration / Cabin Ready", "action": "CHECKED / ARMED/OFF / RECIEVED", "state": false }
+        { "task": "Clear Signal", "action": "RECIEVED", "state": false },
+        { "task": "Slat/Flap", "action": "SET", "state": false },
+        { "task": "Flight Controls", "action": "CHECKED", "state": false },
+        { "task": "Autobrake", "action": "RTO/OFF", "state": false }
+      ]
+    },
+    {
+      "name": "DEPARTURE CHANGE",
+      "items": [
+        { "task": "RWY & SID", "action": "CONF", "state": false },
+        { "task": "T.O SPEEDS & N1", "action": "CONF", "state": false },
+        { "task": "Slat/Flap", "action": "SET", "state": false }
       ]
     },
     {
       "name": "BEFORE TAKEOFF",
       "items": [
-        { "task": "Takeoff items", "action": "SET / CHECKED", "state": false }
+        { "task": "Brakes Temperature", "action": "CHECKED", "state": false },
+        { "task": "EICAS", "action": "CHECKED", "state": false },
+        { "task": "Autothrottle", "action": "ARMED/OFF", "state": false },
+        { "task": "Takeoff Configuration", "action": "CHECKED", "state": false },
+        { "task": "Cabin Ready", "action": "RECIEVED", "state": false }
       ]
     },
     {
       "name": "AFTER TAKEOFF",
       "items": [
-        { "task": "Landing Gear / Slat/Flap / Seat Belts Sign", "action": "UP / 0 / ON", "state": false }
+        { "task": "Landing Gear", "action": "UP", "state": false },
+        { "task": "Slat/Flap", "action": "0", "state": false }
       ]
     },
     {
       "name": "APPROACH",
       "items": [
-        { "task": "Altimeters / Minimums / Autobrake", "action": "SET/X-CHECKED / RA or BARO / LO/MED/HI/OFF", "state": false }
+        { "task": "Seat Belts Sign", "action": "ON", "state": false },
+        { "task": "Altimeters", "action": "SET/X-CHECKED", "state": false },
+        { "task": "Minimums", "action": "RA or BARO", "state": false },
+        { "task": "Autobrake", "action": "LO/MED/HI/OFF", "state": false }
       ]
     },
     {
       "name": "BEFORE LANDING",
       "items": [
-        { "task": "Landing Gear / Slat/Flap / Cabin Ready", "action": "DOWN / SET / RECIEVED", "state": false }
+        { "task": "Landing Gear", "action": "DOWN", "state": false },
+        { "task": "Slat/Flap", "action": "SET", "state": false },
+        { "task": "Cabin Ready", "action": "RECIEVED", "state": false }
       ]
     },
     {
-      "name": "SHUT DOWN & LEAVING THE AIRPLANE",
+      "name": "SHUT DOWN",
       "items": [
-        { "task": "Parking Brake / Engine 1 and 2 START/STOP Selectors / Hydraulic Panel", "action": "AS REQUIRED / STOP / SET", "state": false },
-        { "task": "Passenger signs / EFB / APU / GPU Button / BATT 1 and BATT 2", "action": "OFF / PUSH OFF", "state": false }
+        { "task": "Parking Brake", "action": "AS REQUIRED", "state": false },
+        { "task": "Engine 1 and 2 START/STOP Selectors", "action": "STOP", "state": false },
+        { "task": "Hydraulic Panel", "action": "SET", "state": false }
+      ]
+    },
+    {
+      "name": "LEAVING THE AIRPLANE",
+      "items": [
+        { "comment": "NOTE: Consider OM-B - Leaving the airplane powered during longer ground stops", "align": "left" },
+        { "task": "Passenger signs Panel", "action": "OFF", "state": false },
+        { "task": "EFB", "action": "OFF", "state": false },
+        { "task": "APU", "action": "OFF", "state": false },
+        { "task": "GPU Button", "action": "PUSH OFF", "state": false },
+        { "task": "BATT 1 and BATT 2", "action": "OFF", "state": false }
       ]
     }
   ]

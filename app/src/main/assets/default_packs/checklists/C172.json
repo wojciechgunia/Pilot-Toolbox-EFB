@@ -10,14 +10,16 @@
         { "task": "Fuel Shutoff Valve", "action": "ON (pushed full IN)", "state": false },
         { "task": "Throttle", "action": "OPEN 1/4 INCH", "state": false },
         { "task": "Mixture", "action": "IDLE CUTOFF", "state": false },
-        { "task": "Master Switch (BAT & ALT)", "action": "ON", "state": false },
+        { "task": "Master Switch(BAT & ALT)", "action": "ON", "state": false },
         { "task": "Beacon", "action": "ON", "state": false },
+        { "space": "1" },
         { "task": "Fuel Pump", "action": "ON", "state": false },
-        { "task": "Mixture until Fuel Flow established", "action": "FULL RICH", "state": false },
+        { "task": "Mixture", "action": "FULL RICH until Fuel Flow established", "state": false },
         { "task": "Mixture", "action": "IDLE CUTOFF", "state": false },
         { "task": "Fuel Pump", "action": "OFF", "state": false },
+        { "space": "1" },
         { "task": "Ignition", "action": "START (then BOTH)", "state": false },
-        { "task": "Mixture", "action": "ADVANCE SMOOTHLY TO RICH", "state": false },
+        { "task": "Mixture", "action": "advance smoothly to RICH", "state": false },
         { "task": "Throttle", "action": "~1.200 RPM", "state": false }
       ]
     },
@@ -33,15 +35,16 @@
         { "task": "Flaps", "action": "SET FOR T.O. (0°-10°)", "state": false },
         { "task": "Elevator Trim", "action": "SET FOR T.O.", "state": false },
         { "task": "Flight Controls", "action": "CHECK", "state": false },
-        { "task": "Mixture (>3.000 ft lean for max. RPM)", "action": "FULL RICH", "state": false },
+        { "task": "Mixture", "action": "FULL RICH (>3.000 ft lean for max. RPM)", "state": false },
+        { "space": "1" },
         { "task": "ATC Clearance", "action": "AS REQ", "state": false }
       ]
     },
     {
       "name": "TAXI",
       "items": [
-        { "task": "PARKING BRAKE", "action": "RELEASE", "state": false },
-        { "task": "Taxi", "action": "SLOW AND SAFE", "state": false }
+        { "comment": "-> release PARKING BRAKE", "align": "left" },
+        { "comment": "-> taxi slow and safe", "align": "left" }
       ]
     },
     {
@@ -49,51 +52,62 @@
       "items": [
         { "task": "Strobe Lights", "action": "ON", "state": false },
         { "task": "Landing/Taxi Lights", "action": "ON", "state": false },
-        { "task": "Flaps (Normal 0°/Short Field 10°)", "action": "CHECK SET", "state": false },
+        { "task": "Flaps", "action": "CHECK SET (Normal 0°/Short Field 10°)", "state": false },
         { "task": "Mixture", "action": "CHECK", "state": false },
         { "task": "Fuel Selector Valve", "action": "CHECK BOTH", "state": false },
         { "task": "Avionics/GPS/AP", "action": "CHECK", "state": false },
+        { "space": "1" },
         { "task": "Static Run Up w. Full Throttle", "action": "2.300-2.400 RPM", "state": false },
+        { "space": "1" },
         { "task": "ATC Clearance", "action": "AS REQ", "state": false }
       ]
     },
     {
       "name": "NORMAL TAKEOFF (Flaps 0°)",
       "items": [
-        { "task": "Line up on brake", "action": "SET", "state": false },
-        { "task": "FLAPS", "action": "RETRACTED", "state": false },
-        { "task": "BRAKES", "action": "RELEASE", "state": false },
-        { "task": "THROTTLE", "action": "SLOWLY ADVANCE TO FULL", "state": false },
-        { "task": "Rotate @ ~ 50 - 55 KIAS (dep. on weight)", "action": "ROTATE", "state": false },
-        { "task": "Normal Climb Out Speed (Vy 74 / Vx 62 KIAS)", "action": "75-85 KIAS", "state": false },
-        { "task": "Autopilot (AP)", "action": "AS REQ", "state": false }
+        { "comment": "-> line up on brake", "align": "left" },
+        { "comment": "-> check FLAPS are retracted", "align": "left" },
+        { "comment": "-> release BRAKES", "align": "left" },
+        { "comment": "-> slowly advance THROTTLE to FULL", "align": "left" },
+        { "comment": "-> rotate @ ~ 50 - 55 KIAS (dep. on weight)", "align": "left" },
+        { "comment": "-> normal Climb Out Speed ~ 75-85 KIAS", "align": "left" },
+        { "comment": "Best Rate-Of-Climb - 74 KIAS | Best Angle-Of-Climb - 62 KIAS", "align": "left" },
+        { "space": "1" },
+        { "task": "Autopilot(AP)", "action": "AS REQ", "state": false }
       ]
     },
     {
       "name": "SHORT FIELD TAKEOFF (Flaps 10°)",
       "items": [
-        { "task": "Line up on brake", "action": "SET", "state": false },
-        { "task": "FLAPS 1 (10°)", "action": "SET", "state": false },
-        { "task": "THROTTLE", "action": "SLOWLY ADVANCE TO FULL", "state": false },
-        { "task": "BRAKES", "action": "RELEASE", "state": false },
-        { "task": "Control column", "action": "SLIGHTLY PULL BACK", "state": false },
-        { "task": "Lift off @ ~ 44 - 51 KIAS (dep. on weight)", "action": "LIFT OFF", "state": false },
-        { "task": "Climb", "action": "@ ~ 56 KIAS", "state": false },
-        { "task": "Accelerate when all obstacles are clear", "action": "ACCELERATE", "state": false },
-        { "task": "FLAPS after 60 KIAS", "action": "RETRACT", "state": false },
-        { "task": "Normal Climb Out Speed (Vy 74 / Vx 62 KIAS)", "action": "75-85 KIAS", "state": false },
-        { "task": "Autopilot (AP)", "action": "AS REQ", "state": false }
+        { "comment": "-> line up on brake", "align": "left" },
+        { "comment": "-> check FLAPS 1 (10°) are set", "align": "left" },
+        { "comment": "-> slowly advance THROTTLE to FULL", "align": "left" },
+        { "comment": "-> release BRAKES", "align": "left" },
+        { "comment": "-> slightly pull back", "align": "left" },
+        { "comment": "-> lift off @ ~ 44 - 51 KIAS (dep. on weight)", "align": "left" },
+        { "comment": "-> climb @ ~ 56 KIAS", "align": "left" },
+        { "comment": "-> accelerate when all obstacles are clear", "align": "left" },
+        { "comment": "-> retract FLAPS after 60 KIAS", "align": "left" },
+        { "comment": "-> normal Climb Out Speed ~ 75-85 KIAS", "align": "left" },
+        { "comment": "Best Rate-Of-Climb - 74 KIAS | Best Angle-Of-Climb - 62 KIAS", "align": "left" },
+        { "space": "1" },
+        { "task": "Autopilot(AP)", "action": "AS REQ", "state": false }
       ]
     },
     {
       "name": "CLIMB",
       "items": [
         { "task": "Throttle", "action": "FULL", "state": false },
-        { "task": "Mixture (>3.000 ft lean for max. RPM)", "action": "RICH", "state": false },
-        { "task": "Normal Enroute Climb Speed (Sea Level)", "action": "75-85 KIAS", "state": false },
-        { "task": "Normal Enroute Climb Speed (above 10.000 ft)", "action": "70-80 KIAS", "state": false },
-        { "task": "@TRANSITION Altitude Altimeter", "action": "SET STD", "state": false },
-        { "task": "@10.000 ft / FL100 Landing/Taxi Lights", "action": "OFF", "state": false }
+        { "task": "Mixture", "action": "RICH (>3.000 ft lean for max. RPM)", "state": false },
+        { "comment": "Normal Enroute Climb Speed:", "align": "left" },
+        { "task": "@ Sea Level", "action": "75-85 KIAS", "state": false },
+        { "task": "above 10.000 ft", "action": "70-80 KIAS", "state": false },
+        { "space": "1" },
+        { "comment": "@TRANSITION Altitude", "align": "left" },
+        { "task": "Altimeter", "action": "SET STD", "state": false },
+        { "space": "1" },
+        { "comment": "@10.000 ft / FL100", "align": "left" },
+        { "task": "Landing/Taxi Lights", "action": "OFF", "state": false }
       ]
     },
     {
@@ -101,52 +115,97 @@
       "items": [
         { "task": "Throttle/Power", "action": "AS REQ", "state": false },
         { "task": "Mixture", "action": "LEAN PER EGT", "state": false },
-        { "task": "Flightplan, STAR/APP constraints & RAD/NAV ILS", "action": "CHECK", "state": false },
-        { "task": "TOD & descent profile", "action": "ESTIMATE", "state": false }
+        { "comment": "for best economy: lean to PEAK EGT", "align": "left" },
+        { "comment": "recommended: lean to 50° RICH OF PEAK EGT", "align": "left" },
+        { "space": "1" },
+        { "comment": "Power settings (ISA): 4.000 ft 75% @ ~2.600 RPM (45% @ ~2.100 RPM)", "align": "left" },
+        { "comment": "8.000 ft 75% @ ~2.700 RPM (45% @ ~2.200 RPM)", "align": "left" },
+        { "comment": "12.000 ft 64% @ ~MAX RPM (45% @ ~2.300 RPM)", "align": "left" },
+        { "comment": "Range/Endurance: @75% Power ~500 NM / 4.5 h | @45% Power ~600 NM / 6.5 h", "align": "left" },
+        { "space": "1" },
+        { "comment": "Check flightplan, STAR/APPROACH altitude constraints and RAD/NAV ILS frequency.", "align": "left" },
+        { "comment": "TOD Rule: 10 NM + 3 NM per 1.000 ft above destination elevation.", "align": "left" }
       ]
     },
     {
       "name": "DESCENT",
       "items": [
+        { "comment": "Standard 3° glidepath: elevation + 1.000 ft per 3 NM to go. Sinkrate = 5 * Ground Speed.", "align": "left" },
+        { "space": "1" },
         { "task": "Throttle/Power", "action": "AS REQ", "state": false },
-        { "task": "Mixture", "action": "ADJUST FOR SMOOTH OPERATION", "state": false },
-        { "task": "@10.000 ft / FL100 Landing/Taxi Lights", "action": "ON", "state": false },
-        { "task": "@Transition Altitude Altimeter", "action": "SET LOCAL", "state": false },
-        { "task": "@~ 15 NM Avionics/GPS/AP", "action": "CHECK SET", "state": false },
-        { "task": "@~ 15 NM ILS Frequency (opt.)", "action": "CHECK SET", "state": false },
-        { "task": "@~ 15 NM Altimeter", "action": "CHECK LOCAL", "state": false },
-        { "task": "@~ 15 NM Fuel Selector Valve", "action": "CHECK BOTH", "state": false },
-        { "task": "@~ 15 NM Mixture (>3.000 ft lean for max. RPM)", "action": "FULL RICH", "state": false }
+        { "task": "Mixture", "action": "ADJUST FOR SMOOTH OPERATION (FULL RICH for IDLE)", "state": false },
+        { "space": "1" },
+        { "comment": "@10.000 ft / FL100", "align": "left" },
+        { "task": "Landing/Taxi Lights", "action": "ON", "state": false },
+        { "space": "1" },
+        { "comment": "@Transition Altitude", "align": "left" },
+        { "task": "Altimeter", "action": "SET LOCAL", "state": false },
+        { "space": "1" },
+        { "comment": "@~ 15 NM before destination", "align": "left" },
+        { "task": "Avionics/GPS/AP", "action": "CHECK SET", "state": false },
+        { "task": "ILS Frequency (opt.)", "action": "CHECK SET", "state": false },
+        { "task": "Altimeter", "action": "CHECK LOCAL", "state": false },
+        { "task": "Fuel Selector Valve", "action": "CHECK BOTH", "state": false },
+        { "task": "Mixture", "action": "FULL RICH (>3.000 ft lean for max. RPM)", "state": false }
       ]
     },
     {
       "name": "ILS APPROACH & LANDING",
       "items": [
-        { "task": "@ ~10 NM to go speed", "action": "LOWER TO 100 KIAS", "state": false },
-        { "task": "@ ~ Glideslope Capture Flaps 1 (10°)", "action": "SET (~80 KIAS)", "state": false },
-        { "task": "@ ~ Glideslope Capture Flaps 2 (20°)", "action": "SET", "state": false },
-        { "task": "@ ~ 500 ft AGL or 1.5 NM AP", "action": "DISENGAGE", "state": false },
-        { "task": "@ ~ 500 ft AGL or 1.5 NM Flaps FULL (30°)", "action": "SET (60-70 KIAS)", "state": false },
-        { "task": "@ Threshold Throttle", "action": "IDLE / FLARE", "state": false }
+        { "comment": "approach @ ~ 1.500 ft above destination airport elevation or use proper procedure altitudes", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ ~10 NM to go", "align": "left" },
+        { "comment": "-> lower speed to 100 KIAS", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ ~ Glideslope Capture", "align": "left" },
+        { "comment": "-> set FLAPS 1 (10°)", "align": "left" },
+        { "comment": "-> slow down to ~ 80 KIAS", "align": "left" },
+        { "comment": "-> set FLAPS 2 (20°)", "align": "left" },
+        { "comment": "Sinkrate for 3° Glideslope equals 5 * Ground Speed", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ ~ 500 ft AGL or 1.5 NM to go", "align": "left" },
+        { "comment": "-> disengage AP (if used)", "align": "left" },
+        { "comment": "-> set FLAPS FULL (30°)", "align": "left" },
+        { "comment": "-> slow down to 60-70 KIAS (dep. on weight)", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ Threshold", "align": "left" },
+        { "comment": "-> set THROTTLE to IDLE", "align": "left" },
+        { "comment": "-> slowly flare", "align": "left" },
+        { "comment": "-> touchdown with main wheels first", "align": "left" }
       ]
     },
     {
       "name": "VISUAL APPROACH & PATTERN LANDING",
       "items": [
-        { "task": "@ ~5-8 NM to go speed", "action": "LOWER TO 100 KIAS", "state": false },
-        { "task": "Downwind Leg Flaps 1 (10°)", "action": "SET (~80 KIAS)", "state": false },
-        { "task": "Downwind Leg Flaps 2 (20°)", "action": "SET", "state": false },
-        { "task": "Begin Base Leg Flaps FULL (30°)", "action": "SET (60-70 KIAS)", "state": false },
-        { "task": "@ Threshold Throttle", "action": "IDLE / FLARE", "state": false }
+        { "comment": "approach @ ~ 1.000 ft above destination elevation", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ ~5-8 NM to go", "align": "left" },
+        { "comment": "-> lower speed to 100 KIAS", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ Downwind Leg", "align": "left" },
+        { "comment": "-> set FLAPS 1 (10°)", "align": "left" },
+        { "comment": "-> slow down to ~ 80 KIAS", "align": "left" },
+        { "comment": "-> set FLAPS 2 (20°)", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ Begin Base Leg", "align": "left" },
+        { "comment": "-> begin to descent", "align": "left" },
+        { "comment": "-> set FLAPS FULL (30°)", "align": "left" },
+        { "comment": "-> sinkrate ~ 500 - 1.000 fpm", "align": "left" },
+        { "comment": "-> slow down to 60-70 KIAS (dep. on weight)", "align": "left" },
+        { "space": "1" },
+        { "comment": "@ Threshold", "align": "left" },
+        { "comment": "-> set THROTTLE to IDLE", "align": "left" },
+        { "comment": "-> slowly flare", "align": "left" },
+        { "comment": "-> touchdown with main wheels first", "align": "left" }
       ]
     },
     {
       "name": "GO AROUND",
       "items": [
-        { "task": "THROTTLE", "action": "SET TO FULL", "state": false },
-        { "task": "FLAPS", "action": "RETRACT TO 20°", "state": false },
-        { "task": "Climb until obstacles clear", "action": "60 KIAS", "state": false },
-        { "task": "FLAPS after 60 KIAS", "action": "FULLY RETRACT", "state": false }
+        { "comment": "-> set THROTTLE to FULL", "align": "left" },
+        { "comment": "-> retract FLAPS to 20°", "align": "left" },
+        { "comment": "-> climb with 60 KIAS until obstacles clear", "align": "left" },
+        { "comment": "-> fully retract FLAPS after 60 KIAS", "align": "left" }
       ]
     },
     {
@@ -155,6 +214,7 @@
         { "task": "Flaps", "action": "RETRACT", "state": false },
         { "task": "Landing Lights", "action": "OFF", "state": false },
         { "task": "Strobe Lights", "action": "OFF", "state": false },
+        { "space": "1" },
         { "task": "Parking Brake", "action": "SET", "state": false },
         { "task": "Pitot Heat", "action": "OFF", "state": false },
         { "task": "Exterior Lights", "action": "OFF", "state": false },

@@ -48,7 +48,7 @@
         { "task": "V1/VR/V2/FLEX TEMP", "action": "SET", "state": false },
         { "task": "DEPARTURE FREQUENCY", "action": "SET", "state": false },
         { "task": "ECAM", "action": "TAKEOFF NO BLUE", "state": false },
-        { "task": "TAKEOFF RUNWAY", "action": "RWY SET", "state": false },
+        { "task": "TAKEOFF RUNWAY", "action": "RWY ___", "state": false },
         { "task": "CABIN CREW", "action": "ADVISED", "state": false },
         { "task": "TCAS", "action": "TA/TA RA", "state": false },
         { "task": "ENG MODE SEL", "action": "IGN/NORM", "state": false },
@@ -122,27 +122,33 @@
     {
       "name": "ONE ENGINE TAXI DEPARTURE",
       "items": [
-        { "task": "BRAKE ACCU PRESS (CM2)", "action": "CHECK", "state": false },
-        { "task": "ENGINE 1 (CM2)", "action": "START", "state": false },
-        { "task": "APU BLEED (CM2)", "action": "OFF", "state": false },
-        { "task": "X BLEED (CM2)", "action": "OPEN", "state": false },
-        { "task": "APU (CM2)", "action": "KEEP ON", "state": false },
-        { "task": "Y ELEC PUMP (CM2)", "action": "ON", "state": false },
-        { "task": "Y ELEC PUMP before ENG 2 (CM2)", "action": "OFF", "state": false },
-        { "task": "APU BLEED before ENG 2 (CM2)", "action": "ON", "state": false },
-        { "task": "ENG MODE SEL (CM2)", "action": "IGN", "state": false },
-        { "task": "ENGINE 2 (CM2)", "action": "START", "state": false },
-        { "task": "ENG MODE SEL (CM2)", "action": "NORMAL", "state": false },
-        { "task": "APU (CM2)", "action": "AS RQRD", "state": false },
-        { "task": "X BLEED (CM2)", "action": "AUTO", "state": false }
+        { "task": "BRAKE ACCU PRESS", "action": "CHECK", "state": false },
+        { "task": "ENGINE 1", "action": "START", "state": false },
+        { "task": "APU BLEED", "action": "OFF", "state": false },
+        { "task": "X BLEED", "action": "OPEN", "state": false },
+        { "task": "APU", "action": "KEEP ON", "state": false },
+        { "task": "Y ELEC PUMP", "action": "ON", "state": false },
+        { "comment": "CM2 apply after start procedure", "align": "left" },
+        { "space": "1" },
+        { "comment": "Before ENGINE 2 start:", "align": "left" },
+        { "task": "Y ELEC PUMP", "action": "OFF", "state": false },
+        { "task": "APU BLEED", "action": "ON", "state": false },
+        { "comment": "Not less than 3 minutes (5 min if IAE engine shut down > 2 h) before takeoff:", "align": "left" },
+        { "task": "ENG MODE SEL", "action": "IGN", "state": false },
+        { "task": "ENGINE 2", "action": "START", "state": false },
+        { "task": "ENG MODE SEL", "action": "NORMAL", "state": false },
+        { "task": "APU", "action": "AS RQRD", "state": false },
+        { "task": "X BLEED", "action": "AUTO", "state": false },
+        { "comment": "CM2 Check status / CM1 request after start check-list", "align": "left" }
       ]
     },
     {
       "name": "ONE ENGINE TAXI ARRIVAL",
       "items": [
-        { "task": "APU (CM2)", "action": "START", "state": false },
-        { "task": "ENGINE 2 after 3 min straight taxi (CM2)", "action": "SHUT DOWN", "state": false },
-        { "task": "Y ELEC PUMP (CM2)", "action": "ON", "state": false }
+        { "task": "APU", "action": "START", "state": false },
+        { "comment": "Not less than 3 minutes after landing and when taxiing in a straight line:", "align": "left" },
+        { "task": "ENGINE 2", "action": "SHUT DOWN", "state": false },
+        { "task": "Y ELEC PUMP", "action": "ON", "state": false }
       ]
     }
   ]
